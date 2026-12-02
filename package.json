@@ -1,0 +1,12 @@
+{
+  "name": "react-hotwire-board-shootout",
+  "private": true,
+  "scripts": {
+    "test:e2e": "playwright test",
+    "test:e2e:react": "playwright test --project=react",
+    "test:e2e:hotwire": "playwright test --project=hotwire"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.51.0"
+  }
+}
