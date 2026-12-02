@@ -2,11 +2,24 @@
   "name": "react-hotwire-board-shootout",
   "private": true,
   "scripts": {
+    "build": "vite build",
+    "dev:react": "bin/vite dev",
     "test:e2e": "playwright test",
     "test:e2e:react": "playwright test --project=react",
     "test:e2e:hotwire": "playwright test --project=hotwire"
   },
   "devDependencies": {
-    "@playwright/test": "^1.51.0"
+    "@playwright/test": "^1.51.0",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1",
+    "vite-plugin-ruby": "^5.2.6"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.7"
   }
 }

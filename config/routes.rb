@@ -1,6 +1,9 @@
 Rails.application.routes.draw do
   get "up" => "rails/health#show", as: :rails_health_check
 
+  get "react", to: "react#show"
+  get "react/cards/:id", to: "react#show"
+
   namespace :api do
     get "board", to: "boards#show"
     get "cards/:id", to: "cards#show"

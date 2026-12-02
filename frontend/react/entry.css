@@ -1,0 +1,70 @@
+:root {
+  color: #1a1a1a;
+  background: #f3f4f6;
+  font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
+}
+
+body {
+  margin: 0;
+}
+
+.board {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  padding: 1.5rem;
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+.column {
+  flex: 1 1 14rem;
+  min-width: 12rem;
+  background: #ffffff;
+  border: 1px solid #d1d5db;
+  padding: 0.75rem;
+}
+
+.column h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1rem;
+}
+
+.column-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-height: 2rem;
+}
+
+.card {
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+  padding: 0.6rem 0.75rem;
+  cursor: pointer;
+}
+
+.card[data-focused="true"] {
+  outline: 2px solid #2563eb;
+}
+
+.card-detail {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: min(24rem, 100%);
+  height: 100vh;
+  background: #ffffff;
+  border-left: 1px solid #d1d5db;
+  padding: 1.25rem;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.card-detail-title,
+[data-testid="card-detail-title"] {
+  font-size: 1.25rem;
+  font-weight: 600;
+}

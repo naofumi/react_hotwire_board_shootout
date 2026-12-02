@@ -1,0 +1,7 @@
+<% content_for :title, "React Board" %>
+<% content_for :head do %>
+  <%= vite_client_tag %>
+  <%= vite_javascript_tag "~/entry.tsx" %>
+<% end %>
+
+<div id="react-root"></div>
