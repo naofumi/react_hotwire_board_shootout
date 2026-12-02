@@ -7,6 +7,7 @@ module Api
         card: {
           id: card.id.to_s,
           title: card.title,
+          column_id: card.column_id.to_s,
           position: card.position
         },
         board: board.as_api_json[:board]
