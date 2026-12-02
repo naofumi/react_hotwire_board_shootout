@@ -24,7 +24,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_02_150339) do
     t.integer "position", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.index ["column_id", "position"], name: "index_cards_on_column_id_and_position", unique: true
+    t.index ["column_id", "position"], name: "index_cards_on_column_id_and_position"
     t.index ["column_id"], name: "index_cards_on_column_id"
   end
 
@@ -34,7 +34,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_02_150339) do
     t.integer "position", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.index ["board_id", "position"], name: "index_columns_on_board_id_and_position", unique: true
+    t.index ["board_id", "position"], name: "index_columns_on_board_id_and_position"
     t.index ["board_id", "title"], name: "index_columns_on_board_id_and_title", unique: true
     t.index ["board_id"], name: "index_columns_on_board_id"
   end

@@ -2,7 +2,7 @@ class Card < ApplicationRecord
   belongs_to :column, inverse_of: :cards
 
   validates :title, presence: true
-  validates :position, presence: true, uniqueness: { scope: :column_id }
+  validates :position, presence: true
   validate :title_unique_on_board
 
   private

@@ -8,6 +8,6 @@ class CreateColumns < ActiveRecord::Migration[8.1]
       t.timestamps
     end
     add_index :columns, [:board_id, :title], unique: true
-    add_index :columns, [:board_id, :position], unique: true
+    add_index :columns, [:board_id, :position]
   end
 end

@@ -62,8 +62,6 @@ class Board::MoveCards
     insert_at = [@index, dest_remaining.size].min
     new_orders[destination.id] = dest_remaining[0...insert_at] + movers + dest_remaining[insert_at..]
 
-    Card.where(column_id: affected_ids).update_all("position = -(id + 1)")
-
     new_orders.each do |column_id, ordered_cards|
       ordered_cards.each_with_index do |card, position|
         card.update_columns(column_id: column_id, position: position, updated_at: Time.current)

@@ -15,12 +15,6 @@ class Board::Seed
       board = Board.find_or_initialize_by(title: "Round one")
       board.save!
 
-      if board.columns.any?
-        board.columns.update_all("position = -(id + 1)")
-        card_ids = Card.joins(:column).where(columns: { board_id: board.id }).pluck(:id)
-        Card.where(id: card_ids).update_all("position = -(id + 1)") if card_ids.any?
-      end
-
       COLUMN_CARDS.each_with_index do |(column_title, card_titles), column_position|
         column = board.columns.find_or_initialize_by(title: column_title)
         column.position = column_position
