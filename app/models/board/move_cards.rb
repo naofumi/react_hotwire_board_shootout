@@ -35,7 +35,7 @@ class Board::MoveCards
     if !card_ids.nil?
       Array(card_ids).map(&:to_s)
     elsif !card_id.nil?
-      [card_id.to_s]
+      [ card_id.to_s ]
     else
       []
     end
@@ -44,7 +44,7 @@ class Board::MoveCards
   def apply_move!(destination, movers)
     mover_ids = movers.map(&:id).to_set
     source_column_ids = movers.map(&:column_id).uniq
-    affected_ids = (source_column_ids + [destination.id]).uniq
+    affected_ids = (source_column_ids + [ destination.id ]).uniq
 
     ordered_by_column = affected_ids.index_with do |column_id|
       Card.where(column_id: column_id).order(:position).to_a
@@ -59,7 +59,7 @@ class Board::MoveCards
     end
 
     dest_remaining = ordered_by_column[destination.id].reject { |card| mover_ids.include?(card.id) }
-    insert_at = [@index, dest_remaining.size].min
+    insert_at = [ @index, dest_remaining.size ].min
     new_orders[destination.id] = dest_remaining[0...insert_at] + movers + dest_remaining[insert_at..]
 
     new_orders.each do |column_id, ordered_cards|
