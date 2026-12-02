@@ -1,6 +1,11 @@
 Rails.application.routes.draw do
   get "up" => "rails/health#show", as: :rails_health_check
 
+  namespace :hotwire do
+    root to: "boards#show"
+    get "cards/:id", to: "boards#show", as: :card
+  end
+
   namespace :api do
     get "board", to: "boards#show"
     get "cards/:id", to: "cards#show"
