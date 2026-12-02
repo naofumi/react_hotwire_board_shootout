@@ -30,7 +30,6 @@
 
 /public/assets
 
-# Vite builds. The React source lives in frontend/.
 /public/vite*
 
 # Ignore key files for decrypting credentials and more.
