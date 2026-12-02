@@ -1,0 +1,16 @@
+Rails.application.routes.draw do
+  get "up" => "rails/health#show", as: :rails_health_check
+
+  namespace :api do
+    get "board", to: "boards#show"
+    get "cards/:id", to: "cards#show"
+    post "moves", to: "moves#create"
+  end
+
+  if Rails.env.test?
+    namespace :test do
+      post "board/reset", to: "boards#reset"
+      post "board/move", to: "boards#move"
+    end
+  end
+end
