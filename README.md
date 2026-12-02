@@ -4,8 +4,9 @@ This repo compares a Linear-style board implemented twice (React, and Hotwire on
 
 ## Rails backend
 
+Use Ruby 3.3.14 from `.ruby-version`.
+
 ```bash
-export PATH="$HOME/.local/share/gem/ruby/3.2.0/bin:$PATH"
 bundle install
 bin/rails db:prepare db:seed
 bin/rails server -b 127.0.0.1 -p 3000
