@@ -1,5 +1,7 @@
 module Hotwire
   class BoardsController < ApplicationController
+    layout "hotwire"
+
     def show
       @board = Board.includes(columns: :cards).find_by!(title: "Round one")
       @open_card = find_card(params[:id])
