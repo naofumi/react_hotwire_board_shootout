@@ -27,4 +27,4 @@ npx playwright install chromium
 PLAYWRIGHT_BASE_URL=http://127.0.0.1:3000 npm run test:e2e
 ```
 
-Projects `react` and `hotwire` share `e2e/board.spec.ts`. The suite fails until both UIs exist.
+Projects `react` and `hotwire` share `e2e/board.spec.ts`. Scenarios for slices that are not built yet are marked expected to fail.
