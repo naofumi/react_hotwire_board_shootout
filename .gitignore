@@ -30,6 +30,8 @@
 
 /public/assets
 
+/public/vite*
+
 # Ignore key files for decrypting credentials and more.
 /config/*.key
 
