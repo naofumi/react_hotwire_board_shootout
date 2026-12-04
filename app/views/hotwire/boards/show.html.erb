@@ -1,29 +1,16 @@
 <% content_for :title, @open_card&.title || @board.title %>
 
-<main class="board-page">
+<main
+  class="board-page"
+  data-controller="board-drag"
+  data-board-drag-url-value="<%= hotwire_moves_path %>"
+  data-action="pointerdown->board-drag#start pointermove@document->board-drag#move pointerup@document->board-drag#finish pointercancel@document->board-drag#cancel click->board-drag#suppressClick:capture keydown@window->board-drag#keydown">
   <h1><%= @board.title %></h1>
 
-  <div class="board" data-testid="board">
-    <% @board.columns.each do |column| %>
-      <section class="column" data-testid="column" data-column-id="<%= column.id %>">
-        <h2><%= column.title %></h2>
-        <div class="cards">
-          <% column.cards.each do |card| %>
-            <% focused = card == @focused_card %>
-            <%= link_to card.title,
-                  hotwire_card_path(card),
-                  class: "card",
-                  autofocus: focused && @open_card.nil?,
-                  data: {
-                    testid: "card",
-                    card_id: card.id,
-                    selected: "false",
-                    focused: focused.to_s
-                  } %>
-          <% end %>
-        </div>
-      </section>
-    <% end %>
+  <p class="error-banner" data-testid="error-banner" data-board-drag-target="banner" hidden>That move did not save.</p>
+
+  <div data-board-drag-target="frame">
+    <%= render "board" %>
   </div>
 </main>
 
