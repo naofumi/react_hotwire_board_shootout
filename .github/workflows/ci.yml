@@ -70,3 +70,62 @@ jobs:
       - name: Run tests
         run: bin/rails test
 
+  playwright:
+    runs-on: ubuntu-latest
+    env:
+      RAILS_ENV: test
+      PLAYWRIGHT_BASE_URL: http://127.0.0.1:3000
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v6
+
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          bundler-cache: true
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install npm packages
+        run: npm ci
+
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Prepare the test database
+        run: bin/rails db:prepare db:seed
+
+      - name: Build Vite assets
+        run: bin/vite build
+
+      - name: Boot Rails in test and run both Playwright projects
+        run: |
+          bin/rails server -b 127.0.0.1 -p 3000 > log/playwright-server.log 2>&1 &
+          server_pid=$!
+          cleanup() {
+            kill "$server_pid" 2>/dev/null || true
+            wait "$server_pid" 2>/dev/null || true
+          }
+          trap cleanup EXIT
+          ready=0
+          for _ in $(seq 1 90); do
+            if curl -sf -o /dev/null http://127.0.0.1:3000/up; then
+              ready=1
+              break
+            fi
+            if ! kill -0 "$server_pid" 2>/dev/null; then
+              break
+            fi
+            sleep 2
+          done
+          if [ "$ready" -ne 1 ]; then
+            cat log/playwright-server.log
+            exit 1
+          fi
+          npx playwright test --project=react --project=hotwire
+

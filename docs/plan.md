@@ -23,7 +23,7 @@ Round one leaves out the following.
 
 Creating or renaming columns is out. Visual design is not part of the contract. A Figma-style canvas and a Notion-style block editor are later rounds, not this one.
 
-Both apps sit on the same Rails backend and the same seed data. Only the UI layer differs. One Playwright suite runs unchanged against both apps. Passing that suite is the definition of done.
+Both apps sit on the same Rails backend and the same seed data. Only the UI layer differs. One Playwright suite runs unchanged against both apps. Passing that suite is the definition of done for this contract. Section 7 names the other tests each layer still needs.
 
 ## 2. Component contract
 
@@ -88,7 +88,7 @@ The suite may locate a card by title, by `data-card-id`, or by both. The ids com
 
 ## 3. Verification
 
-One Playwright project has two base URLs, `/react` and `/hotwire`, and one spec file. Done means every scenario passes on both apps.
+One Playwright project has two base URLs, `/react` and `/hotwire`, and one spec file. Done for the contract means every scenario passes on both apps.
 
 1. The seed renders four columns. Icebox is empty. Cards are in seed order.
 2. Drag a card to another column. Reload. The order persisted.
@@ -144,3 +144,13 @@ Later PRs follow these rules.
 ## 6. How to read a number
 
 A number is valid only with the command that produced it, the commit sha, and the machine. If any of those is missing, write "not measured". Do not guess, round up, or estimate. If React wins a row, say so plainly.
+
+## 7. Testing
+
+Passing the Playwright suite is the definition of done for this contract. The other layers still need their own tests.
+
+Playwright judges UI behavior only.
+
+Backend logic gets Rails model tests and Rails integration tests. `Board::MoveCards` and the controllers are backend logic.
+
+Each UI slice uses that stack's usual unit tests. React uses vitest. Hotwire uses Rails system tests or Rails controller tests.
