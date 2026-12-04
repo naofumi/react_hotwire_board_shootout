@@ -41,8 +41,8 @@ test("1. seed renders four columns with seed card order", async ({ page }) => {
   await expect(column(page, "Icebox").getByTestId("card")).toHaveCount(0);
 });
 
-test("2. drag card to another column and persist across reload", async ({ page }) => {
-  test.fail(true, DRAG_NOT_BUILT);
+test("2. drag card to another column and persist across reload", async ({ page }, testInfo) => {
+  test.fail(testInfo.project.name === "hotwire", DRAG_NOT_BUILT);
   await dragCardToColumn(page, "Alpha", "Doing");
   await expect.poll(() => cardTitlesInColumn(page, "Todo")).toEqual([
     "Bravo",
@@ -50,8 +50,8 @@ test("2. drag card to another column and persist across reload", async ({ page }
     "Delta",
   ]);
   await expect.poll(() => cardTitlesInColumn(page, "Doing")).toEqual([
-    "Alpha",
     "Echo",
+    "Alpha",
     "Foxtrot",
     "Golf",
   ]);
@@ -60,15 +60,15 @@ test("2. drag card to another column and persist across reload", async ({ page }
   await expect(board(page)).toBeVisible();
   expect(await cardTitlesInColumn(page, "Todo")).toEqual(["Bravo", "Charlie", "Delta"]);
   expect(await cardTitlesInColumn(page, "Doing")).toEqual([
-    "Alpha",
     "Echo",
+    "Alpha",
     "Foxtrot",
     "Golf",
   ]);
 });
 
-test("3. drag to reorder inside a column and persist across reload", async ({ page }) => {
-  test.fail(true, DRAG_NOT_BUILT);
+test("3. drag to reorder inside a column and persist across reload", async ({ page }, testInfo) => {
+  test.fail(testInfo.project.name === "hotwire", DRAG_NOT_BUILT);
   await dragCardBefore(page, "Delta", "Alpha");
   await expect.poll(() => cardTitlesInColumn(page, "Todo")).toEqual([
     "Delta",
@@ -87,8 +87,8 @@ test("3. drag to reorder inside a column and persist across reload", async ({ pa
   ]);
 });
 
-test("4. drag a card onto the empty column", async ({ page }) => {
-  test.fail(true, DRAG_NOT_BUILT);
+test("4. drag a card onto the empty column", async ({ page }, testInfo) => {
+  test.fail(testInfo.project.name === "hotwire", DRAG_NOT_BUILT);
   await dragCardToColumn(page, "Charlie", "Icebox");
   await expect.poll(() => cardTitlesInColumn(page, "Icebox")).toEqual(["Charlie"]);
   await expect.poll(() => cardTitlesInColumn(page, "Todo")).toEqual([

@@ -1,4 +1,5 @@
-import { asCardId, asColumnId, type Board, type Card, type CardId, type Column } from "./types";
+import type { CardMove } from "./order";
+import { asCardId, asColumnId, type Board, type Card, type Column } from "./types";
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
@@ -57,20 +58,28 @@ export function parseBoard(payload: unknown): Board {
   };
 }
 
-export function findCard(board: Board, cardId: CardId): Card | null {
-  for (const column of board.columns) {
-    for (const card of column.cards) {
-      if (card.id === cardId) return card;
-    }
-  }
-  return null;
-}
-
 export async function fetchBoard(signal: AbortSignal): Promise<Board> {
   const response = await fetch("/api/board", {
     headers: { Accept: "application/json" },
     signal,
   });
   if (!response.ok) throw new Error(`Board request failed (${response.status})`);
+  return parseBoard(await response.json());
+}
+
+export async function postMove(move: CardMove): Promise<Board> {
+  const response = await fetch("/api/moves", {
+    method: "POST",
+    headers: {
+      Accept: "application/json",
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      card_ids: move.cardIds,
+      column_id: move.columnId,
+      index: move.index,
+    }),
+  });
+  if (!response.ok) throw new Error(`Move request failed (${response.status})`);
   return parseBoard(await response.json());
 }

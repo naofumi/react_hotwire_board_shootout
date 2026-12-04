@@ -48,7 +48,8 @@ body {
   box-shadow: 0 1px 2px rgb(0 0 0 / 8%);
   font: inherit;
   text-align: left;
-  cursor: pointer;
+  cursor: grab;
+  touch-action: none;
 }
 
 .card[data-focused="true"] {
@@ -58,6 +59,25 @@ body {
 
 .card[data-selected="true"] {
   background: #e8f0fe;
+}
+
+body.is-dragging,
+body.is-dragging * {
+  cursor: grabbing;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.is-dragging-card {
+  opacity: 0.65;
+  pointer-events: none;
+}
+
+.error-banner {
+  margin: 0;
+  padding: 10px 16px;
+  background: #fde8e8;
+  color: #7f1d1d;
 }
 
 .visually-hidden {
