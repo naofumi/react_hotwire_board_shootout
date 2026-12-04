@@ -105,27 +105,29 @@ async function installWatcher(context) {
     };
     window.__scorecardReady = ready;
     const tick = () => {
-      if (sessionStorage.getItem("scorecard-end")) return;
-      if (!sessionStorage.getItem("scorecard-start")) return;
+      const start = sessionStorage.getItem("scorecard-start");
+      if (!start) return;
+      const existing = sessionStorage.getItem("scorecard-end");
+      if (existing && Number(existing) >= Number(start)) return;
       if (ready()) sessionStorage.setItem("scorecard-end", String(absoluteNow()));
+    };
+    const markStart = () => {
+      sessionStorage.setItem("scorecard-start", String(absoluteNow()));
+      sessionStorage.removeItem("scorecard-end");
+      tick();
     };
     const mark = (event) => {
       if (sessionStorage.getItem("scorecard-start")) return;
       const wanted = sessionStorage.getItem("scorecard-start-event");
-      if (wanted === "pointerup" && (event.type === "pointerup" || event.type === "mouseup")) {
-        sessionStorage.setItem("scorecard-start", String(absoluteNow()));
-        tick();
-      } else if (wanted === "pointerdown" && (event.type === "pointerdown" || event.type === "mousedown")) {
-        sessionStorage.setItem("scorecard-start", String(absoluteNow()));
-        tick();
-      } else if (
+      if (wanted === "pointerup" && (event.type === "pointerup" || event.type === "mouseup")) markStart();
+      else if (wanted === "pointerdown" && (event.type === "pointerdown" || event.type === "mousedown")) markStart();
+      else if (
         wanted === "move-key" &&
         event.type === "keydown" &&
         event.key === "ArrowRight" &&
         (event.ctrlKey || event.metaKey)
       ) {
-        sessionStorage.setItem("scorecard-start", String(absoluteNow()));
-        tick();
+        markStart();
       }
     };
     document.addEventListener("pointerdown", mark, true);
@@ -133,20 +135,24 @@ async function installWatcher(context) {
     document.addEventListener("pointerup", mark, true);
     document.addEventListener("mouseup", mark, true);
     document.addEventListener("keydown", mark, true);
-    if (document.documentElement) {
+    const observe = () => {
+      if (!document.documentElement || window.__scorecardObserving) return;
+      window.__scorecardObserving = true;
       new MutationObserver(tick).observe(document.documentElement, {
         childList: true,
         subtree: true,
         attributes: true,
         characterData: true,
       });
-    }
-    document.addEventListener("DOMContentLoaded", tick);
+    };
+    observe();
+    document.addEventListener("DOMContentLoaded", () => {
+      observe();
+      tick();
+    });
     const loop = () => {
-      if (!sessionStorage.getItem("scorecard-end")) {
-        if (sessionStorage.getItem("scorecard-active") === "1") tick();
-        requestAnimationFrame(loop);
-      }
+      if (sessionStorage.getItem("scorecard-active") === "1") tick();
+      requestAnimationFrame(loop);
     };
     requestAnimationFrame(loop);
   });
@@ -271,6 +277,11 @@ async function attempt(page, name, rate) {
   if (!(await prepare(page, name))) return { ok: false, ms: null, html: [] };
   const capture = startCapture(page);
   await arm(page, definitions[name]);
+  const already = await page.evaluate(() => (window.__scorecardReady ? window.__scorecardReady() : false));
+  if (already) {
+    await capture.finish();
+    return { ok: false, ms: null, html: [] };
+  }
   await act(page, name);
   const ended = await waitForEnd(page);
   const html = await capture.finish();
