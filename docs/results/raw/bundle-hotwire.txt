@@ -1,0 +1,31 @@
+command: bin/scorecard bundle --app=hotwire
+commit: 8d1357607454776a5fd3bcec3da8ca39faca49dd
+machine: host=cursor uname=Linux 6.12.115+ x86_64
+worktree: clean
+gzip: Zlib.gzip default compression of each shipped JS and CSS file, summed
+js_css_gzip_bytes: 46738
+asset http://127.0.0.1:3971/assets/application-078f7bdf.js: 65
+asset http://127.0.0.1:3971/assets/controllers/application-df50873a.js: 131
+asset http://127.0.0.1:3971/assets/controllers/board_controller-ab172d6b.js: 4459
+asset http://127.0.0.1:3971/assets/controllers/card_detail_controller-3636be1d.js: 434
+asset http://127.0.0.1:3971/assets/controllers/index-2ce648e1.js: 124
+asset http://127.0.0.1:3971/assets/hotwire-f00f7225.css: 720
+asset http://127.0.0.1:3971/assets/stimulus-loading-1fc53fe7.js: 1023
+asset http://127.0.0.1:3971/assets/stimulus.min-4b1e420e.js: 11072
+asset http://127.0.0.1:3971/assets/turbo.min-9fd88cd5.js: 28710
+drag a card across columns html failures: 0
+drag a card across columns html gzip bytes: 341
+drag a card across columns html responses: 1
+drag a card across columns html http://127.0.0.1:3971/hotwire/moves: 341
+keyboard-move a card html failures: 0
+keyboard-move a card html gzip bytes: 341
+keyboard-move a card html responses: 1
+keyboard-move a card html http://127.0.0.1:3971/hotwire/moves: 341
+bulk-select and move html failures: 0
+bulk-select and move html gzip bytes: 342
+bulk-select and move html responses: 1
+bulk-select and move html http://127.0.0.1:3971/hotwire/moves: 342
+open card detail html failures: 0
+open card detail html gzip bytes: 699
+open card detail html responses: 1
+open card detail html http://127.0.0.1:3971/hotwire/cards/5: 699

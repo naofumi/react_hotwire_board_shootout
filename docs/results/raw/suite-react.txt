@@ -1,0 +1,18 @@
+command: bin/scorecard suite --app=react
+commit: 8d1357607454776a5fd3bcec3da8ca39faca49dd
+machine: host=cursor uname=Linux 6.12.115+ x86_64
+worktree: clean
+scenario 1: pass
+scenario 2: pass
+scenario 3: pass
+scenario 4: pass
+scenario 5: pass
+scenario 6: pass
+scenario 7: pass
+scenario 8: pass
+scenario 9a: pass
+scenario 9b: pass
+scenario 10: pass
+scenario 11: pass
+playwright_exit: 0
+pass_rule: pass when every assertion attempt status is passed, otherwise fail
