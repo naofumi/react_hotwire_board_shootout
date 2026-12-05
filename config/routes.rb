@@ -7,6 +7,7 @@ Rails.application.routes.draw do
   namespace :hotwire do
     root to: "boards#show"
     get "cards/:id", to: "boards#show", as: :card
+    post "moves", to: "moves#create"
   end
 
   namespace :api do

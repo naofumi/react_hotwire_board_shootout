@@ -8,6 +8,7 @@ module Hotwire
       raise ActiveRecord::RecordNotFound if params[:id].present? && @open_card.nil?
 
       @focused_card = @open_card || find_card(params[:focused])
+      render layout: false if turbo_frame_request?
     end
 
     private

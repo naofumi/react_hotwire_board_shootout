@@ -1,7 +1,7 @@
 import { Controller } from "@hotwired/stimulus"
 
 export default class extends Controller {
-  static values = { returnPath: String }
+  static values = { returnPath: String, cardId: String }
 
   connect() {
     this.onCancel = (event) => {
@@ -20,6 +20,14 @@ export default class extends Controller {
     if (this.left) return
 
     this.left = true
-    Turbo.visit(this.returnPathValue)
+    if (this.element.open) this.element.close()
+    document.dispatchEvent(new CustomEvent("board:detail-closed", {
+      detail: { cardId: this.cardIdValue }
+    }))
+    history.pushState({}, "", this.returnPathValue)
+
+    const frame = document.getElementById("card_detail")
+    if (!frame) return
+    frame.loaded.then(() => frame.removeAttribute("src"))
   }
 }

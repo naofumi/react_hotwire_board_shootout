@@ -1,40 +1,30 @@
 <% content_for :title, @open_card&.title || @board.title %>
 
-<main class="board-page">
+<main
+  class="board-page"
+  data-controller="board"
+  data-board-move-url-value="<%= hotwire_moves_path %>"
+  data-action="pointerdown->board#start pointermove@document->board#move pointerup@document->board#drop pointercancel@document->board#cancel click->board#suppressClick:capture">
   <h1><%= @board.title %></h1>
 
-  <div class="board" data-testid="board">
-    <% @board.columns.each do |column| %>
-      <section class="column" data-testid="column" data-column-id="<%= column.id %>">
-        <h2><%= column.title %></h2>
-        <div class="cards">
-          <% column.cards.each do |card| %>
-            <% focused = card == @focused_card %>
-            <%= link_to card.title,
-                  hotwire_card_path(card),
-                  class: "card",
-                  autofocus: focused && @open_card.nil?,
-                  data: {
-                    testid: "card",
-                    card_id: card.id,
-                    selected: "false",
-                    focused: focused.to_s
-                  } %>
-          <% end %>
-        </div>
-      </section>
-    <% end %>
+  <p class="error-banner" role="alert" data-testid="error-banner" data-board-target="banner" hidden>Move failed</p>
+
+  <div class="board" data-testid="board" data-board-target="board">
+    <%= render "board", board: @board, focused_card: @focused_card, detail_open: @open_card.present? %>
   </div>
 </main>
 
-<% if @open_card %>
-  <dialog
-    class="card-detail"
-    data-testid="card-detail"
-    aria-labelledby="card-detail-title"
-    data-controller="card-detail"
-    data-card-detail-return-path-value="<%= hotwire_root_path(focused: @open_card.id) %>">
-    <h1 id="card-detail-title" data-testid="card-detail-title"><%= @open_card.title %></h1>
-    <button type="button" data-testid="card-detail-close" data-action="card-detail#close" autofocus>Close</button>
-  </dialog>
+<%= turbo_frame_tag "card_detail", data: { turbo_action: "advance" } do %>
+  <% if @open_card %>
+    <dialog
+      class="card-detail"
+      data-testid="card-detail"
+      aria-labelledby="card-detail-title"
+      data-controller="card-detail"
+      data-card-detail-card-id-value="<%= @open_card.id %>"
+      data-card-detail-return-path-value="<%= hotwire_root_path(focused: @open_card.id) %>">
+      <h1 id="card-detail-title" data-testid="card-detail-title"><%= @open_card.title %></h1>
+      <button type="button" data-testid="card-detail-close" data-action="card-detail#close" autofocus>Close</button>
+    </dialog>
+  <% end %>
 <% end %>

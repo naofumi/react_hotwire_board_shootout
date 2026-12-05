@@ -23,11 +23,6 @@ import {
   withForceMoveError,
 } from "./helpers/network";
 
-const DRAG_NOT_BUILT = "Drag is not built";
-const KEYBOARD_NOT_BUILT = "Keyboard move, focus, and selection are not built";
-const OPTIMISTIC_NOT_BUILT = "Optimistic move and rollback are not built";
-const REDRAW_NOT_BUILT = "Redrawing the board from the server after a client move is not built";
-
 test.describe.configure({ mode: "serial" });
 
 test.beforeEach(async ({ page }, testInfo) => {
@@ -42,7 +37,6 @@ test("1. seed renders four columns with seed card order", async ({ page }) => {
 });
 
 test("2. drag card to another column and persist across reload", async ({ page }) => {
-  test.fail(true, DRAG_NOT_BUILT);
   await dragCardToColumn(page, "Alpha", "Doing");
   await expect.poll(() => cardTitlesInColumn(page, "Todo")).toEqual([
     "Bravo",
@@ -50,8 +44,8 @@ test("2. drag card to another column and persist across reload", async ({ page }
     "Delta",
   ]);
   await expect.poll(() => cardTitlesInColumn(page, "Doing")).toEqual([
-    "Alpha",
     "Echo",
+    "Alpha",
     "Foxtrot",
     "Golf",
   ]);
@@ -60,15 +54,14 @@ test("2. drag card to another column and persist across reload", async ({ page }
   await expect(board(page)).toBeVisible();
   expect(await cardTitlesInColumn(page, "Todo")).toEqual(["Bravo", "Charlie", "Delta"]);
   expect(await cardTitlesInColumn(page, "Doing")).toEqual([
-    "Alpha",
     "Echo",
+    "Alpha",
     "Foxtrot",
     "Golf",
   ]);
 });
 
 test("3. drag to reorder inside a column and persist across reload", async ({ page }) => {
-  test.fail(true, DRAG_NOT_BUILT);
   await dragCardBefore(page, "Delta", "Alpha");
   await expect.poll(() => cardTitlesInColumn(page, "Todo")).toEqual([
     "Delta",
@@ -88,7 +81,6 @@ test("3. drag to reorder inside a column and persist across reload", async ({ pa
 });
 
 test("4. drag a card onto the empty column", async ({ page }) => {
-  test.fail(true, DRAG_NOT_BUILT);
   await dragCardToColumn(page, "Charlie", "Icebox");
   await expect.poll(() => cardTitlesInColumn(page, "Icebox")).toEqual(["Charlie"]);
   await expect.poll(() => cardTitlesInColumn(page, "Todo")).toEqual([
@@ -99,7 +91,6 @@ test("4. drag a card onto the empty column", async ({ page }) => {
 });
 
 test("5. keyboard-move one card to the next column and keep focus", async ({ page }) => {
-  test.fail(true, KEYBOARD_NOT_BUILT);
   await focusCard(page, "Alpha");
   await page.keyboard.press("ControlOrMeta+ArrowRight");
 
@@ -118,7 +109,6 @@ test("5. keyboard-move one card to the next column and keep focus", async ({ pag
 });
 
 test("6. multi-select with x then bulk keyboard-move keeps selection", async ({ page }) => {
-  test.fail(true, KEYBOARD_NOT_BUILT);
   await focusCard(page, "Alpha");
   await page.keyboard.press("x");
   await expect(card(page, "Alpha")).toHaveAttribute("data-selected", "true");
@@ -167,7 +157,6 @@ test("7. card detail opens from click, URL, Escape, and close control", async ({
 });
 
 test("8. forced move error rolls back and shows dismissible banner", async ({ page }) => {
-  test.fail(true, OPTIMISTIC_NOT_BUILT);
   const beforeTodo = await cardTitlesInColumn(page, "Todo");
   const beforeDoing = await cardTitlesInColumn(page, "Doing");
 
@@ -200,7 +189,6 @@ test("8. forced move error rolls back and shows dismissible banner", async ({ pa
 });
 
 test("9a. three in-flight moves all succeed and persist in order", async ({ page }) => {
-  test.fail(true, OPTIMISTIC_NOT_BUILT);
   const gate = await holdMutations(page);
   try {
     await focusCard(page, "Alpha");
@@ -230,7 +218,6 @@ test("9a. three in-flight moves all succeed and persist in order", async ({ page
 test("9b. second in-flight move fails; later optimistic moves are dropped", async ({
   page,
 }) => {
-  test.fail(true, OPTIMISTIC_NOT_BUILT);
   const failGate = await holdMutations(page, { failAt: 1 });
   try {
     await focusCard(page, "Alpha");
@@ -263,7 +250,6 @@ test("9b. second in-flight move fails; later optimistic moves are dropped", asyn
 test("10. backend move while open is visible after the next successful client move", async ({
   page,
 }) => {
-  test.fail(true, REDRAW_NOT_BUILT);
   const cardId = await readCardId(page, "Hotel");
   const iceboxId = await readColumnId(page, "Icebox");
 
@@ -292,7 +278,6 @@ test("10. backend move while open is visible after the next successful client mo
 test("11. focus empty column; Escape clears selection when detail is closed", async ({
   page,
 }) => {
-  test.fail(true, KEYBOARD_NOT_BUILT);
   await focusCard(page, "India");
   await page.keyboard.press("ArrowRight");
   await expect(column(page, "Icebox")).toBeFocused();

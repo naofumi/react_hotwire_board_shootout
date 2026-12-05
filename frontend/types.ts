@@ -25,7 +25,7 @@ export type Board = {
 
 export type FocusTarget =
   | { readonly kind: "card"; readonly cardId: CardId }
-  | { readonly kind: "column"; readonly columnId: ColumnId };
+  | { readonly kind: "column"; readonly columnId: ColumnId; readonly index: number };
 
 export function asCardId(value: string): CardId {
   if (value.length === 0) throw new Error("Card id is empty");
