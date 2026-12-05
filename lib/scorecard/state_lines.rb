@@ -32,7 +32,7 @@ module Scorecard
         end
 
         decision = entry[app.to_sym]
-        language = relative.end_with?(".rb") ? :ruby : :js
+        language = relative.end_with?(".rb", ".erb") ? :ruby : :js
         count = count_decision(source, language, decision, relative, invalid_lines)
         next if count.nil?
 
@@ -70,14 +70,18 @@ module Scorecard
         Lines.count(source, language)
       when :exclude
         0
-      when :lines
+      when :lines, :except
         code_numbers = Lines.code_line_numbers(source, language)
         missing = decision[:lines] - code_numbers
         if missing.any?
           invalid_lines << relative
           return nil
         end
-        decision[:lines].length
+        if decision[:mode] == :except
+          (code_numbers - decision[:lines]).length
+        else
+          decision[:lines].length
+        end
       else
         invalid_lines << relative
         nil

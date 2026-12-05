@@ -6,13 +6,15 @@ module Scorecard
       "On the client, count selection, focus, pending optimistic moves, rollback, and in-progress drag order. " \
       "On the server, count code that computes and persists card order, and code that builds the board payload the UI uses. " \
       "Do not count render markup, CSS, tests, seeds, or route wiring. " \
+      "Both apps count the server code that builds the board state the UI shows. React counts the JSON payload builders. Hotwire counts the ERB lines that derive focus, autofocus, and the open card, not the surrounding markup. " \
+      "Lines that only paint a lifted card, a dragging class, or a placeholder size are not counted. " \
       "Each scanned source file is locked to the bytes this rule names. " \
       "A whole-file include counts every code line in that file. " \
       "A line include counts only the listed code lines. " \
       "If a scanned file is missing from this rule, or a locked file's bytes changed, state_lines is not measured."
 
-    SCAN_ROOTS = %w[frontend app/javascript app/models app/controllers].freeze
-    EXTENSIONS = %w[.rb .js .ts .tsx .css].freeze
+    SCAN_ROOTS = %w[frontend app/javascript app/models app/controllers app/views].freeze
+    EXTENSIONS = %w[.rb .js .ts .tsx .css .erb].freeze
 
     module_function
 
@@ -30,6 +32,10 @@ module Scorecard
 
     def lines(*numbers)
       { mode: :lines, lines: numbers.freeze }
+    end
+
+    def except(*numbers)
+      { mode: :except, lines: numbers.freeze }
     end
 
     def entry(sha256:, react:, hotwire:, reason:, borderline: false)
@@ -125,8 +131,12 @@ module Scorecard
         "app/javascript/controllers/board_controller.js" => entry(
           sha256: "6a08cfd3a8879b60252dfe11d222079dffb99463f9622494ea107ba893abad6f",
           react: exclude,
-          hotwire: include_all,
-          reason: "Holds Hotwire selection, focus, pending moves, rollback, and in-progress drag order. React does not run it.",
+          hotwire: except(
+            240, 241, 242, 243, 244, 245, 246, 247,
+            342, 352, 379, 380, 381, 382, 383, 384, 385, 386, 391, 397, 398, 411,
+            564, 565, 566, 567, 568, 569, 570
+          ),
+          reason: "Holds Hotwire selection, focus, pending moves, rollback, and in-progress drag order. The excluded lines only paint the lifted card, the dragging class, placeholder height, or the focused and selected attributes. React does not run it.",
           borderline: true
         ),
         "app/javascript/controllers/card_detail_controller.js" => entry(
@@ -216,9 +226,9 @@ module Scorecard
         ),
         "frontend/drag.ts" => entry(
           sha256: "bddc848c42797260f0d156e15fcb87a55b31b576e5faaba9d01eb1f82e787bb2",
-          react: include_all,
+          react: except(47, 61, 70, 87),
           hotwire: exclude,
-          reason: "Holds the in-progress drag and the drop index. Hotwire does not run it.",
+          reason: "Holds the in-progress drag and the drop index. The excluded lines only toggle the dragging class. Hotwire does not run it.",
           borderline: true
         ),
         "frontend/CardDetail.tsx" => entry(
@@ -264,6 +274,44 @@ module Scorecard
           hotwire: exclude,
           reason: "Type declarations. They do not hold, derive, or sync state.",
           borderline: true
+        ),
+        "app/views/hotwire/boards/_board.html.erb" => entry(
+          sha256: "6bd43f12f88823a2a992d488cbd8f0cebb9835bc5b78d4d1df362663c18d6c3d",
+          react: exclude,
+          hotwire: lines(1, 2, 8, 13, 18),
+          reason: "Derives the focused card, whether detail is open, autofocus, and the focused attribute. The card markup and the constant selected flag are not counted. React does not render this partial.",
+          borderline: true
+        ),
+        "app/views/hotwire/boards/show.html.erb" => entry(
+          sha256: "ee8744e44084c6cce69cdbe4af9aa225e104ec38d3bda459f6ca6b31816b86bf",
+          react: exclude,
+          hotwire: lines(13, 18),
+          reason: "Passes the focused card and the open card into the board, and branches on the open card. The dialog markup is not counted. React does not render this view.",
+          borderline: true
+        ),
+        "app/views/layouts/application.html.erb" => entry(
+          sha256: "9528be0d4a518da315997110f01725a960bb04eb89da22f34877c456c3dda6b8",
+          react: exclude,
+          hotwire: exclude,
+          reason: "Layout markup."
+        ),
+        "app/views/layouts/hotwire.html.erb" => entry(
+          sha256: "f4cc1c7539cbda9ee8128d94bf91b1743b5b58dcd1c645bb7442cc0d8866e37c",
+          react: exclude,
+          hotwire: exclude,
+          reason: "Layout markup and asset tags."
+        ),
+        "app/views/layouts/react.html.erb" => entry(
+          sha256: "bca15902df22b45f1da43bb8049dd6649468531091b098e1ed6cc774b1f2339e",
+          react: exclude,
+          hotwire: exclude,
+          reason: "Layout markup and asset tags."
+        ),
+        "app/views/react/show.html.erb" => entry(
+          sha256: "2873cbefe5c2b785808c7f0e9f1ebe16666b6b40f82f4e2aa169cc89964f34f5",
+          react: exclude,
+          hotwire: exclude,
+          reason: "Render mount."
         )
       }
     end

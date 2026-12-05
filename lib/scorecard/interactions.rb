@@ -39,26 +39,10 @@ module Scorecard
       rows << Report::Row.new(key: "runs", value: runs, measured: false)
       NAMES.each do |name|
         result = payload.fetch("interactions").fetch(name)
-        samples = Array(result["samples_ms"]).map { |sample| BigDecimal(sample) }
         failures = Integer(result.fetch("failures"))
-        complete = result["ok"] == true && failures.zero? && samples.length == runs
-        rows << Report::Row.new(
-          key: "#{name} median ms",
-          value: complete ? Stats.median(samples) : nil,
-          measured: true
-        )
-        rows << Report::Row.new(
-          key: "#{name} p95 ms",
-          value: complete ? Stats.p95(samples) : nil,
-          measured: true
-        )
-        rows << Report::Row.new(key: "#{name} failures", value: failures, measured: true)
-        rows << Report::Row.new(key: "#{name} samples", value: complete ? samples.length : nil, measured: true)
-        next unless complete
-
-        samples.each_with_index do |sample, index|
-          rows << Report::Row.new(key: "#{name} sample #{index + 1}", value: sample, measured: true)
-        end
+        rows.concat(sample_rows(name, "optimistic", result["samples_ms"], failures, runs)) if result.key?("server_samples_ms")
+        rows.concat(sample_rows(name, nil, result["samples_ms"], failures, runs)) unless result.key?("server_samples_ms")
+        rows.concat(sample_rows(name, "server confirmed", result["server_samples_ms"], failures, runs)) if result.key?("server_samples_ms")
       end
       rows
     end
@@ -85,13 +69,32 @@ module Scorecard
       rows
     end
 
+    def self.sample_rows(name, label, raw_samples, failures, runs)
+      samples = Array(raw_samples).map { |sample| BigDecimal(sample) }
+      complete = failures.zero? && samples.length == runs
+      prefix = label ? "#{name} #{label}" : name
+      rows = [
+        Report::Row.new(key: "#{prefix} median ms", value: complete ? Stats.median(samples) : nil, measured: true),
+        Report::Row.new(key: "#{prefix} p95 ms", value: complete ? Stats.p95(samples) : nil, measured: true),
+        Report::Row.new(key: "#{prefix} failures", value: failures, measured: true),
+        Report::Row.new(key: "#{prefix} samples", value: complete ? samples.length : nil, measured: true)
+      ]
+      return rows unless complete
+
+      samples.each_with_index do |sample, index|
+        rows << Report::Row.new(key: "#{prefix} sample #{index + 1}", value: sample, measured: true)
+      end
+      rows
+    end
+
     def self.definition_rows(payload)
       payload.fetch("definitions").map do |name, definition|
-        Report::Row.new(
-          key: "#{name} interval",
-          value: "start #{definition.fetch("start")}. end #{definition.fetch("end")}.",
-          measured: false
-        )
+        text = if definition["server_end"]
+          "start #{definition.fetch("start")}. optimistic end #{definition.fetch("end")}. server confirmed end #{definition.fetch("server_end")}."
+        else
+          "start #{definition.fetch("start")}. end #{definition.fetch("end")}."
+        end
+        Report::Row.new(key: "#{name} interval", value: text, measured: false)
       end
     end
   end

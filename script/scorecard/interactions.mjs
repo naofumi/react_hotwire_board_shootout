@@ -18,15 +18,17 @@ const boardPath = app === "react" ? "/react" : "/hotwire";
 
 const definitions = {
   "drag a card across columns": {
-    start: "pointerup or mouseup that drops Alpha on Doing",
-    end: "the first DOM mutation or animation frame where Alpha is inside the Doing column",
-    check: "cardInColumn",
+    start: "pointerup or mouseup that drops Alpha on Doing, before the app's drop handler",
+    end: "Alpha is a normal card in Doing, with no lifted card, no drag placeholder, and no dragging class",
+    serverEnd: "the first animation frame after the move response body is available on which that committed card is still shown",
+    check: "committedDrop",
     args: ["Alpha", "Doing"],
     startEvent: "pointerup",
   },
   "keyboard-move a card": {
     start: "keydown of ArrowRight while Control or Meta is held, after Alpha is focused",
     end: "the first DOM mutation or animation frame where Alpha is inside Doing and data-focused is true",
+    serverEnd: "the first animation frame after the move response body is available on which Alpha is still inside Doing and data-focused is true",
     check: "focusedInColumn",
     args: ["Alpha", "Doing"],
     startEvent: "move-key",
@@ -34,6 +36,7 @@ const definitions = {
   "bulk-select and move": {
     start: "keydown of ArrowRight while Control or Meta is held, after Alpha and Bravo are selected",
     end: "the first DOM mutation or animation frame where Alpha and Bravo are inside Doing and data-selected is true",
+    serverEnd: "the first animation frame after the move response body is available on which Alpha and Bravo are still inside Doing and data-selected is true",
     check: "selectedInColumn",
     args: ["Alpha", "Doing", "Bravo"],
     startEvent: "move-key",
@@ -80,6 +83,19 @@ async function installWatcher(context) {
       if (!column) return false;
       return [...column.querySelectorAll("[data-testid=card]")].some((card) => titleOf(card) === cardTitle);
     };
+    const committedDrop = (cardTitle, columnName) => {
+      if (document.querySelector(".is-lifted, .card-placeholder, .is-dragging-card, .board-page.is-dragging")) return false;
+      if (document.body.classList.contains("is-dragging")) return false;
+      const column = columnByName(columnName);
+      if (!column) return false;
+      return [...column.querySelectorAll("[data-testid=card]")].some((card) => {
+        return (
+          titleOf(card) === cardTitle &&
+          !card.classList.contains("is-lifted") &&
+          !card.classList.contains("is-dragging-card")
+        );
+      });
+    };
     const markedInColumn = (cardTitle, columnName, attribute) => {
       const column = columnByName(columnName);
       if (!column) return false;
@@ -92,6 +108,7 @@ async function installWatcher(context) {
       if (!check) return false;
       const args = JSON.parse(sessionStorage.getItem("scorecard-args") || "[]");
       if (check === "cardInColumn") return cardInColumn(args[0], args[1]);
+      if (check === "committedDrop") return committedDrop(args[0], args[1]);
       if (check === "focusedInColumn") return markedInColumn(args[0], args[1], "data-focused");
       if (check === "selectedInColumn") {
         return markedInColumn(args[0], args[1], "data-selected") && markedInColumn(args[2], args[1], "data-selected");
@@ -104,6 +121,37 @@ async function installWatcher(context) {
       return false;
     };
     window.__scorecardReady = ready;
+    if (!window.__scorecardFetch) {
+      window.__scorecardFetch = true;
+      const originalFetch = window.fetch.bind(window);
+      window.fetch = (input, init) => {
+        const url = typeof input === "string" ? input : input instanceof Request ? input.url : "";
+        const result = originalFetch(input, init);
+        if (!/\/moves(?:\?|$)/.test(String(url))) return result;
+        return result.then((response) => {
+          if (response.ok) {
+            response
+              .clone()
+              .text()
+              .then(() => {
+                const stamp = (left) => {
+                  if (sessionStorage.getItem("scorecard-server-end")) return;
+                  if (!sessionStorage.getItem("scorecard-start")) return;
+                  if (window.__scorecardReady && window.__scorecardReady()) {
+                    sessionStorage.setItem("scorecard-server-end", String(absoluteNow()));
+                    return;
+                  }
+                  if (left <= 0) return;
+                  requestAnimationFrame(() => stamp(left - 1));
+                };
+                requestAnimationFrame(() => stamp(60));
+              })
+              .catch(() => {});
+          }
+          return response;
+        });
+      };
+    }
     const tick = () => {
       const start = sessionStorage.getItem("scorecard-start");
       if (!start) return;
@@ -114,6 +162,7 @@ async function installWatcher(context) {
     const markStart = () => {
       sessionStorage.setItem("scorecard-start", String(absoluteNow()));
       sessionStorage.removeItem("scorecard-end");
+      sessionStorage.removeItem("scorecard-server-end");
       tick();
     };
     const mark = (event) => {
@@ -195,6 +244,7 @@ async function clearMarks(page) {
     sessionStorage.removeItem("scorecard-start-event");
     sessionStorage.removeItem("scorecard-start");
     sessionStorage.removeItem("scorecard-end");
+    sessionStorage.removeItem("scorecard-server-end");
   });
 }
 
@@ -228,6 +278,7 @@ async function arm(page, definition) {
     sessionStorage.setItem("scorecard-start-event", definition.startEvent);
     sessionStorage.removeItem("scorecard-start");
     sessionStorage.removeItem("scorecard-end");
+    sessionStorage.removeItem("scorecard-server-end");
   }, definition);
 }
 
@@ -245,11 +296,11 @@ async function act(page, name) {
   await page.keyboard.press("ControlOrMeta+ArrowRight");
 }
 
-async function waitForEnd(page) {
+async function waitForMark(page, key) {
   const deadline = Date.now() + 5000;
   while (Date.now() < deadline) {
-    const ended = await page.evaluate(() => sessionStorage.getItem("scorecard-end")).catch(() => null);
-    if (ended) return true;
+    const value = await page.evaluate((mark) => sessionStorage.getItem(mark), key).catch(() => null);
+    if (value) return true;
     await page.waitForTimeout(50);
   }
   return false;
@@ -259,10 +310,17 @@ async function readSample(page) {
   return page.evaluate(() => {
     const start = sessionStorage.getItem("scorecard-start");
     const end = sessionStorage.getItem("scorecard-end");
+    const serverEnd = sessionStorage.getItem("scorecard-server-end");
     if (!start || !end || !window.__scorecardReady || !window.__scorecardReady()) return null;
     const value = Number(end) - Number(start);
     if (!Number.isFinite(value) || value < 0) return null;
-    return String(value);
+    const sample = { ms: String(value) };
+    if (serverEnd) {
+      const serverValue = Number(serverEnd) - Number(start);
+      if (!Number.isFinite(serverValue) || serverValue < value) return null;
+      sample.serverMs = String(serverValue);
+    }
+    return sample;
   });
 }
 
@@ -283,23 +341,29 @@ async function attempt(page, name, rate) {
     return { ok: false, ms: null, html: [] };
   }
   await act(page, name);
-  const ended = await waitForEnd(page);
+  const ended = await waitForMark(page, "scorecard-end");
+  const needsServer = Boolean(definitions[name].serverEnd);
+  const serverEnded = ended && mode === "latency" && needsServer ? await waitForMark(page, "scorecard-server-end") : true;
   if (ended && mode === "html") {
     await page.waitForTimeout(100);
     await page.waitForLoadState("networkidle", { timeout: 5000 }).catch(() => {});
   }
   const html = await capture.finish();
-  if (!ended) return { ok: false, ms: null, html };
-  const ms = await readSample(page);
-  if (mode === "latency" && ms == null) return { ok: false, ms: null, html };
-  return { ok: true, ms, html };
+  if (!ended || !serverEnded) return { ok: false, ms: null, serverMs: null, html };
+  const sample = await readSample(page);
+  if (mode === "latency" && (sample == null || (needsServer && sample.serverMs == null))) {
+    return { ok: false, ms: null, serverMs: null, html };
+  }
+  return { ok: true, ms: sample ? sample.ms : null, serverMs: sample ? sample.serverMs : null, html };
 }
 
 async function measure(page, name, rate) {
   const attempts = mode === "html" ? 1 : runs;
   const samples = [];
+  const serverSamples = [];
   let failures = 0;
   let html = [];
+  const needsServer = Boolean(definitions[name].serverEnd);
   for (let index = 0; index < attempts; index += 1) {
     let result;
     try {
@@ -314,15 +378,18 @@ async function measure(page, name, rate) {
       break;
     }
     samples.push(result.ms);
+    if (needsServer) serverSamples.push(result.serverMs);
     html = result.html;
   }
   const ok = failures === 0 && (mode === "html" ? true : samples.length === runs);
-  return {
+  const measured = {
     ok,
     failures,
     samples_ms: mode === "latency" && ok ? samples : [],
     html: mode === "html" && ok ? html : [],
   };
+  if (needsServer) measured.server_samples_ms = mode === "latency" && ok ? serverSamples : [];
+  return measured;
 }
 
 const rate = mode === "latency" ? readThrottle() : null;
@@ -343,7 +410,11 @@ try {
     definitions: Object.fromEntries(
       Object.entries(definitions).map(([name, definition]) => [
         name,
-        { start: definition.start, end: definition.end },
+        {
+          start: definition.start,
+          end: definition.end,
+          ...(definition.serverEnd ? { server_end: definition.serverEnd } : {}),
+        },
       ]),
     ),
     interactions,
