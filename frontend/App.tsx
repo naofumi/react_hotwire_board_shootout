@@ -1,8 +1,10 @@
 import { useCallback, useEffect, useReducer, useRef, useState } from "react";
 import { BrowserRouter, Outlet, Route, Routes, useNavigate, useParams } from "react-router";
-import { fetchBoard, findCard } from "./api";
+import { fetchBoard, postMove } from "./api";
 import { CardDetail } from "./CardDetail";
-import { boardReducer, initialBoardState } from "./state";
+import { useBoardDrag } from "./drag";
+import { findCard } from "./order";
+import { boardReducer, displayBoard, initialBoardState } from "./state";
 import { asCardId, type Card, type CardId, type Column, type FocusTarget } from "./types";
 
 export function App() {
@@ -24,6 +26,9 @@ function BoardPage() {
   const [state, dispatch] = useReducer(boardReducer, initialBoardState);
   const [loadError, setLoadError] = useState<string | null>(null);
   const detailWasOpen = useRef(false);
+  const sentMoveIds = useRef(new Set<number>());
+
+  useBoardDrag(dispatch);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -54,6 +59,31 @@ function BoardPage() {
     detailWasOpen.current = open;
   }, [cardIdParam, state.focus]);
 
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      if (document.querySelector("dialog[open]")) return;
+      dispatch({ type: "dismissError" });
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, []);
+
+  useEffect(() => {
+    for (const move of state.pending) {
+      if (move.result !== null || sentMoveIds.current.has(move.id)) continue;
+      sentMoveIds.current.add(move.id);
+      const moveId = move.id;
+      postMove(move)
+        .then((board) => {
+          dispatch({ type: "settleMove", id: moveId, board });
+        })
+        .catch(() => {
+          dispatch({ type: "failMove", id: moveId });
+        });
+    }
+  }, [state.pending]);
+
   const closeDetail = useCallback(() => {
     navigate("/");
   }, [navigate]);
@@ -66,7 +96,7 @@ function BoardPage() {
     [navigate],
   );
 
-  const board = state.serverBoard;
+  const board = displayBoard(state);
   if (loadError) return <p role="alert">{loadError}</p>;
   if (!board) return <p>Loading board</p>;
 
@@ -75,6 +105,11 @@ function BoardPage() {
 
   return (
     <>
+      {state.error ? (
+        <p className="error-banner" data-testid="error-banner" role="alert">
+          {state.error}
+        </p>
+      ) : null}
       <main data-testid="board">
         <h1 className="visually-hidden">{board.title}</h1>
         <div className="board-columns">
@@ -84,6 +119,7 @@ function BoardPage() {
               column={column}
               focus={state.focus}
               selectedIds={state.selectedIds}
+              draggingCardId={state.drag?.cardId ?? null}
               onOpenCard={openCard}
             />
           ))}
@@ -99,10 +135,11 @@ type ColumnViewProps = {
   column: Column;
   focus: FocusTarget | null;
   selectedIds: ReadonlySet<CardId>;
+  draggingCardId: CardId | null;
   onOpenCard: (cardId: CardId) => void;
 };
 
-function ColumnView({ column, focus, selectedIds, onOpenCard }: ColumnViewProps) {
+function ColumnView({ column, focus, selectedIds, draggingCardId, onOpenCard }: ColumnViewProps) {
   const focused = focus?.kind === "column" && focus.columnId === column.id;
   return (
     <section
@@ -119,6 +156,7 @@ function ColumnView({ column, focus, selectedIds, onOpenCard }: ColumnViewProps)
               card={card}
               focused={focus?.kind === "card" && focus.cardId === card.id}
               selected={selectedIds.has(card.id)}
+              dragging={draggingCardId === card.id}
               onOpen={onOpenCard}
             />
           </li>
@@ -132,14 +170,15 @@ type CardViewProps = {
   card: Card;
   focused: boolean;
   selected: boolean;
+  dragging: boolean;
   onOpen: (cardId: CardId) => void;
 };
 
-function CardView({ card, focused, selected, onOpen }: CardViewProps) {
+function CardView({ card, focused, selected, dragging, onOpen }: CardViewProps) {
   return (
     <button
       type="button"
-      className="card"
+      className={dragging ? "card is-dragging-card" : "card"}
       data-testid="card"
       data-card-id={card.id}
       data-selected={selected ? "true" : "false"}
