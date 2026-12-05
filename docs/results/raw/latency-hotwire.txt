@@ -1,0 +1,183 @@
+command: bin/scorecard latency --app=hotwire --runs=20
+commit: 8d1357607454776a5fd3bcec3da8ca39faca49dd
+machine: host=cursor uname=Linux 6.12.115+ x86_64
+worktree: clean
+cpu_throttle_file: scorecard/cpu_throttle_rate
+rails_env: test
+assets: bin/vite build
+nproc: 4
+uptime: 02:14:45 up 5 min,  0 user,  load average: 0.33, 0.34, 0.15
+drag a card across columns interval: start pointerup or mouseup that drops Alpha on Doing, before the app's drop handler. optimistic end Alpha is a normal card in Doing, with no lifted card, no drag placeholder, and no dragging class. server confirmed end the first animation frame after the move response body is available on which that committed card is still shown.
+keyboard-move a card interval: start keydown of ArrowRight while Control or Meta is held, after Alpha is focused. optimistic end the first DOM mutation or animation frame where Alpha is inside Doing and data-focused is true. server confirmed end the first animation frame after the move response body is available on which Alpha is still inside Doing and data-focused is true.
+bulk-select and move interval: start keydown of ArrowRight while Control or Meta is held, after Alpha and Bravo are selected. optimistic end the first DOM mutation or animation frame where Alpha and Bravo are inside Doing and data-selected is true. server confirmed end the first animation frame after the move response body is available on which Alpha and Bravo are still inside Doing and data-selected is true.
+open card detail interval: start pointerdown or mousedown on Echo, whichever arrives first. end the first DOM mutation or animation frame where the card-detail title shows Echo.
+cpu_throttle_rate: 1
+runs: 20
+drag a card across columns optimistic median ms: 1.0499267578125
+drag a card across columns optimistic p95 ms: 1.699951171875
+drag a card across columns optimistic failures: 0
+drag a card across columns optimistic samples: 20
+drag a card across columns optimistic sample 1: 1.699951171875
+drag a card across columns optimistic sample 2: 1.0
+drag a card across columns optimistic sample 3: 1.199951171875
+drag a card across columns optimistic sample 4: 1.10009765625
+drag a card across columns optimistic sample 5: 1.0
+drag a card across columns optimistic sample 6: 0.89990234375
+drag a card across columns optimistic sample 7: 1.099853515625
+drag a card across columns optimistic sample 8: 0.89990234375
+drag a card across columns optimistic sample 9: 1.0
+drag a card across columns optimistic sample 10: 1.10009765625
+drag a card across columns optimistic sample 11: 1.0
+drag a card across columns optimistic sample 12: 1.0
+drag a card across columns optimistic sample 13: 1.0
+drag a card across columns optimistic sample 14: 1.0
+drag a card across columns optimistic sample 15: 2.0
+drag a card across columns optimistic sample 16: 1.300048828125
+drag a card across columns optimistic sample 17: 1.300048828125
+drag a card across columns optimistic sample 18: 1.099853515625
+drag a card across columns optimistic sample 19: 1.099853515625
+drag a card across columns optimistic sample 20: 1.0
+drag a card across columns server confirmed median ms: 31.199951171875
+drag a card across columns server confirmed p95 ms: 31.900146484375
+drag a card across columns server confirmed failures: 0
+drag a card across columns server confirmed samples: 20
+drag a card across columns server confirmed sample 1: 31.199951171875
+drag a card across columns server confirmed sample 2: 31.900146484375
+drag a card across columns server confirmed sample 3: 31.300048828125
+drag a card across columns server confirmed sample 4: 31.900146484375
+drag a card across columns server confirmed sample 5: 30.699951171875
+drag a card across columns server confirmed sample 6: 30.89990234375
+drag a card across columns server confirmed sample 7: 31.0
+drag a card across columns server confirmed sample 8: 28.5
+drag a card across columns server confirmed sample 9: 30.5
+drag a card across columns server confirmed sample 10: 31.5
+drag a card across columns server confirmed sample 11: 30.199951171875
+drag a card across columns server confirmed sample 12: 31.0
+drag a card across columns server confirmed sample 13: 32.0
+drag a card across columns server confirmed sample 14: 31.60009765625
+drag a card across columns server confirmed sample 15: 30.7001953125
+drag a card across columns server confirmed sample 16: 31.2001953125
+drag a card across columns server confirmed sample 17: 31.7001953125
+drag a card across columns server confirmed sample 18: 31.199951171875
+drag a card across columns server confirmed sample 19: 31.7998046875
+drag a card across columns server confirmed sample 20: 29.199951171875
+keyboard-move a card optimistic median ms: 0.89990234375
+keyboard-move a card optimistic p95 ms: 1.0
+keyboard-move a card optimistic failures: 0
+keyboard-move a card optimistic samples: 20
+keyboard-move a card optimistic sample 1: 1.0
+keyboard-move a card optimistic sample 2: 0.800048828125
+keyboard-move a card optimistic sample 3: 0.89990234375
+keyboard-move a card optimistic sample 4: 0.800048828125
+keyboard-move a card optimistic sample 5: 0.89990234375
+keyboard-move a card optimistic sample 6: 0.900146484375
+keyboard-move a card optimistic sample 7: 1.0
+keyboard-move a card optimistic sample 8: 0.900146484375
+keyboard-move a card optimistic sample 9: 1.0
+keyboard-move a card optimistic sample 10: 1.0
+keyboard-move a card optimistic sample 11: 0.900146484375
+keyboard-move a card optimistic sample 12: 0.800048828125
+keyboard-move a card optimistic sample 13: 0.800048828125
+keyboard-move a card optimistic sample 14: 0.900146484375
+keyboard-move a card optimistic sample 15: 0.89990234375
+keyboard-move a card optimistic sample 16: 1.0
+keyboard-move a card optimistic sample 17: 0.89990234375
+keyboard-move a card optimistic sample 18: 0.89990234375
+keyboard-move a card optimistic sample 19: 0.89990234375
+keyboard-move a card optimistic sample 20: 0.800048828125
+keyboard-move a card server confirmed median ms: 26.849853515625
+keyboard-move a card server confirmed p95 ms: 30.0
+keyboard-move a card server confirmed failures: 0
+keyboard-move a card server confirmed samples: 20
+keyboard-move a card server confirmed sample 1: 24.5
+keyboard-move a card server confirmed sample 2: 24.800048828125
+keyboard-move a card server confirmed sample 3: 26.89990234375
+keyboard-move a card server confirmed sample 4: 27.5
+keyboard-move a card server confirmed sample 5: 23.7998046875
+keyboard-move a card server confirmed sample 6: 27.2001953125
+keyboard-move a card server confirmed sample 7: 26.699951171875
+keyboard-move a card server confirmed sample 8: 23.800048828125
+keyboard-move a card server confirmed sample 9: 24.199951171875
+keyboard-move a card server confirmed sample 10: 26.7998046875
+keyboard-move a card server confirmed sample 11: 24.300048828125
+keyboard-move a card server confirmed sample 12: 30.0
+keyboard-move a card server confirmed sample 13: 27.10009765625
+keyboard-move a card server confirmed sample 14: 29.300048828125
+keyboard-move a card server confirmed sample 15: 24.699951171875
+keyboard-move a card server confirmed sample 16: 27.900146484375
+keyboard-move a card server confirmed sample 17: 27.10009765625
+keyboard-move a card server confirmed sample 18: 30.199951171875
+keyboard-move a card server confirmed sample 19: 27.39990234375
+keyboard-move a card server confirmed sample 20: 24.89990234375
+bulk-select and move optimistic median ms: 0.89990234375
+bulk-select and move optimistic p95 ms: 1.0
+bulk-select and move optimistic failures: 0
+bulk-select and move optimistic samples: 20
+bulk-select and move optimistic sample 1: 0.89990234375
+bulk-select and move optimistic sample 2: 0.7998046875
+bulk-select and move optimistic sample 3: 1.0
+bulk-select and move optimistic sample 4: 0.89990234375
+bulk-select and move optimistic sample 5: 0.900146484375
+bulk-select and move optimistic sample 6: 1.0
+bulk-select and move optimistic sample 7: 0.800048828125
+bulk-select and move optimistic sample 8: 0.900146484375
+bulk-select and move optimistic sample 9: 1.0
+bulk-select and move optimistic sample 10: 1.0
+bulk-select and move optimistic sample 11: 1.10009765625
+bulk-select and move optimistic sample 12: 0.89990234375
+bulk-select and move optimistic sample 13: 0.800048828125
+bulk-select and move optimistic sample 14: 0.800048828125
+bulk-select and move optimistic sample 15: 0.800048828125
+bulk-select and move optimistic sample 16: 0.699951171875
+bulk-select and move optimistic sample 17: 0.800048828125
+bulk-select and move optimistic sample 18: 0.800048828125
+bulk-select and move optimistic sample 19: 0.900146484375
+bulk-select and move optimistic sample 20: 0.7998046875
+bulk-select and move server confirmed median ms: 23.60009765625
+bulk-select and move server confirmed p95 ms: 24.400146484375
+bulk-select and move server confirmed failures: 0
+bulk-select and move server confirmed samples: 20
+bulk-select and move server confirmed sample 1: 20.39990234375
+bulk-select and move server confirmed sample 2: 20.599853515625
+bulk-select and move server confirmed sample 3: 22.39990234375
+bulk-select and move server confirmed sample 4: 24.199951171875
+bulk-select and move server confirmed sample 5: 23.5
+bulk-select and move server confirmed sample 6: 24.400146484375
+bulk-select and move server confirmed sample 7: 22.199951171875
+bulk-select and move server confirmed sample 8: 24.2001953125
+bulk-select and move server confirmed sample 9: 24.199951171875
+bulk-select and move server confirmed sample 10: 23.60009765625
+bulk-select and move server confirmed sample 11: 24.300048828125
+bulk-select and move server confirmed sample 12: 22.5
+bulk-select and move server confirmed sample 13: 23.60009765625
+bulk-select and move server confirmed sample 14: 22.39990234375
+bulk-select and move server confirmed sample 15: 25.400146484375
+bulk-select and move server confirmed sample 16: 22.199951171875
+bulk-select and move server confirmed sample 17: 24.199951171875
+bulk-select and move server confirmed sample 18: 23.7001953125
+bulk-select and move server confirmed sample 19: 23.900146484375
+bulk-select and move server confirmed sample 20: 23.39990234375
+open card detail median ms: 30.0
+open card detail p95 ms: 31.0
+open card detail failures: 0
+open card detail samples: 20
+open card detail sample 1: 29.60009765625
+open card detail sample 2: 29.900146484375
+open card detail sample 3: 30.0
+open card detail sample 4: 30.0
+open card detail sample 5: 28.5
+open card detail sample 6: 29.699951171875
+open card detail sample 7: 29.599853515625
+open card detail sample 8: 31.199951171875
+open card detail sample 9: 29.900146484375
+open card detail sample 10: 30.300048828125
+open card detail sample 11: 30.400146484375
+open card detail sample 12: 29.099853515625
+open card detail sample 13: 30.300048828125
+open card detail sample 14: 30.0
+open card detail sample 15: 30.199951171875
+open card detail sample 16: 30.0
+open card detail sample 17: 30.800048828125
+open card detail sample 18: 29.39990234375
+open card detail sample 19: 31.0
+open card detail sample 20: 29.60009765625

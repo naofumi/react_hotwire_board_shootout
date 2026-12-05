@@ -1,0 +1,8 @@
+command: bin/scorecard bundle --app=react
+commit: 8d1357607454776a5fd3bcec3da8ca39faca49dd
+machine: host=cursor uname=Linux 6.12.115+ x86_64
+worktree: clean
+gzip: Zlib.gzip default compression of each shipped JS and CSS file, summed
+js_css_gzip_bytes: 85975
+asset http://127.0.0.1:3971/vite/assets/application-BnbbkJHX.css: 779
+asset http://127.0.0.1:3971/vite/assets/application-BwNBjVKO.js: 85196

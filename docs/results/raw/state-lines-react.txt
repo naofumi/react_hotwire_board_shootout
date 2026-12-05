@@ -1,0 +1,44 @@
+command: bin/scorecard state-lines --app=react
+commit: 8d1357607454776a5fd3bcec3da8ca39faca49dd
+machine: host=cursor uname=Linux 6.12.115+ x86_64
+worktree: clean
+rule: Count non-blank, non-comment source lines whose job is holding, deriving, or syncing board state. On the client, count selection, focus, pending optimistic moves, rollback, and in-progress drag order. On the server, count code that computes and persists card order, and code that builds the board payload the UI uses. Do not count render markup, CSS, tests, seeds, or route wiring. Both apps count the server code that builds the board state the UI shows. React counts the JSON payload builders. Hotwire counts the ERB lines that derive focus, autofocus, and the open card, not the surrounding markup. Lines that only paint a lifted card, a dragging class, or a placeholder size are not counted. Each scanned source file is locked to the bytes this rule names. A whole-file include counts every code line in that file. A line include counts only the listed code lines. If a scanned file is missing from this rule, or a locked file's bytes changed, state_lines is not measured.
+state_lines: 795
+counted app/controllers/api/boards_controller.rb: 8
+counted app/controllers/api/boards_controller.rb reason: Builds the JSON board payload React reads from /api/board. Hotwire does not call it.
+counted app/controllers/api/moves_controller.rb: 26
+counted app/controllers/api/moves_controller.rb reason: Persists order and returns the board payload for a React move. Hotwire does not call it.
+counted app/models/board.rb: 23
+counted app/models/board.rb reason: The column order scope is the order both UIs read. as_api_json builds the JSON payload React uses. Title validation is excluded. Hotwire does not use as_api_json.
+counted app/models/board/move_cards.rb: 56
+counted app/models/board/move_cards.rb reason: Computes and persists card order.
+counted app/models/column.rb: 1
+counted app/models/column.rb reason: The card order scope is the order both UIs read. Validations are excluded.
+counted frontend/App.tsx: 109
+counted frontend/App.tsx reason: Included lines hold focus and pending moves, derive the visible board, and sync fetch, drag, and keyboard into that state. JSX, route helpers, and the load-error string are excluded. Hotwire does not run this file.
+counted frontend/api.ts: 77
+counted frontend/api.ts reason: Parses the JSON board, sorts it by position, fetches it, and posts a move. Hotwire does not run it.
+counted frontend/boardModel.ts: 144
+counted frontend/boardModel.ts reason: Derives focus movement, planned moves, and the board after a move. Hotwire does not run it.
+counted frontend/drag.ts: 109
+counted frontend/drag.ts reason: Holds the in-progress drag and the drop index. The excluded lines only toggle the dragging class. Hotwire does not run it.
+counted frontend/state.ts: 242
+counted frontend/state.ts reason: Holds and derives the React board, focus, selection, pending moves, rollback, and drag order.
+borderline app/controllers/api/boards_controller.rb: include. Builds the JSON board payload React reads from /api/board. Hotwire does not call it.
+borderline app/controllers/api/cards_controller.rb: exclude. JSON card payload. Neither UI fetches /api/cards/:id.
+borderline app/controllers/api/moves_controller.rb: include. Persists order and returns the board payload for a React move. Hotwire does not call it.
+borderline app/controllers/concerns/force_move_error.rb: exclude. Test-only failure switch. It does not compute order or build the payload.
+borderline app/controllers/hotwire/boards_controller.rb: exclude. Hotwire loads the board and the open and focused cards here. The layout line, the turbo-frame render, and the 404 guard are route wiring. React does not use this controller.
+borderline app/controllers/hotwire/moves_controller.rb: exclude. Persists a Hotwire move and renders the board partial that move returns. React does not call it.
+borderline app/javascript/controllers/board_controller.js: exclude. Holds Hotwire selection, focus, pending moves, rollback, and in-progress drag order. The excluded lines only paint the lifted card, the dragging class, placeholder height, or the focused and selected attributes. React does not run it.
+borderline app/javascript/controllers/card_detail_controller.js: exclude. Dialog open and close, then a visit. It does not hold selection, focus, optimistic moves, rollback, or drag order.
+borderline app/models/board.rb: include. The column order scope is the order both UIs read. as_api_json builds the JSON payload React uses. Title validation is excluded. Hotwire does not use as_api_json.
+borderline app/models/card.rb: exclude. Presence and uniqueness checks. They do not compute order or build the payload.
+borderline app/models/column.rb: include. The card order scope is the order both UIs read. Validations are excluded.
+borderline app/views/hotwire/boards/_board.html.erb: exclude. Derives the focused card, whether detail is open, autofocus, and the focused attribute. The card markup and the constant selected flag are not counted. React does not render this partial.
+borderline app/views/hotwire/boards/show.html.erb: exclude. Passes the focused card and the open card into the board, and branches on the open card. The dialog markup is not counted. React does not render this view.
+borderline frontend/App.tsx: include. Included lines hold focus and pending moves, derive the visible board, and sync fetch, drag, and keyboard into that state. JSX, route helpers, and the load-error string are excluded. Hotwire does not run this file.
+borderline frontend/CardDetail.tsx: exclude. Dialog markup and open or close wiring. Focus return lives in App.tsx.
+borderline frontend/api.ts: include. Parses the JSON board, sorts it by position, fetches it, and posts a move. Hotwire does not run it.
+borderline frontend/drag.ts: include. Holds the in-progress drag and the drop index. The excluded lines only toggle the dragging class. Hotwire does not run it.
+borderline frontend/types.ts: exclude. Type declarations. They do not hold, derive, or sync state.
