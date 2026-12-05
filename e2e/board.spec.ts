@@ -23,7 +23,6 @@ import {
   withForceMoveError,
 } from "./helpers/network";
 
-const DRAG_NOT_BUILT = "Drag is not built";
 const KEYBOARD_NOT_BUILT = "Keyboard move, focus, and selection are not built";
 const OPTIMISTIC_NOT_BUILT = "Optimistic move and rollback are not built";
 const REDRAW_NOT_BUILT = "Redrawing the board from the server after a client move is not built";
@@ -41,8 +40,7 @@ test("1. seed renders four columns with seed card order", async ({ page }) => {
   await expect(column(page, "Icebox").getByTestId("card")).toHaveCount(0);
 });
 
-test("2. drag card to another column and persist across reload", async ({ page }, testInfo) => {
-  test.fail(testInfo.project.name === "hotwire", DRAG_NOT_BUILT);
+test("2. drag card to another column and persist across reload", async ({ page }) => {
   await dragCardToColumn(page, "Alpha", "Doing");
   await expect.poll(() => cardTitlesInColumn(page, "Todo")).toEqual([
     "Bravo",
@@ -67,8 +65,7 @@ test("2. drag card to another column and persist across reload", async ({ page }
   ]);
 });
 
-test("3. drag to reorder inside a column and persist across reload", async ({ page }, testInfo) => {
-  test.fail(testInfo.project.name === "hotwire", DRAG_NOT_BUILT);
+test("3. drag to reorder inside a column and persist across reload", async ({ page }) => {
   await dragCardBefore(page, "Delta", "Alpha");
   await expect.poll(() => cardTitlesInColumn(page, "Todo")).toEqual([
     "Delta",
@@ -87,8 +84,7 @@ test("3. drag to reorder inside a column and persist across reload", async ({ pa
   ]);
 });
 
-test("4. drag a card onto the empty column", async ({ page }, testInfo) => {
-  test.fail(testInfo.project.name === "hotwire", DRAG_NOT_BUILT);
+test("4. drag a card onto the empty column", async ({ page }) => {
   await dragCardToColumn(page, "Charlie", "Icebox");
   await expect.poll(() => cardTitlesInColumn(page, "Icebox")).toEqual(["Charlie"]);
   await expect.poll(() => cardTitlesInColumn(page, "Todo")).toEqual([

@@ -1,0 +1,23 @@
+<div class="board" id="board" data-testid="board">
+  <% @board.columns.each do |column| %>
+    <section class="column" data-testid="column" data-column-id="<%= column.id %>">
+      <h2><%= column.title %></h2>
+      <div class="cards">
+        <% column.cards.each do |card| %>
+          <% focused = card == @focused_card %>
+          <%= link_to card.title,
+                hotwire_card_path(card),
+                class: "card",
+                draggable: false,
+                autofocus: focused && @open_card.nil?,
+                data: {
+                  testid: "card",
+                  card_id: card.id,
+                  selected: "false",
+                  focused: focused.to_s
+                } %>
+        <% end %>
+      </div>
+    </section>
+  <% end %>
+</div>
