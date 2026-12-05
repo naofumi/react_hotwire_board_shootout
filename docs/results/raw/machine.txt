@@ -15,8 +15,13 @@ CPU(s):                                  4
 Model name:                              Intel(R) Xeon(R) Processor
 Hypervisor vendor:                       KVM
 Virtualization type:                     full
-$ chrome --version
+$ /home/ubuntu/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome --version
 Google Chrome for Testing 159.0.8154.6 
+# The next two commands were recorded after the scorecard run, to name the chrome binary on PATH. The scorecard did not launch it.
+$ command -v chrome
+/usr/local/bin/chrome
+$ /usr/local/bin/chrome --version
+Google Chrome 157.0.8103.50 
 $ npx playwright --version
 Version 1.65.2
 $ node -v

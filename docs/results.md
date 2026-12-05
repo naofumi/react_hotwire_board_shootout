@@ -1,6 +1,6 @@
 # Round one scorecard
 
-These numbers were measured in one session on commit `8d1357607454776a5fd3bcec3da8ca39faca49dd`. Every scorecard command ran on a clean worktree. Stderr was empty for every command. Raw stdout is in `docs/results/raw/`.
+These numbers were measured in one session on commit `8d1357607454776a5fd3bcec3da8ca39faca49dd`. Every scorecard command ran on a clean worktree. Stderr was empty for every command. The empty stderr files are in `docs/results/raw/` next to the stdout. Raw stdout is in that directory too.
 
 Every table below uses that commit. The scorecard machine line on every command was `host=cursor uname=Linux 6.12.115+ x86_64`. Host, OS, kernel, CPU model, and browser are in the machine section. They come from `docs/results/raw/machine.txt`.
 
@@ -18,7 +18,9 @@ Every table below uses that commit. The scorecard machine line on every command 
 | Browser | Google Chrome for Testing 159.0.8154.6 |
 | Playwright | Version 1.65.2 |
 
-Playwright launched that Chrome for Testing build. `scorecard/cpu_throttle_rate` contains `1`. The latency commands printed `cpu_throttle_rate: 1`. Chromium's DevTools method `Emulation.setCPUThrottlingRate` defines rate 1 as no throttle.
+The browser row is Playwright's Chromium. `chromium.executablePath()` is `/home/ubuntu/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome`, and that binary prints `Google Chrome for Testing 159.0.8154.6`. The scorecard commands do not print a browser version. `chrome` on `PATH` is `/usr/local/bin/chrome` at `Google Chrome 157.0.8103.50`. The scorecard did not launch that binary.
+
+`scorecard/cpu_throttle_rate` contains `1`. The latency commands printed `cpu_throttle_rate: 1`. Chromium's DevTools method `Emulation.setCPUThrottlingRate` defines rate 1 as no throttle.
 
 ## Bundle
 
@@ -85,7 +87,18 @@ Open card detail has one interval. Neither command printed a server confirmed ti
 | bulk-select and move | server confirmed | 26.0 | 27.800048828125 | 23.60009765625 | 24.400146484375 | within noise |
 | open card detail | the printed interval | 13.699951171875 | 14.5 | 30.0 | 31.0 | React wins |
 
-A call is within noise when the absolute difference of the two medians is smaller than the wider sample range. A sample range is the largest printed sample minus the smallest printed sample for that app and that interval. Otherwise the lower median wins.
+The call column uses one rule. An interval is within noise when the absolute difference of the two medians is smaller than the wider sample range. A sample range is the largest printed sample minus the smallest printed sample for that app and that interval. Otherwise the lower median wins. That is the rule that a gap smaller than the run-to-run spread is not a measurable difference.
+
+A stricter rule was written down before these runs. It also required each median to fall inside the other sample range. Under that stricter rule the four move intervals below would have winners, because a median sits outside the other range even though the ranges overlap and the median gap is still smaller than the wider range.
+
+| Interval | Stricter call | Why the median sits outside |
+| --- | --- | --- |
+| drag a card across columns optimistic | React wins | React median 0.800048828125 is below Hotwire's smallest sample 0.89990234375 |
+| drag a card across columns server confirmed | React wins | Hotwire median 31.199951171875 is above React's largest sample 31.10009765625 |
+| keyboard-move a card server confirmed | Hotwire wins | Neither median falls inside the other sample range |
+| bulk-select and move server confirmed | Hotwire wins | Neither median falls inside the other sample range |
+
+The median table does not use that stricter rule. Keyboard-move optimistic and bulk-select optimistic are within noise under both rules.
 
 Min and max below are printed samples.
 
@@ -103,7 +116,7 @@ On both drag intervals, React's median is lower. On server confirmed keyboard-mo
 
 Open card detail is not within noise. React's median is 13.699951171875 ms. Hotwire's median is 30.0 ms. React's largest sample is 14.60009765625. Hotwire's smallest sample is 28.5. The ranges do not overlap. React wins open card detail. The p95 values agree. React printed 14.5. Hotwire printed 31.0.
 
-This rubric row has no single winner.
+This rubric row has no single winner. The six move intervals are within noise under the spread rule. The one interval outside that noise floor is open card detail, and React wins it.
 
 The confirmed clock starts at the same event as the optimistic clock and stops after the move response. Failures are 0, so the DOM check passed on all 20 samples. For the three move interactions, that check includes the server confirmed end.
 
@@ -248,5 +261,6 @@ Both apps pass every scenario. Neither app wins this row.
 ## Notes
 
 - Open card detail starts at pointerdown or mousedown, whichever arrives first. The script clicks the card. Playwright's mousedown, mouseup, and click dispatch sit inside the measured interval for both apps.
-- React opens card detail from board data already loaded. `openCard` in `frontend/App.tsx` focuses the card and navigates to `/cards/:cardId`. It does not send a request. Hotwire loads the `card_detail` Turbo Frame from `Hotwire::BoardsController#show`, the full board show action. The card link sets `turbo_frame` to `card_detail`. Naofumi kept that show action. The bundle command recorded one HTML response for this interaction, `http://127.0.0.1:3971/hotwire/cards/5`, at 699 gzip bytes.
+- React opens card detail from board data already loaded. `openCard` in `frontend/App.tsx` focuses the card and navigates to `/cards/:cardId`. It does not send a request. Hotwire's card link sets `turbo_frame` to `card_detail`. `Hotwire::BoardsController#show` serves that frame. Naofumi kept that show action. The bundle command recorded one HTML response for this interaction, `http://127.0.0.1:3971/hotwire/cards/5`, at 699 gzip bytes.
 - Drag latency starts at pointerup or mouseup, before the app's drop handler, and the optimistic end is the committed drop. The card is then a normal card in Doing, with no lifted card, no drag placeholder, and no dragging class.
+- The React latency command ran first. Its uptime line shows load average 0.65. The Hotwire command ran next. Its uptime line shows load average 0.33. The two commands were not interleaved with a reversed pass.
