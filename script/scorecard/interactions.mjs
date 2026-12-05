@@ -284,6 +284,10 @@ async function attempt(page, name, rate) {
   }
   await act(page, name);
   const ended = await waitForEnd(page);
+  if (ended && mode === "html") {
+    await page.waitForTimeout(100);
+    await page.waitForLoadState("networkidle", { timeout: 5000 }).catch(() => {});
+  }
   const html = await capture.finish();
   if (!ended) return { ok: false, ms: null, html };
   const ms = await readSample(page);
