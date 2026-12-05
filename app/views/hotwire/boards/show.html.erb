@@ -2,26 +2,29 @@
 
 <main
   class="board-page"
-  data-controller="board-drag"
-  data-board-drag-url-value="<%= hotwire_moves_path %>"
-  data-action="pointerdown->board-drag#start pointermove@document->board-drag#move pointerup@document->board-drag#finish pointercancel@document->board-drag#cancel click->board-drag#suppressClick:capture keydown@window->board-drag#keydown">
+  data-controller="board"
+  data-board-move-url-value="<%= hotwire_moves_path %>"
+  data-action="pointerdown->board#start pointermove@document->board#move pointerup@document->board#drop pointercancel@document->board#cancel click->board#suppressClick:capture">
   <h1><%= @board.title %></h1>
 
-  <p class="error-banner" data-testid="error-banner" data-board-drag-target="banner" hidden>That move did not save.</p>
+  <p class="error-banner" role="alert" data-testid="error-banner" data-board-target="banner" hidden>Move failed</p>
 
-  <div data-board-drag-target="frame">
-    <%= render "board" %>
+  <div class="board" data-testid="board" data-board-target="board">
+    <%= render "board", board: @board, focused_card: @focused_card, detail_open: @open_card.present? %>
   </div>
 </main>
 
-<% if @open_card %>
-  <dialog
-    class="card-detail"
-    data-testid="card-detail"
-    aria-labelledby="card-detail-title"
-    data-controller="card-detail"
-    data-card-detail-return-path-value="<%= hotwire_root_path(focused: @open_card.id) %>">
-    <h1 id="card-detail-title" data-testid="card-detail-title"><%= @open_card.title %></h1>
-    <button type="button" data-testid="card-detail-close" data-action="card-detail#close" autofocus>Close</button>
-  </dialog>
+<%= turbo_frame_tag "card_detail", data: { turbo_action: "advance" } do %>
+  <% if @open_card %>
+    <dialog
+      class="card-detail"
+      data-testid="card-detail"
+      aria-labelledby="card-detail-title"
+      data-controller="card-detail"
+      data-card-detail-card-id-value="<%= @open_card.id %>"
+      data-card-detail-return-path-value="<%= hotwire_root_path(focused: @open_card.id) %>">
+      <h1 id="card-detail-title" data-testid="card-detail-title"><%= @open_card.title %></h1>
+      <button type="button" data-testid="card-detail-close" data-action="card-detail#close" autofocus>Close</button>
+    </dialog>
+  <% end %>
 <% end %>

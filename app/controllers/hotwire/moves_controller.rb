@@ -2,19 +2,27 @@ module Hotwire
   class MovesController < ApplicationController
     include ForceMoveError
 
+    layout false
+
     before_action :reject_forced_move_error
 
     def create
-      moved = Board::MoveCards.call(
-        card_id: params[:card_id],
+      board = Board::MoveCards.call(
+        card_ids: params[:card_ids],
         column_id: params[:column_id],
-        index: Integer(params[:index])
+        index: integer_index
       )
-      @board = Board.includes(columns: :cards).find(moved.id)
-      @focused_card = nil
-      render partial: "hotwire/boards/board"
-    rescue Board::MoveCards::InvalidMove, ArgumentError, TypeError
+      render partial: "hotwire/boards/board", locals: { board: board }
+    rescue Board::MoveCards::InvalidMove
       head :unprocessable_entity
     end
+
+    private
+
+      def integer_index
+        Integer(params[:index])
+      rescue ArgumentError, TypeError
+        nil
+      end
   end
 end
