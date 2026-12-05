@@ -1,3 +1,5 @@
+[Round one write-up](round1-writeup.md)
+
 # Round one scorecard
 
 These numbers were measured in one session on commit `8d1357607454776a5fd3bcec3da8ca39faca49dd`. Every scorecard command ran on a clean worktree. Stderr was empty for every command. The empty stderr files are in `docs/results/raw/` next to the stdout. Raw stdout is in that directory too.
