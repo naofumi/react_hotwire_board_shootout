@@ -34,12 +34,12 @@ module Scorecard
     def self.scenarios(payload, app)
       found = {}
       walk(Array(payload["suites"])) do |spec|
-        number = spec["title"].to_s[/\A(\d+)\./, 1]
-        next if number.nil?
+        id = scenario_id(spec["title"].to_s)
+        next if id.nil?
 
         results = Array(spec["tests"]).select { |test| test["projectName"] == app }
           .flat_map { |test| Array(test["results"]) }
-        found[number.to_i] = if results.empty?
+        found[id] = if results.empty?
           nil
         elsif results.all? { |result| result["status"] == "passed" }
           "pass"
@@ -50,6 +50,19 @@ module Scorecard
       found
     end
 
+    def self.scenario_id(title)
+      title[/\A(\d+[a-z]?)\./, 1]
+    end
+
+    def self.expected_ids(path = "e2e/board.spec.ts")
+      ids = File.read(path).scan(/test\("(\d+[a-z]?)\./).flatten
+      sort_ids(ids)
+    end
+
+    def self.sort_ids(ids)
+      ids.uniq.sort_by { |id| [ id.to_i, id[/[a-z]\z/] || "" ] }
+    end
+
     def self.walk(suites, &block)
       suites.each do |suite|
         Array(suite["specs"]).each(&block)
@@ -57,9 +70,9 @@ module Scorecard
       end
     end
 
-    def self.scenario_rows(found)
-      (1..11).map do |number|
-        Report::Row.new(key: "scenario #{number}", value: found[number], measured: true)
+    def self.scenario_rows(found, ids: expected_ids)
+      ids.map do |id|
+        Report::Row.new(key: "scenario #{id}", value: found[id], measured: true)
       end
     end
   end

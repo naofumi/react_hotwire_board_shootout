@@ -85,10 +85,17 @@ module Scorecard
           borderline: true
         ),
         "app/controllers/hotwire/boards_controller.rb" => entry(
-          sha256: "507462318f3cb7b3e441dc6a5a57187201dd62264c8195030306c07fd624c67f",
+          sha256: "710489aae03548a8fcc196dc2ac65bc06b799adc0f92a128787d95656bfece94",
           react: exclude,
-          hotwire: lines(6, 7, 10, 15, 16, 18, 19),
-          reason: "Hotwire loads the board and the open and focused cards here. The layout line and the 404 guard are route wiring. React does not use this controller.",
+          hotwire: lines(6, 7, 10, 16, 17, 19, 20),
+          reason: "Hotwire loads the board and the open and focused cards here. The layout line, the turbo-frame render, and the 404 guard are route wiring. React does not use this controller.",
+          borderline: true
+        ),
+        "app/controllers/hotwire/moves_controller.rb" => entry(
+          sha256: "557b3ed04ecb5d84bad476dd9c7fda8f954623d01b7c62c246473bc9664c145b",
+          react: exclude,
+          hotwire: include_all,
+          reason: "Persists a Hotwire move and renders the board partial that move returns. React does not call it.",
           borderline: true
         ),
         "app/controllers/react_controller.rb" => entry(
@@ -115,8 +122,15 @@ module Scorecard
           hotwire: exclude,
           reason: "Stimulus application boot."
         ),
+        "app/javascript/controllers/board_controller.js" => entry(
+          sha256: "6a08cfd3a8879b60252dfe11d222079dffb99463f9622494ea107ba893abad6f",
+          react: exclude,
+          hotwire: include_all,
+          reason: "Holds Hotwire selection, focus, pending moves, rollback, and in-progress drag order. React does not run it.",
+          borderline: true
+        ),
         "app/javascript/controllers/card_detail_controller.js" => entry(
-          sha256: "5239f98f3d91a2a0d76509ff3573aa5a2821cc7d3afb07351345a0fed4993770",
+          sha256: "b922ec12d46744989b90965f7520b34e5e85d007e53f1845d4eaf7a293bee931",
           react: exclude,
           hotwire: exclude,
           reason: "Dialog open and close, then a visit. It does not hold selection, focus, optimistic moves, rollback, or drag order.",
@@ -168,24 +182,44 @@ module Scorecard
           borderline: true
         ),
         "frontend/api.ts" => entry(
-          sha256: "da93251e2fa2dac63e9c44973dd3e6bb94305c554a617c85b6016d5e115412b4",
+          sha256: "2f55159acc54c46d5b8b9b24e95764212492eebd6084a758e172ae3f9a9b58c0",
           react: include_all,
           hotwire: exclude,
-          reason: "Parses the JSON board, sorts it by position, and fetches it into client state. Hotwire does not run it.",
+          reason: "Parses the JSON board, sorts it by position, fetches it, and posts a move. Hotwire does not run it.",
           borderline: true
         ),
         "frontend/App.tsx" => entry(
-          sha256: "8567a9a4b1c3d8e7d57475d37ba1eeabc00b95c02d534e16cfd3e5571a121657",
-          react: lines(24, 26, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 41, 42, 43, 44, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 63, 69, 73, 74),
+          sha256: "395238e1ac97144011c7072d357f258bd66cb7f144df7e31d207e13b6d315ab4",
+          react: lines(
+            33, 35, 36, 37, 38, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49,
+            51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 76,
+            78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 91, 92, 93, 94,
+            96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122,
+            124, 126, 127, 128, 129, 130, 131, 132, 140, 148, 155, 163, 164, 165, 166,
+            297, 298, 299, 300, 302, 303, 304, 305, 306, 307, 308
+          ),
           hotwire: exclude,
-          reason: "Included lines hold focus and the server board, and sync that board from the API. JSX, route helpers, and the load-error string are excluded. Hotwire does not run this file.",
+          reason: "Included lines hold focus and pending moves, derive the visible board, and sync fetch, drag, and keyboard into that state. JSX, route helpers, and the load-error string are excluded. Hotwire does not run this file.",
           borderline: true
         ),
         "frontend/board.css" => entry(
-          sha256: "1bccb0bb471d038e96ba58bae56a1c2565afe1c1eeeb8b306f59b56f3ea0788b",
+          sha256: "e372aff4e95494b9ec2729c64af1968ea82c24cf34db649875496c45ca9a5e5d",
           react: exclude,
           hotwire: exclude,
           reason: "CSS."
+        ),
+        "frontend/boardModel.ts" => entry(
+          sha256: "fc344fb360062de9f9252e0246b7998d8240290375130fcb5641bb0ac22d720e",
+          react: include_all,
+          hotwire: exclude,
+          reason: "Derives focus movement, planned moves, and the board after a move. Hotwire does not run it."
+        ),
+        "frontend/drag.ts" => entry(
+          sha256: "bddc848c42797260f0d156e15fcb87a55b31b576e5faaba9d01eb1f82e787bb2",
+          react: include_all,
+          hotwire: exclude,
+          reason: "Holds the in-progress drag and the drop index. Hotwire does not run it.",
+          borderline: true
         ),
         "frontend/CardDetail.tsx" => entry(
           sha256: "e5c0d342c48d97f7b9f7702625b8103e099a2849823a074742a8f00d008c978f",
@@ -206,14 +240,26 @@ module Scorecard
           hotwire: exclude,
           reason: "Render mount."
         ),
+        "frontend/order.test.ts" => entry(
+          sha256: "0e13a740f53c58f680f458bcae9dc3388308747a4ad4af6e39712c21c112db1c",
+          react: exclude,
+          hotwire: exclude,
+          reason: "Test."
+        ),
+        "frontend/state.test.ts" => entry(
+          sha256: "22c59b7286bd1bac3453186bbd9c24009f575e8e76f6ef5ce248587c0d4fbf88",
+          react: exclude,
+          hotwire: exclude,
+          reason: "Test."
+        ),
         "frontend/state.ts" => entry(
-          sha256: "55c9a040f9f214dfe5dbcdabbddac9c797e65d9f10c9c242ec068265dd0ef246",
+          sha256: "2d7d16fe261e56d34430b12e6a44b7cce971b03eebbdaafd8d06bf991f8f5cbd",
           react: include_all,
           hotwire: exclude,
-          reason: "Holds and derives the React board, focus, and selection."
+          reason: "Holds and derives the React board, focus, selection, pending moves, rollback, and drag order."
         ),
         "frontend/types.ts" => entry(
-          sha256: "8bfb537bce564d97a11f64afc250bdca9288057a32c18b8538ed7f6e6e12c1e4",
+          sha256: "f445acc0131e7ef292a3da52cfcbdc7cd798a8ca1f55c08c71b50f42e9cef9d8",
           react: exclude,
           hotwire: exclude,
           reason: "Type declarations. They do not hold, derive, or sync state.",
