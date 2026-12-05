@@ -1,6 +1,6 @@
 import { flushSync } from "react-dom";
 import { useEffect, type Dispatch } from "react";
-import { insertionIndex } from "./order";
+import { insertionIndex } from "./boardModel";
 import type { BoardAction, DragPlace } from "./state";
 import { asCardId, asColumnId, type CardId } from "./types";
 

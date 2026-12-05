@@ -1,4 +1,4 @@
-import type { CardMove } from "./order";
+import type { PlannedMove } from "./boardModel";
 import { asCardId, asColumnId, type Board, type Card, type Column } from "./types";
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -67,7 +67,7 @@ export async function fetchBoard(signal: AbortSignal): Promise<Board> {
   return parseBoard(await response.json());
 }
 
-export async function postMove(move: CardMove): Promise<Board> {
+export async function postMove(move: PlannedMove, signal: AbortSignal): Promise<Board> {
   const response = await fetch("/api/moves", {
     method: "POST",
     headers: {
@@ -79,7 +79,8 @@ export async function postMove(move: CardMove): Promise<Board> {
       column_id: move.columnId,
       index: move.index,
     }),
+    signal,
   });
-  if (!response.ok) throw new Error(`Move request failed (${response.status})`);
+  if (!response.ok) throw new Error(`Move failed (${response.status})`);
   return parseBoard(await response.json());
 }

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { applyMoves, insertionIndex, moveCards, type CardMove } from "./order";
+import { applyMove, insertionIndex, type PlannedMove } from "./boardModel";
 import { asCardId, asColumnId, type Board, type CardId, type ColumnId } from "./types";
 
 const todo = asColumnId("todo");
@@ -36,8 +36,16 @@ function titles(value: Board): Record<string, string[]> {
   return Object.fromEntries(value.columns.map((column) => [column.title, column.cards.map((card) => card.title)]));
 }
 
-function move(cardId: string, columnId: ColumnId, index: number): CardMove {
+function move(cardId: string, columnId: ColumnId, index: number): PlannedMove {
   return { cardIds: ids(cardId), columnId, index };
+}
+
+function moveCards(board: Board, cardMove: PlannedMove): Board {
+  return applyMove(board, cardMove);
+}
+
+function applyMoves(board: Board, moves: readonly PlannedMove[]): Board {
+  return moves.reduce((current, cardMove) => applyMove(current, cardMove), board);
 }
 
 describe("moveCards", () => {

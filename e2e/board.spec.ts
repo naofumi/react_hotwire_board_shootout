@@ -95,7 +95,7 @@ test("4. drag a card onto the empty column", async ({ page }) => {
 });
 
 test("5. keyboard-move one card to the next column and keep focus", async ({ page }) => {
-  test.fail(true, KEYBOARD_NOT_BUILT);
+  test.fail(test.info().project.name === "hotwire", KEYBOARD_NOT_BUILT);
   await focusCard(page, "Alpha");
   await page.keyboard.press("ControlOrMeta+ArrowRight");
 
@@ -114,7 +114,7 @@ test("5. keyboard-move one card to the next column and keep focus", async ({ pag
 });
 
 test("6. multi-select with x then bulk keyboard-move keeps selection", async ({ page }) => {
-  test.fail(true, KEYBOARD_NOT_BUILT);
+  test.fail(test.info().project.name === "hotwire", KEYBOARD_NOT_BUILT);
   await focusCard(page, "Alpha");
   await page.keyboard.press("x");
   await expect(card(page, "Alpha")).toHaveAttribute("data-selected", "true");
@@ -163,7 +163,7 @@ test("7. card detail opens from click, URL, Escape, and close control", async ({
 });
 
 test("8. forced move error rolls back and shows dismissible banner", async ({ page }) => {
-  test.fail(true, OPTIMISTIC_NOT_BUILT);
+  test.fail(test.info().project.name === "hotwire", OPTIMISTIC_NOT_BUILT);
   const beforeTodo = await cardTitlesInColumn(page, "Todo");
   const beforeDoing = await cardTitlesInColumn(page, "Doing");
 
@@ -196,7 +196,7 @@ test("8. forced move error rolls back and shows dismissible banner", async ({ pa
 });
 
 test("9a. three in-flight moves all succeed and persist in order", async ({ page }) => {
-  test.fail(true, OPTIMISTIC_NOT_BUILT);
+  test.fail(test.info().project.name === "hotwire", OPTIMISTIC_NOT_BUILT);
   const gate = await holdMutations(page);
   try {
     await focusCard(page, "Alpha");
@@ -226,7 +226,7 @@ test("9a. three in-flight moves all succeed and persist in order", async ({ page
 test("9b. second in-flight move fails; later optimistic moves are dropped", async ({
   page,
 }) => {
-  test.fail(true, OPTIMISTIC_NOT_BUILT);
+  test.fail(test.info().project.name === "hotwire", OPTIMISTIC_NOT_BUILT);
   const failGate = await holdMutations(page, { failAt: 1 });
   try {
     await focusCard(page, "Alpha");
@@ -259,7 +259,7 @@ test("9b. second in-flight move fails; later optimistic moves are dropped", asyn
 test("10. backend move while open is visible after the next successful client move", async ({
   page,
 }) => {
-  test.fail(true, REDRAW_NOT_BUILT);
+  test.fail(test.info().project.name === "hotwire", REDRAW_NOT_BUILT);
   const cardId = await readCardId(page, "Hotel");
   const iceboxId = await readColumnId(page, "Icebox");
 
@@ -288,7 +288,7 @@ test("10. backend move while open is visible after the next successful client mo
 test("11. focus empty column; Escape clears selection when detail is closed", async ({
   page,
 }) => {
-  test.fail(true, KEYBOARD_NOT_BUILT);
+  test.fail(test.info().project.name === "hotwire", KEYBOARD_NOT_BUILT);
   await focusCard(page, "India");
   await page.keyboard.press("ArrowRight");
   await expect(column(page, "Icebox")).toBeFocused();

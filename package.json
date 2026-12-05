@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test:unit": "vitest run",
+    "test": "vitest run",
     "test:e2e": "playwright test",
     "test:e2e:react": "playwright test --project=react",
     "test:e2e:hotwire": "playwright test --project=hotwire"

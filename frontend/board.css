@@ -25,6 +25,19 @@ body {
   background: #e7e9ee;
 }
 
+.column:focus-visible {
+  outline: 2px solid #1d4ed8;
+  outline-offset: 2px;
+}
+
+.error-banner {
+  margin: 16px 16px 0;
+  padding: 8px 12px;
+  border-radius: 6px;
+  background: #fde8e8;
+  color: #7f1d1d;
+}
+
 .column h2 {
   margin: 4px 8px 8px;
   font-size: 14px;
@@ -71,13 +84,6 @@ body.is-dragging * {
 .is-dragging-card {
   opacity: 0.65;
   pointer-events: none;
-}
-
-.error-banner {
-  margin: 0;
-  padding: 10px 16px;
-  background: #fde8e8;
-  color: #7f1d1d;
 }
 
 .visually-hidden {
