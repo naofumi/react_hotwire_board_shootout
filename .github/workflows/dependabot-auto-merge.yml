@@ -1,0 +1,126 @@
+name: Dependabot auto-merge
+
+# No branch protection, no ruleset, and no required status checks, and
+# Allow auto-merge is off. `gh pr merge --auto` would merge immediately,
+# without waiting for CI. Merge a Dependabot pull request only after the
+# CI workflow has succeeded on that pull request's head.
+#
+# Merge, squash, and rebase are all enabled. This repository's history
+# uses merge commits.
+
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: dependabot-auto-merge
+  cancel-in-progress: false
+
+jobs:
+  merge:
+    if: >-
+      github.event_name != 'workflow_run' ||
+      (
+        github.event.workflow_run.conclusion == 'success' &&
+        github.event.workflow_run.event == 'pull_request' &&
+        github.event.workflow_run.head_repository.full_name == github.repository
+      )
+    runs-on: ubuntu-latest
+    steps:
+      - name: Merge green Dependabot pull requests
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          OWNER: ${{ github.repository_owner }}
+          EVENT_NAME: ${{ github.event_name }}
+          BASE: ${{ github.event.repository.default_branch }}
+          RUN_HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+          RUN_HEAD_BRANCH: ${{ github.event.workflow_run.head_branch }}
+        run: |
+          set -uo pipefail
+
+          ci_succeeded() {
+            local sha="$1"
+            local branch="$2"
+            local row status conclusion
+            if ! row=$(gh run list \
+              --repo "$REPO" \
+              --workflow ci.yml \
+              --branch "$branch" \
+              --commit "$sha" \
+              --event pull_request \
+              --limit 1 \
+              --json status,conclusion \
+              --jq '.[0] | "\(.status // "")\t\(.conclusion // "")"'); then
+              echo "Could not read CI runs for $branch" >&2
+              return 1
+            fi
+            status=${row%%$'\t'*}
+            conclusion=${row#*$'\t'}
+            if [ "$status" = "completed" ] && [ "$conclusion" = "success" ]; then
+              return 0
+            fi
+            # The workflow_run event is that successful CI completion. Accept
+            # it when the run list has not caught up yet.
+            if [ "$EVENT_NAME" = "workflow_run" ] && [ "$sha" = "$RUN_HEAD_SHA" ] && [ "$branch" = "$RUN_HEAD_BRANCH" ] && [ -z "$status" ]; then
+              return 0
+            fi
+            echo "CI for $branch at ${sha:0:7} is ${status:-missing}/${conclusion:-none}"
+            return 1
+          }
+
+          merge_one() {
+            local number="$1"
+            local sha="$2"
+            local output
+            echo "Merging #$number at ${sha:0:7}"
+            if output=$(gh pr merge "$number" --repo "$REPO" --merge --match-head-commit "$sha" 2>&1); then
+              printf '%s\n' "$output"
+              return 0
+            fi
+            printf '%s\n' "$output" >&2
+            if printf '%s\n' "$output" | grep -Eqi 'already merged|already been merged|pull request is closed|is closed'; then
+              echo "#$number is already closed"
+              return 0
+            fi
+            echo "Could not merge #$number; continuing with the rest"
+            return 0
+          }
+
+          # gh reports Dependabot as app/dependabot. The pull request user
+          # login is dependabot[bot]. Accept both.
+          if ! targets=$(gh pr list \
+            --repo "$REPO" \
+            --base "$BASE" \
+            --state open \
+            --author "app/dependabot" \
+            --limit 100 \
+            --json number,headRefOid,headRefName,isDraft,author,headRepositoryOwner \
+            --jq '.[] | select(.isDraft | not) | select(.author.login == "dependabot[bot]" or .author.login == "app/dependabot") | select(.headRepositoryOwner.login == "'"$OWNER"'") | "\(.number)\t\(.headRefOid)\t\(.headRefName)"'); then
+            echo "Could not list Dependabot pull requests" >&2
+            exit 1
+          fi
+
+          if [ "$EVENT_NAME" = "workflow_run" ]; then
+            targets=$(printf '%s\n' "$targets" | awk -F '\t' -v sha="$RUN_HEAD_SHA" -v branch="$RUN_HEAD_BRANCH" '$2 == sha && $3 == branch')
+          fi
+
+          if [ -z "$targets" ]; then
+            echo "No matching open Dependabot pull requests"
+            exit 0
+          fi
+
+          printf '%s\n' "$targets" | while IFS=$'\t' read -r number sha branch; do
+            [ -z "${number:-}" ] && continue
+            if ci_succeeded "$sha" "$branch"; then
+              merge_one "$number" "$sha"
+            fi
+          done
