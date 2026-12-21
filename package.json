@@ -6,7 +6,8 @@
     "test": "vitest run",
     "test:e2e": "playwright test",
     "test:e2e:react": "playwright test --project=react",
-    "test:e2e:hotwire": "playwright test --project=hotwire"
+    "test:e2e:hotwire": "playwright test --project=hotwire",
+    "test:e2e:canvas": "playwright test e2e/canvas"
   },
   "devDependencies": {
     "@playwright/test": "^1.51.0",
