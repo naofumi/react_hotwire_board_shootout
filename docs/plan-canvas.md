@@ -118,7 +118,7 @@ Keyboard input is active when focus is on the canvas surface, not inside a panel
 ### Pan and zoom
 
 - Middle-button drag, or space+drag, pans.
-- Wheel zooms toward the cursor. The exact wheel-to-zoom factor is each side's choice as long as zoom stays within `0.1` and `4.0` and the suite can reach a known zoom for assertions through a test hook or by repeating wheel events.
+- Wheel zooms toward the cursor. The exact wheel-to-zoom factor is each side's choice as long as zoom stays within `0.1` and `4.0`. Both apps expose `window.setCanvasZoomForTest(level)`, which sets the camera zoom to an exact level for assertions. The Playwright suite calls that hook instead of synthesizing wheel events.
 - Pan and zoom do not write to the server and do not enter the undo stack.
 
 ### Z-order, duplicate, delete
@@ -143,7 +143,7 @@ Keyboard input is active when focus is on the canvas surface, not inside a panel
 
 - On pointer-up of a completed move, resize, or create-drag, the client sends one batched shape-update request for that gesture. Keyboard nudge, duplicate, delete, z-order, and committed property edits each send one request when they happen.
 - Updates are optimistic. The UI already shows the post-gesture document before the response.
-- One client's requests are sent in order. If a request fails, the UI restores the last successful server document, drops any later optimistic saves that had not yet succeeded, and rebuilds the undo stack so it matches that restored document. In-progress camera state stays. `error-banner` shows until Escape, or until the next successful save.
+- One client's requests may be in flight concurrently. Responses are committed in request order. If a request fails, the UI restores the last successful server document, drops any later optimistic saves that had not yet succeeded, and rebuilds the undo stack so it matches that restored document. In-progress camera state stays. `error-banner` shows until Escape, or until the next successful save.
 - Undo after a successful save undoes the local document and enqueues the inverse as a normal save. Undo after a rollback that cleared later steps cannot revive those dropped steps. They are gone, same as round one's dropped optimistic moves.
 
 ### Force-error hook
@@ -194,7 +194,7 @@ Bundle size comes from a production build. React counts the gzipped JS and CSS s
 
 Frame timing during drag is new this round. Measure median and p95 frame time while dragging 1, 50, and 500 selected shapes on the stress document. Run at CPU throttle `1` and `4`, same machine, at least 20 runs each. Frames are measured from `requestAnimationFrame` timestamps collected by the test harness through Playwright CDP (`Performance` / animation-frame callbacks hooked in page script). The harness records the delta between consecutive frames for the duration of the drag. The command is `bin/scorecard canvas-frames --app=react|hotwire --shapes=1|50|500 --cpu=1|4 --runs=20`. This row is not measured.
 
-Pointer-up to saved latency is median and p95 from pointer-up of a completed move to the first animation frame on which the client has applied the successful save response, at least 20 runs. Use the same machine and write the Playwright CPU throttle rate down before the first run. This plan does not set the throttle rate for this row. The command is `bin/scorecard canvas-latency --app=react|hotwire --runs=20`. This row is not measured.
+Pointer-up to saved latency is median and p95 from pointer-up of a completed move to the first animation frame on which the client has applied the successful save response, at least 20 runs, at CPU throttle `1` (same as the 1x frame-timing row), same machine. The command is `bin/scorecard canvas-latency --app=react|hotwire --runs=20`. This row is not measured.
 
 Named-interaction latency in the round one style carries over for drag-move one shape (optimistic paint), undo one step (optimistic paint), and commit a property edit. Report median and p95, at least 20 runs, same machine, same throttle. The command is `bin/scorecard canvas-latency --app=react|hotwire --runs=20` (same binary; it prints every named interval). This row is not measured.
 
