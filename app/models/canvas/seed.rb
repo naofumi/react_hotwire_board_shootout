@@ -24,8 +24,8 @@ class Canvas::Seed
       now = Time.current
       replace_documents!(now)
       replace_shapes!(now)
-      sync_sqlite_sequence!("canvas_documents")
-      sync_sqlite_sequence!("canvas_shapes")
+      sync_sqlite_sequence!(Canvas::Document)
+      sync_sqlite_sequence!(Canvas::Shape)
     end
 
     {
@@ -107,21 +107,22 @@ class Canvas::Seed
     }
   end
 
-  def sync_sqlite_sequence!(table)
-    return unless Canvas::Document.connection.adapter_name.match?(/sqlite/i)
+  def sync_sqlite_sequence!(model)
+    connection = model.connection
+    return unless connection.adapter_name.match?(/sqlite/i)
 
-    max_id = Canvas::Document.connection.select_value("SELECT MAX(id) FROM #{table}").to_i
-    quoted = Canvas::Document.connection.quote(table)
-    exists = Canvas::Document.connection.select_value(
-      "SELECT 1 FROM sqlite_sequence WHERE name = #{quoted}"
+    max_id = model.maximum(:id).to_i
+    quoted_name = connection.quote(model.table_name)
+    exists = connection.select_value(
+      "SELECT 1 FROM sqlite_sequence WHERE name = #{quoted_name}"
     )
     if exists
-      Canvas::Document.connection.execute(
-        "UPDATE sqlite_sequence SET seq = #{max_id} WHERE name = #{quoted}"
+      connection.execute(
+        "UPDATE sqlite_sequence SET seq = #{max_id} WHERE name = #{quoted_name}"
       )
     elsif max_id > 0
-      Canvas::Document.connection.execute(
-        "INSERT INTO sqlite_sequence (name, seq) VALUES (#{quoted}, #{max_id})"
+      connection.execute(
+        "INSERT INTO sqlite_sequence (name, seq) VALUES (#{quoted_name}, #{max_id})"
       )
     end
   end
