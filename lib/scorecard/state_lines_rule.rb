@@ -154,10 +154,10 @@ module Scorecard
           borderline: true
         ),
         "app/javascript/controllers/index.js" => entry(
-          sha256: "83d3a304d9d7cf660864335cd2533ab9e76bca209d47a8f4d905b64249b9651f",
+          sha256: "ffd21759bf7cb8bc0e121d2ba3078d9847c6cb8be6130543650819272e4f9576",
           react: exclude,
           hotwire: exclude,
-          reason: "Stimulus controller loading."
+          reason: "Stimulus controller loading. Board controllers only; canvas loads from its own entry."
         ),
         "app/models/application_record.rb" => entry(
           sha256: "12bf7d0eaefce4d50e0719991e19b48a36a7865aeb7ac745980584806155fdc1",
