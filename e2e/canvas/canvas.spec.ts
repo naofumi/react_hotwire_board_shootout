@@ -38,6 +38,8 @@ import { holdMutations, resetCanvas, withForceSaveError } from "./helpers/networ
 const CANVAS_NOT_BUILT = "Canvas backend and UIs are not built";
 
 test.describe.configure({ mode: "serial" });
+// Fail blocked actions before the test timeout, which test.fail does not absorb.
+test.use({ actionTimeout: 5_000 });
 
 test.beforeEach(async ({ page }, testInfo) => {
   await resetCanvas(page);

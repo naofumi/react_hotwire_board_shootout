@@ -3,6 +3,7 @@ Rails.application.routes.draw do
 
   get "react", to: "react#show"
   get "react/cards/:id", to: "react#show"
+  get "react/canvas/:document_id", to: "react/canvas#show"
 
   namespace :hotwire do
     root to: "boards#show"
