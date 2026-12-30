@@ -78,7 +78,11 @@ class Canvas::UpdateShapes
     id = attrs["id"]
     shape =
       if id
-        document.shapes.find_by(id: id) || document.shapes.build(id: id)
+        existing = Canvas::Shape.find_by(id: id)
+        if existing && existing.canvas_document_id != document.id
+          raise InvalidUpdate, "shape belongs to another document"
+        end
+        existing || document.shapes.build(id: id)
       else
         document.shapes.build
       end
@@ -92,3 +96,4 @@ class Canvas::UpdateShapes
     shape.save!
   end
 end
+

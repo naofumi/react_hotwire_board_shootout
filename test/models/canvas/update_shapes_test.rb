@@ -123,6 +123,21 @@ class Canvas::UpdateShapesTest < ActiveSupport::TestCase
     end
   end
 
+  test "upserting a shape onto another document raises and writes nothing" do
+    stress = @documents.fetch(:stress)
+    before = rows
+
+    error = assert_raises(Canvas::UpdateShapes::InvalidUpdate) do
+      Canvas::UpdateShapes.call(
+        document_id: stress.id,
+        upserts: [ { id: 1, type: "rectangle", x: 1, y: 1, width: 10, height: 10, z_index: 0 } ]
+      )
+    end
+    assert_equal "shape belongs to another document", error.message
+    assert_equal before, rows
+    assert_equal @small.id, shape(1).canvas_document_id
+  end
+
   test "filler shapes stay clear of suite empty-space regions" do
     forbidden = [
       { x: 8, y: 8, w: 16, h: 16 },
