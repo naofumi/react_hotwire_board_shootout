@@ -1,54 +1,45 @@
-import { DEFAULT_CAMERA, MAX_ZOOM, MIN_ZOOM, type Camera } from "./types";
+import type { Camera, Point } from "./types";
+
+export const DEFAULT_CAMERA: Camera = { x: 0, y: 0, zoom: 1 };
+export const MIN_ZOOM = 0.1;
+export const MAX_ZOOM = 4;
+
+const WHEEL_ZOOM_RATE = 0.0015;
 
 export function clampZoom(zoom: number): number {
-  if (!Number.isFinite(zoom)) return DEFAULT_CAMERA.zoom;
+  if (Number.isNaN(zoom)) return DEFAULT_CAMERA.zoom;
   return Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, zoom));
 }
 
-export function panCamera(camera: Camera, deltaScreen: { x: number; y: number }): Camera {
-  return {
-    x: camera.x + deltaScreen.x,
-    y: camera.y + deltaScreen.y,
-    zoom: camera.zoom,
-  };
-}
-
-/** Keep the document point under `screen` fixed while changing zoom. */
-export function zoomAt(
-  camera: Camera,
-  screen: { x: number; y: number },
-  nextZoom: number,
-): Camera {
-  const zoom = clampZoom(nextZoom);
-  const docX = (screen.x - camera.x) / camera.zoom;
-  const docY = (screen.y - camera.y) / camera.zoom;
-  return {
-    x: screen.x - docX * zoom,
-    y: screen.y - docY * zoom,
-    zoom,
-  };
-}
-
-export function setZoom(camera: Camera, level: number): Camera {
-  return { x: camera.x, y: camera.y, zoom: clampZoom(level) };
-}
-
-export function screenToDocument(
-  camera: Camera,
-  screen: { x: number; y: number },
-): { x: number; y: number } {
+export function screenToDocument(camera: Camera, screen: Point): Point {
   return {
     x: (screen.x - camera.x) / camera.zoom,
     y: (screen.y - camera.y) / camera.zoom,
   };
 }
 
-export function cameraTransform(camera: Camera): string {
-  return `translate(${camera.x} ${camera.y}) scale(${camera.zoom})`;
+export function panCamera(camera: Camera, delta: Point): Camera {
+  return { ...camera, x: camera.x + delta.x, y: camera.y + delta.y };
 }
 
-const WHEEL_ZOOM_FACTOR = 1.0015;
+export function setZoom(camera: Camera, level: number): Camera {
+  return { ...camera, zoom: clampZoom(level) };
+}
 
-export function zoomFromWheelDelta(camera: Camera, deltaY: number): number {
-  return clampZoom(camera.zoom * Math.pow(WHEEL_ZOOM_FACTOR, -deltaY));
+export function zoomAt(camera: Camera, screen: Point, level: number): Camera {
+  const zoom = clampZoom(level);
+  const anchor = screenToDocument(camera, screen);
+  return {
+    x: screen.x - anchor.x * zoom,
+    y: screen.y - anchor.y * zoom,
+    zoom,
+  };
+}
+
+export function wheelZoom(camera: Camera, screen: Point, deltaY: number): Camera {
+  return zoomAt(camera, screen, camera.zoom * Math.exp(-deltaY * WHEEL_ZOOM_RATE));
+}
+
+export function cameraTransform(camera: Camera): string {
+  return `translate(${camera.x} ${camera.y}) scale(${camera.zoom})`;
 }

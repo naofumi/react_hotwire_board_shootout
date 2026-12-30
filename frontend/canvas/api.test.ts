@@ -1,14 +1,27 @@
-import { describe, expect, it } from "vitest";
-import { parseDocument, parseShape } from "./api";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { fetchDocument, parseDocument, parseShape } from "./api";
+
+const payload = {
+  document: {
+    id: "1",
+    title: "Canvas small",
+    save_seq: 0,
+    save_epoch: 0,
+    shapes: [
+      { id: "2", type: "ellipse", x: 280, y: 100, width: 100, height: 100, z_index: 1 },
+      { id: "1", type: "rectangle", x: 100, y: 100, width: 120, height: 80, z_index: 0 },
+      { id: "3", type: "text", x: 100, y: 240, text: "Label Alpha", z_index: 2 },
+    ],
+  },
+};
+
+afterEach(() => {
+  vi.unstubAllGlobals();
+});
 
 describe("parseShape", () => {
-  it("parses rectangle geometry and z_index", () => {
-    expect(
-      parseShape(
-        { id: "1", type: "rectangle", x: 100, y: 100, width: 120, height: 80, z_index: 0 },
-        "shape",
-      ),
-    ).toEqual({
+  it("parses box and text shapes", () => {
+    expect(parseShape(payload.document.shapes[1], "shape")).toEqual({
       id: "1",
       type: "rectangle",
       x: 100,
@@ -16,53 +29,56 @@ describe("parseShape", () => {
       width: 120,
       height: 80,
       zIndex: 0,
-      text: undefined,
     });
-  });
-
-  it("parses text shapes without width and height", () => {
-    expect(
-      parseShape({ id: "3", type: "text", x: 100, y: 240, text: "Label Alpha", z_index: 2 }, "shape"),
-    ).toEqual({
+    expect(parseShape(payload.document.shapes[2], "shape")).toEqual({
       id: "3",
       type: "text",
       x: 100,
       y: 240,
-      zIndex: 2,
-      width: undefined,
-      height: undefined,
       text: "Label Alpha",
+      zIndex: 2,
     });
+  });
+
+  it("rejects unknown types and missing geometry", () => {
+    const base = { id: "9", x: 0, y: 0, z_index: 0 };
+    expect(() => parseShape({ ...base, type: "star" }, "shape")).toThrow(/shape type/);
+    expect(() => parseShape({ ...base, type: "rectangle", width: 10 }, "shape")).toThrow(/height/);
+    expect(() => parseShape({ ...base, type: "text" }, "shape")).toThrow(/text/);
   });
 });
 
 describe("parseDocument", () => {
-  it("parses the API document envelope", () => {
-    const document = parseDocument({
-      document: {
-        id: "1",
-        title: "Canvas small",
-        save_seq: 0,
-        save_epoch: 0,
-        shapes: [
-          { id: "1", type: "rectangle", x: 100, y: 100, width: 120, height: 80, z_index: 0 },
-          { id: "2", type: "ellipse", x: 280, y: 100, width: 100, height: 100, z_index: 1 },
-        ],
-      },
-    });
-    expect(document.id).toBe("1");
-    expect(document.title).toBe("Canvas small");
-    expect(document.saveSeq).toBe(0);
-    expect(document.saveEpoch).toBe(0);
-    expect(document.shapes).toHaveLength(2);
-    expect(document.shapes[1]?.type).toBe("ellipse");
+  it("parses the document and orders shapes by z-index", () => {
+    const document = parseDocument(payload);
+    expect(document).toMatchObject({ id: "1", title: "Canvas small", saveSeq: 0, saveEpoch: 0 });
+    expect(document.shapes.map((shape) => shape.id)).toEqual(["1", "2", "3"]);
   });
 
   it("rejects a missing shapes array", () => {
     expect(() =>
-      parseDocument({
-        document: { id: "1", title: "x", save_seq: 0, save_epoch: 0 },
-      }),
+      parseDocument({ document: { id: "1", title: "x", save_seq: 0, save_epoch: 0 } }),
     ).toThrow(/shapes/);
+  });
+});
+
+describe("fetchDocument", () => {
+  it("loads the document from the canvas API", async () => {
+    const fetchMock = vi.fn(async () => Response.json(payload));
+    vi.stubGlobal("fetch", fetchMock);
+    const signal = new AbortController().signal;
+
+    const document = await fetchDocument("1", signal);
+
+    expect(fetchMock).toHaveBeenCalledWith("/api/canvas/documents/1", {
+      headers: { Accept: "application/json" },
+      signal,
+    });
+    expect(document.shapes).toHaveLength(3);
+  });
+
+  it("fails on an error response", async () => {
+    vi.stubGlobal("fetch", vi.fn(async () => new Response(null, { status: 404 })));
+    await expect(fetchDocument("99", new AbortController().signal)).rejects.toThrow(/404/);
   });
 });

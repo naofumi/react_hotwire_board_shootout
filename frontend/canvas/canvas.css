@@ -8,35 +8,39 @@ body {
   margin: 0;
 }
 
-[data-testid="canvas-root"] {
+.canvas-root {
   display: flex;
-  flex-direction: column;
   height: 100vh;
-  background: #e5e7eb;
 }
 
-[data-testid="canvas-viewport"] {
-  position: relative;
+.canvas-viewport {
   flex: 1;
   overflow: hidden;
-  touch-action: none;
-  cursor: default;
-  background:
-    linear-gradient(90deg, rgba(0, 0, 0, 0.04) 1px, transparent 1px),
-    linear-gradient(rgba(0, 0, 0, 0.04) 1px, transparent 1px);
-  background-size: 24px 24px;
-  background-color: #f3f4f6;
+  user-select: none;
+  background: #f3f4f6;
 }
 
-[data-testid="canvas-viewport"][data-panning="true"] {
+.canvas-viewport.is-panning {
   cursor: grabbing;
 }
 
-[data-testid="canvas-scene"] {
+.canvas-scene {
   display: block;
   width: 100%;
   height: 100%;
-  overflow: visible;
+}
+
+.canvas-scene rect,
+.canvas-scene ellipse {
+  fill: #93c5fd;
+  stroke: #1d4ed8;
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.canvas-scene text {
+  fill: #111827;
+  font-size: 16px;
 }
 
 .canvas-load-error {

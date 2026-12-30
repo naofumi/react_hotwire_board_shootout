@@ -1,4 +1,4 @@
-import type { CanvasDocument, Shape, ShapeType } from "./types";
+import type { CanvasDocument, Shape } from "./types";
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
@@ -18,36 +18,28 @@ function requiredNumber(value: unknown, label: string): number {
   return value;
 }
 
-function optionalNumber(value: unknown, label: string): number | undefined {
-  if (value === undefined || value === null) return undefined;
-  return requiredNumber(value, label);
-}
-
-function optionalString(value: unknown, label: string): string | undefined {
-  if (value === undefined || value === null) return undefined;
-  return requiredString(value, label);
-}
-
-function parseShapeType(value: unknown, label: string): ShapeType {
-  const type = requiredString(value, label);
-  if (type !== "rectangle" && type !== "ellipse" && type !== "text") {
-    throw new Error(`Expected ${label} to be a shape type`);
-  }
-  return type;
-}
-
 export function parseShape(value: unknown, label: string): Shape {
   if (!isRecord(value)) throw new Error(`Expected ${label} to be an object`);
-  return {
+  const base = {
     id: requiredString(value.id, `${label}.id`),
-    type: parseShapeType(value.type, `${label}.type`),
     x: requiredNumber(value.x, `${label}.x`),
     y: requiredNumber(value.y, `${label}.y`),
     zIndex: requiredNumber(value.z_index, `${label}.z_index`),
-    width: optionalNumber(value.width, `${label}.width`),
-    height: optionalNumber(value.height, `${label}.height`),
-    text: optionalString(value.text, `${label}.text`),
   };
+  switch (value.type) {
+    case "rectangle":
+    case "ellipse":
+      return {
+        ...base,
+        type: value.type,
+        width: requiredNumber(value.width, `${label}.width`),
+        height: requiredNumber(value.height, `${label}.height`),
+      };
+    case "text":
+      return { ...base, type: "text", text: requiredString(value.text, `${label}.text`) };
+    default:
+      throw new Error(`Expected ${label}.type to be a shape type`);
+  }
 }
 
 export function parseDocument(payload: unknown): CanvasDocument {
@@ -63,7 +55,9 @@ export function parseDocument(payload: unknown): CanvasDocument {
     title: requiredString(document.title, "document.title"),
     saveSeq: requiredNumber(document.save_seq, "document.save_seq"),
     saveEpoch: requiredNumber(document.save_epoch, "document.save_epoch"),
-    shapes: document.shapes.map((shape, index) => parseShape(shape, `document.shapes[${index}]`)),
+    shapes: document.shapes
+      .map((shape, index) => parseShape(shape, `document.shapes[${index}]`))
+      .sort((a, b) => a.zIndex - b.zIndex),
   };
 }
 
@@ -71,7 +65,7 @@ export async function fetchDocument(
   documentId: string,
   signal: AbortSignal,
 ): Promise<CanvasDocument> {
-  const response = await fetch(`/api/canvas/documents/${documentId}`, {
+  const response = await fetch(`/api/canvas/documents/${encodeURIComponent(documentId)}`, {
     headers: { Accept: "application/json" },
     signal,
   });

@@ -1,6 +1,7 @@
 {
   "all": {
     "sourceCodeDir": "frontend",
+    "additionalEntrypoints": ["~/{assets,fonts,icons,images}/**/*", "~/canvas/canvas.tsx"],
     "watchAdditionalPaths": []
   },
   "development": {

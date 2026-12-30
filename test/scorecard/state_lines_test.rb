@@ -15,4 +15,15 @@ class ScorecardStateLinesTest < ActiveSupport::TestCase
       assert_operator result.value, :>, 0
     end
   end
+
+  test "canvas paths are skipped and board paths are not" do
+    rule = Scorecard::StateLinesRule
+    %w[
+      frontend/canvas/camera.ts
+      app/models/canvas.rb
+      app/controllers/react/canvas_controller.rb
+      app/views/react/canvas/show.html.erb
+    ].each { |path| assert rule.canvas_path?(path), path }
+    rule.files.each_key { |path| assert_not rule.canvas_path?(path), path }
+  end
 end

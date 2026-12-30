@@ -8,7 +8,7 @@ module Scorecard
       "Do not count render markup, CSS, tests, seeds, or route wiring. " \
       "Both apps count the server code that builds the board state the UI shows. React counts the JSON payload builders. Hotwire counts the ERB lines that derive focus, autofocus, and the open card, not the surrounding markup. " \
       "Lines that only paint a lifted card, a dragging class, or a placeholder size are not counted. " \
-      "Round-two canvas paths under StateLinesRule::CANVAS_PREFIXES are skipped entirely. " \
+      "Round-two files with a canvas path segment are skipped entirely. " \
       "Each remaining scanned source file is locked to the bytes this rule names. " \
       "A whole-file include counts every code line in that file. " \
       "A line include counts only the listed code lines. " \
@@ -17,20 +17,7 @@ module Scorecard
     SCAN_ROOTS = %w[frontend app/javascript app/models app/controllers app/views].freeze
     EXTENSIONS = %w[.rb .js .ts .tsx .css .erb].freeze
 
-    # Round-two canvas paths. Board state_lines skips them so new canvas files
-    # do not need per-file hashes and cannot change the board count.
-    CANVAS_PREFIXES = %w[
-      frontend/canvas/
-      frontend/entrypoints/canvas
-      app/controllers/api/canvas
-      app/controllers/react/canvas
-      app/controllers/test/canvas
-      app/models/canvas
-      app/views/layouts/react_canvas
-      app/views/react/canvas/
-      app/views/hotwire/canvas/
-      app/javascript/controllers/canvas/
-    ].freeze
+    CANVAS_PATH = %r{(?:\A|/)canvas(?:_controller)?(?:[./]|\z)}
 
     module_function
 
@@ -39,7 +26,7 @@ module Scorecard
     end
 
     def canvas_path?(relative)
-      CANVAS_PREFIXES.any? { |prefix| relative == prefix || relative.start_with?(prefix) }
+      CANVAS_PATH.match?(relative)
     end
 
     def include_all
