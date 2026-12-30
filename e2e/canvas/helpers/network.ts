@@ -1,8 +1,99 @@
-import type { Page, Request, Route } from "@playwright/test";
+import { expect, type Page, type Request, type Route } from "@playwright/test";
 import { serverOrigin } from "../../helpers/app";
 
 // Test-only routes for the shared canvas-backend PR.
 export const RESET_CANVAS_PATH = "/test/canvas/reset";
+
+export type PersistedShape = {
+  id: string;
+  type: string;
+  x: number;
+  y: number;
+  width?: number | null;
+  height?: number | null;
+  text?: string | null;
+  z_index: number;
+};
+
+export type PersistedDocument = {
+  id: string;
+  title: string;
+  save_seq: number;
+  save_epoch: number;
+  shapes: PersistedShape[];
+};
+
+export async function fetchCanvasDocument(
+  page: Page,
+  documentId: string,
+): Promise<PersistedDocument> {
+  const response = await page.request.get(
+    `${serverOrigin()}/api/canvas/documents/${documentId}`,
+    { headers: { Accept: "application/json" } },
+  );
+  if (!response.ok()) {
+    throw new Error(
+      `GET /api/canvas/documents/${documentId} failed: ${response.status()} ${await response.text()}`,
+    );
+  }
+  const body = (await response.json()) as { document: PersistedDocument };
+  return body.document;
+}
+
+function shapeById(
+  document: PersistedDocument,
+  shapeId: string,
+): PersistedShape | undefined {
+  return document.shapes.find((entry) => String(entry.id) === String(shapeId));
+}
+
+export async function waitForPersistedShape(
+  page: Page,
+  documentId: string,
+  shapeId: string,
+  expected: { x?: number; y?: number; width?: number; height?: number; text?: string },
+): Promise<void> {
+  await expect
+    .poll(async () => {
+      const document = await fetchCanvasDocument(page, documentId);
+      const shape = shapeById(document, shapeId);
+      if (!shape) return null;
+      return {
+        x: shape.x,
+        y: shape.y,
+        width: shape.width ?? undefined,
+        height: shape.height ?? undefined,
+        text: shape.text ?? undefined,
+      };
+    })
+    .toMatchObject(expected);
+}
+
+export async function waitForPersistedShapeCount(
+  page: Page,
+  documentId: string,
+  count: number,
+): Promise<void> {
+  await expect
+    .poll(async () => {
+      const document = await fetchCanvasDocument(page, documentId);
+      return document.shapes.length;
+    })
+    .toBe(count);
+}
+
+export async function waitForPersistedSaveSeq(
+  page: Page,
+  documentId: string,
+  saveSeq: number,
+): Promise<void> {
+  await expect
+    .poll(async () => {
+      const document = await fetchCanvasDocument(page, documentId);
+      return document.save_seq;
+    })
+    .toBe(saveSeq);
+}
 
 function isMutating(request: Request): boolean {
   const method = request.method().toUpperCase();
