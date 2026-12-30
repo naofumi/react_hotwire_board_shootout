@@ -1,0 +1,2 @@
+module Canvas
+end

@@ -10,12 +10,36 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_02_150339) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_30_003001) do
   create_table "boards", force: :cascade do |t|
     t.string "title", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["title"], name: "index_boards_on_title", unique: true
+  end
+
+  create_table "canvas_documents", force: :cascade do |t|
+    t.string "title", null: false
+    t.integer "save_seq", default: 0, null: false
+    t.integer "save_epoch", default: 0, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["title"], name: "index_canvas_documents_on_title", unique: true
+  end
+
+  create_table "canvas_shapes", force: :cascade do |t|
+    t.integer "canvas_document_id", null: false
+    t.string "shape_type", null: false
+    t.integer "x", null: false
+    t.integer "y", null: false
+    t.integer "width"
+    t.integer "height"
+    t.string "text"
+    t.integer "z_index", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["canvas_document_id", "z_index"], name: "index_canvas_shapes_on_canvas_document_id_and_z_index"
+    t.index ["canvas_document_id"], name: "index_canvas_shapes_on_canvas_document_id"
   end
 
   create_table "cards", force: :cascade do |t|
@@ -39,6 +63,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_02_150339) do
     t.index ["board_id"], name: "index_columns_on_board_id"
   end
 
+  add_foreign_key "canvas_shapes", "canvas_documents"
   add_foreign_key "cards", "columns"
   add_foreign_key "columns", "boards"
 end

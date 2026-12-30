@@ -14,12 +14,18 @@ Rails.application.routes.draw do
     get "board", to: "boards#show"
     get "cards/:id", to: "cards#show"
     post "moves", to: "moves#create"
+
+    namespace :canvas do
+      get "documents/:id", to: "documents#show"
+      post "documents/:document_id/shapes", to: "shapes#create"
+    end
   end
 
   if Rails.env.test?
     namespace :test do
       post "board/reset", to: "boards#reset"
       post "board/move", to: "boards#move"
+      post "canvas/reset", to: "canvas#reset"
     end
   end
 end
