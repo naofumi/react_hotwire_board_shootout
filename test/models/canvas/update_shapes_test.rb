@@ -84,7 +84,7 @@ class Canvas::UpdateShapesTest < ActiveSupport::TestCase
     assert_equal 199, @small.shapes.count
   end
 
-  test "an invalid upsert raises and writes nothing" do
+  test "an invalid upsert raises and writes nothing without bumping epoch" do
     before = rows
 
     assert_raises(Canvas::UpdateShapes::InvalidUpdate) do
@@ -92,6 +92,7 @@ class Canvas::UpdateShapesTest < ActiveSupport::TestCase
     end
     assert_equal before, rows
     assert_equal 0, @small.reload.save_seq
+    assert_equal 0, @small.save_epoch
   end
 
   test "fractional geometry is rejected for float and decimal-looking string" do
@@ -138,7 +139,17 @@ class Canvas::UpdateShapesTest < ActiveSupport::TestCase
     assert_equal 160, shape(1).reload.x
   end
 
-  test "early arrival returns predecessor_pending then succeeds when resent" do
+  test "leading-zero digit strings parse as base-10" do
+    Canvas::UpdateShapes.call(
+      document_id: @small.id,
+      seq: 1,
+      epoch: 0,
+      upserts: [ { id: 1, x: "010" } ]
+    )
+    assert_equal 10, shape(1).reload.x
+  end
+
+  test "early arrival without a predecessor times out as predecessor_pending" do
     base_x = shape(1).x
 
     error = assert_raises(Canvas::UpdateShapes::SequenceError) do
@@ -152,22 +163,67 @@ class Canvas::UpdateShapesTest < ActiveSupport::TestCase
     assert_equal "predecessor_pending", error.code
     assert_equal 0, error.save_seq
     assert_equal base_x, shape(1).reload.x
+  end
 
+  test "early arrival waits for the predecessor then applies without a client resend" do
+    base_x = shape(1).x
+
+    early = Thread.new do
+      ActiveRecord::Base.connection_pool.with_connection do
+        Canvas::UpdateShapes.call(
+          document_id: @small.id,
+          seq: 2,
+          epoch: 0,
+          upserts: [ { id: 1, x: base_x + 2 } ]
+        )
+      end
+    end
+
+    sleep 0.05
     Canvas::UpdateShapes.call(
       document_id: @small.id,
       seq: 1,
       epoch: 0,
       upserts: [ { id: 1, x: base_x + 1 } ]
     )
-    Canvas::UpdateShapes.call(
-      document_id: @small.id,
-      seq: 2,
-      epoch: 0,
-      upserts: [ { id: 1, x: base_x + 2 } ]
-    )
 
+    early.join
     assert_equal base_x + 2, shape(1).reload.x
     assert_equal 2, @small.reload.save_seq
+  end
+
+  test "forced error that arrives before its predecessor still fails after the wait" do
+    base_x = shape(1).x
+
+    force = Thread.new do
+      ActiveRecord::Base.connection_pool.with_connection do
+        Canvas::UpdateShapes.call(
+          document_id: @small.id,
+          seq: 2,
+          epoch: 0,
+          upserts: [ { id: 1, x: base_x + 2 } ],
+          force_error: true
+        )
+      rescue => e
+        e
+      end
+    end
+
+    sleep 0.05
+    Canvas::UpdateShapes.call(
+      document_id: @small.id,
+      seq: 1,
+      epoch: 0,
+      upserts: [ { id: 1, x: base_x + 1 } ]
+    )
+
+    error = force.value
+    assert_instance_of Canvas::UpdateShapes::ForcedError, error
+    assert_equal 1, error.save_seq
+    assert_equal 1, error.save_epoch
+    assert_equal base_x + 1, shape(1).reload.x
+    assert_equal 1, @small.reload.save_seq
+    assert_equal 1, @small.save_epoch
   end
 
   test "forced error bumps epoch so a stale later seq from the dropped chain cannot apply" do

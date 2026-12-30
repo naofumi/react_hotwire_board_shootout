@@ -49,7 +49,7 @@ class Canvas::ApiTest < ActionDispatch::IntegrationTest
     assert_nil Canvas::Shape.find_by(id: 4)
   end
 
-  test "early arrival returns predecessor_pending then succeeds when resent after the predecessor" do
+  test "early arrival without a predecessor times out as predecessor_pending" do
     base_x = Canvas::Shape.find(1).x
 
     post "/api/canvas/documents/#{@small.id}/shapes", params: {
@@ -64,18 +64,6 @@ class Canvas::ApiTest < ActionDispatch::IntegrationTest
       response.parsed_body
     )
     assert_equal base_x, Canvas::Shape.find(1).x
-
-    post_shapes_json(upserts: [ { id: 1, x: base_x + 1 } ])
-    assert_response :success
-
-    post "/api/canvas/documents/#{@small.id}/shapes", params: {
-      seq: 2,
-      epoch: 0,
-      upserts: [ { id: 1, x: base_x + 2 } ]
-    }, as: :json
-    assert_response :success
-    assert_equal base_x + 2, Canvas::Shape.find(1).x
-    assert_equal 2, @small.reload.save_seq
   end
 
   test "failed middle save bumps epoch and rejects a stale later seq from the dropped chain" do

@@ -23,6 +23,10 @@ class Canvas::UpdateShapes
   end
 
   UPSERT_KEYS = %w[id type x y width height text z_index].freeze
+  # Brief poll outside the row lock so an early seq can land after its
+  # predecessor without a client resend (which would drop X-Force-Error).
+  PREDECESSOR_WAIT_SECONDS = 0.25
+  PREDECESSOR_POLL_SECONDS = 0.01
 
   def self.call(document_id:, seq:, epoch:, upserts: nil, deletes: nil, force_error: false)
     new(document_id:, seq:, epoch:, upserts:, deletes:, force_error:).call
@@ -42,6 +46,8 @@ class Canvas::UpdateShapes
   end
 
   def call
+    wait_for_predecessor!
+
     forced = nil
 
     document = Canvas::Document.transaction do
@@ -90,6 +96,22 @@ class Canvas::UpdateShapes
 
   private
 
+  def wait_for_predecessor!
+    document = Canvas::Document.find(@document_id)
+    return unless @epoch == document.save_epoch
+
+    expected = document.save_seq + 1
+    return unless @seq > expected
+
+    deadline = Process.clock_gettime(Process::CLOCK_MONOTONIC) + PREDECESSOR_WAIT_SECONDS
+    while Process.clock_gettime(Process::CLOCK_MONOTONIC) < deadline
+      sleep PREDECESSOR_POLL_SECONDS
+      document.reload
+      break if @epoch != document.save_epoch
+      break if @seq <= document.save_seq + 1
+    end
+  end
+
   def strict_integer(value, label)
     case value
     when Integer
@@ -103,7 +125,7 @@ class Canvas::UpdateShapes
       unless value.match?(/\A-?\d+\z/)
         raise InvalidUpdate, "#{label} must be an integer"
       end
-      Integer(value)
+      Integer(value, 10)
     when nil
       raise InvalidUpdate, "#{label} must be an integer"
     else
@@ -161,6 +183,9 @@ class Canvas::UpdateShapes
     raise InvalidUpdate, "shape attrs required" if assignable.empty? && shape.new_record?
 
     shape.assign_attributes(assignable) if assignable.any?
+    # InvalidUpdate does not bump save_epoch: the client should correct and
+    # resend the same seq. save_seq did not advance, so later in-flight seqs
+    # stay blocked on predecessor_pending until this seq succeeds.
     raise InvalidUpdate, shape.errors.full_messages.to_sentence unless shape.valid?
 
     shape.save!
