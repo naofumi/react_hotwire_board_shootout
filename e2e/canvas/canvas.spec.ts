@@ -40,7 +40,7 @@ const CANVAS_NOT_BUILT = "Canvas backend and UIs are not built";
 test.describe.configure({ mode: "serial" });
 
 test.beforeEach(async ({ page }, testInfo) => {
-  await resetCanvas(page).catch(() => undefined);
+  await resetCanvas(page);
   await page.goto(canvasPath(testInfo, SMALL_DOCUMENT_ID));
 });
 
