@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_30_010000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_30_003001) do
   create_table "boards", force: :cascade do |t|
     t.string "title", null: false
     t.datetime "created_at", null: false
@@ -20,9 +20,10 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_30_010000) do
 
   create_table "canvas_documents", force: :cascade do |t|
     t.string "title", null: false
+    t.integer "save_seq", default: 0, null: false
+    t.integer "save_epoch", default: 0, null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.integer "save_seq", default: 0, null: false
     t.index ["title"], name: "index_canvas_documents_on_title", unique: true
   end
 

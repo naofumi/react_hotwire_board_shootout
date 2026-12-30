@@ -1,35 +1,75 @@
 class Canvas::UpdateShapes
   class InvalidUpdate < StandardError; end
-  class OutOfOrder < StandardError; end
-  class ForcedError < StandardError; end
+
+  class SequenceError < StandardError
+    attr_reader :code, :save_seq, :save_epoch
+
+    def initialize(code, save_seq:, save_epoch:)
+      @code = code
+      @save_seq = save_seq
+      @save_epoch = save_epoch
+      super(code)
+    end
+  end
+
+  class ForcedError < StandardError
+    attr_reader :save_seq, :save_epoch
+
+    def initialize(save_seq:, save_epoch:)
+      @save_seq = save_seq
+      @save_epoch = save_epoch
+      super("forced_save_failure")
+    end
+  end
 
   UPSERT_KEYS = %w[id type x y width height text z_index].freeze
 
-  def self.call(document_id:, seq:, upserts: nil, deletes: nil, force_error: false)
-    new(document_id:, seq:, upserts:, deletes:, force_error:).call
+  def self.call(document_id:, seq:, epoch:, upserts: nil, deletes: nil, force_error: false)
+    new(document_id:, seq:, epoch:, upserts:, deletes:, force_error:).call
   end
 
-  def initialize(document_id:, seq:, upserts: nil, deletes: nil, force_error: false)
+  def initialize(document_id:, seq:, epoch:, upserts: nil, deletes: nil, force_error: false)
     @document_id = document_id
     @force_error = force_error
     @upserts = Array(upserts)
+    @seq = strict_integer(seq, "seq")
+    @epoch = strict_integer(epoch, "epoch")
     begin
-      @seq = Integer(seq)
-    rescue ArgumentError, TypeError
-      raise InvalidUpdate, "seq must be an integer"
-    end
-    begin
-      @deletes = Array(deletes).map { |id| Integer(id) }
-    rescue ArgumentError, TypeError
+      @deletes = Array(deletes).map { |id| strict_integer(id, "delete id") }
+    rescue InvalidUpdate
       raise InvalidUpdate, "delete ids must be integers"
     end
   end
 
   def call
-    Canvas::Document.transaction do
+    forced = nil
+
+    document = Canvas::Document.transaction do
       document = Canvas::Document.lock.find(@document_id)
-      raise OutOfOrder, "save seq must be #{document.save_seq + 1}" unless @seq == document.save_seq + 1
-      raise ForcedError, "forced_save_failure" if @force_error
+
+      if @epoch != document.save_epoch
+        raise SequenceError.new("stale_epoch", save_seq: document.save_seq, save_epoch: document.save_epoch)
+      end
+
+      expected = document.save_seq + 1
+      if @seq < expected
+        raise SequenceError.new("seq_stale", save_seq: document.save_seq, save_epoch: document.save_epoch)
+      end
+      if @seq > expected
+        raise SequenceError.new(
+          "predecessor_pending",
+          save_seq: document.save_seq,
+          save_epoch: document.save_epoch
+        )
+      end
+
+      if @force_error
+        new_epoch = document.save_epoch + 1
+        document.update_columns(save_epoch: new_epoch, updated_at: Time.current)
+        # Raise after commit so the epoch bump survives the failure response.
+        forced = ForcedError.new(save_seq: document.save_seq, save_epoch: new_epoch)
+        next nil
+      end
 
       if @deletes.any?
         document.shapes.where(id: @deletes).delete_all
@@ -42,9 +82,34 @@ class Canvas::UpdateShapes
       document.update_columns(save_seq: @seq, updated_at: Time.current)
       document.reload
     end
+
+    raise forced if forced
+
+    document
   end
 
   private
+
+  def strict_integer(value, label)
+    case value
+    when Integer
+      value
+    when Float
+      unless value.finite? && value == value.to_i
+        raise InvalidUpdate, "#{label} must be an integer"
+      end
+      value.to_i
+    when String
+      unless value.match?(/\A-?\d+\z/)
+        raise InvalidUpdate, "#{label} must be an integer"
+      end
+      Integer(value)
+    when nil
+      raise InvalidUpdate, "#{label} must be an integer"
+    else
+      raise InvalidUpdate, "#{label} must be an integer"
+    end
+  end
 
   def normalize_attrs(raw)
     raise InvalidUpdate, "shape attrs required" if raw.blank?
@@ -62,11 +127,7 @@ class Canvas::UpdateShapes
     raise InvalidUpdate, "shape attrs required" if attrs.empty?
 
     if attrs.key?("id") && !attrs["id"].nil?
-      begin
-        attrs["id"] = Integer(attrs["id"])
-      rescue ArgumentError, TypeError
-        raise InvalidUpdate, "shape id must be an integer"
-      end
+      attrs["id"] = strict_integer(attrs["id"], "shape id")
     end
 
     if attrs.key?("type")
@@ -77,11 +138,7 @@ class Canvas::UpdateShapes
       next unless attrs.key?(key)
       next if attrs[key].nil?
 
-      begin
-        attrs[key] = Integer(attrs[key])
-      rescue ArgumentError, TypeError
-        raise InvalidUpdate, "#{key} must be an integer"
-      end
+      attrs[key] = strict_integer(attrs[key], key)
     end
 
     attrs

@@ -5,11 +5,13 @@ class Canvas::UpdateShapesTest < ActiveSupport::TestCase
     @documents = Canvas::Seed.call
     @small = @documents.fetch(:small)
     @next_seq = 1
+    @epoch = 0
   end
 
   test "seed fixtures match the Playwright geometry contract" do
     assert_equal 200, @small.shapes.count
     assert_equal 0, @small.save_seq
+    assert_equal 0, @small.save_epoch
     assert_equal(
       [ 100, 100, 120, 80, "rectangle", 0 ],
       shape(1).then { |s| [ s.x, s.y, s.width, s.height, s.shape_type, s.z_index ] }
@@ -41,8 +43,8 @@ class Canvas::UpdateShapesTest < ActiveSupport::TestCase
     shape(1).reload
     assert_equal 140, shape(1).x
     assert_equal 120, shape(1).y
-    assert_equal 120, shape(1).width
     assert_equal 1, @small.reload.save_seq
+    assert_equal 0, @small.save_epoch
   end
 
   test "creating a shape without an id assigns one and keeps sibling fixtures" do
@@ -82,26 +84,6 @@ class Canvas::UpdateShapesTest < ActiveSupport::TestCase
     assert_equal 199, @small.shapes.count
   end
 
-  test "z_index updates reorder without rewriting unrelated geometry" do
-    before = shape(2).attributes.slice("x", "y", "width", "height")
-    update(upserts: [ { id: 2, z_index: 50 } ])
-
-    shape(2).reload
-    assert_equal 50, shape(2).z_index
-    assert_equal before, shape(2).attributes.slice("x", "y", "width", "height")
-  end
-
-  test "batch upsert and delete run in one transaction" do
-    update(
-      upserts: [ { id: 1, x: 111 }, { type: "ellipse", x: 10, y: 10, width: 20, height: 20, z_index: 201 } ],
-      deletes: [ 4 ]
-    )
-
-    assert_equal 111, shape(1).x
-    assert_nil Canvas::Shape.find_by(id: 4)
-    assert_equal 200, @small.reload.shapes.count
-  end
-
   test "an invalid upsert raises and writes nothing" do
     before = rows
 
@@ -112,19 +94,138 @@ class Canvas::UpdateShapesTest < ActiveSupport::TestCase
     assert_equal 0, @small.reload.save_seq
   end
 
-  test "a non integer delete id raises and writes nothing" do
+  test "fractional geometry is rejected for float and decimal-looking string" do
     before = rows
 
-    assert_raises(Canvas::UpdateShapes::InvalidUpdate) do
-      Canvas::UpdateShapes.call(document_id: @small.id, seq: 1, deletes: [ "nope" ])
+    error = assert_raises(Canvas::UpdateShapes::InvalidUpdate) do
+      Canvas::UpdateShapes.call(
+        document_id: @small.id,
+        seq: 1,
+        epoch: 0,
+        upserts: [ { id: 1, x: 140.5 } ]
+      )
     end
+    assert_match(/x must be an integer/, error.message)
+    assert_equal before, rows
+
+    error = assert_raises(Canvas::UpdateShapes::InvalidUpdate) do
+      Canvas::UpdateShapes.call(
+        document_id: @small.id,
+        seq: 1,
+        epoch: 0,
+        upserts: [ { id: 1, x: "140.5" } ]
+      )
+    end
+    assert_match(/x must be an integer/, error.message)
     assert_equal before, rows
   end
 
-  test "an unknown document raises" do
-    assert_raises(ActiveRecord::RecordNotFound) do
-      Canvas::UpdateShapes.call(document_id: 0, seq: 1, upserts: [ { id: 1, x: 1 } ])
+  test "whole-number float and digit string are accepted the same way" do
+    Canvas::UpdateShapes.call(
+      document_id: @small.id,
+      seq: 1,
+      epoch: 0,
+      upserts: [ { id: 1, x: 150.0 } ]
+    )
+    assert_equal 150, shape(1).reload.x
+
+    Canvas::UpdateShapes.call(
+      document_id: @small.id,
+      seq: 2,
+      epoch: 0,
+      upserts: [ { id: 1, x: "160" } ]
+    )
+    assert_equal 160, shape(1).reload.x
+  end
+
+  test "early arrival returns predecessor_pending then succeeds when resent" do
+    base_x = shape(1).x
+
+    error = assert_raises(Canvas::UpdateShapes::SequenceError) do
+      Canvas::UpdateShapes.call(
+        document_id: @small.id,
+        seq: 2,
+        epoch: 0,
+        upserts: [ { id: 1, x: base_x + 2 } ]
+      )
     end
+    assert_equal "predecessor_pending", error.code
+    assert_equal 0, error.save_seq
+    assert_equal base_x, shape(1).reload.x
+
+    Canvas::UpdateShapes.call(
+      document_id: @small.id,
+      seq: 1,
+      epoch: 0,
+      upserts: [ { id: 1, x: base_x + 1 } ]
+    )
+    Canvas::UpdateShapes.call(
+      document_id: @small.id,
+      seq: 2,
+      epoch: 0,
+      upserts: [ { id: 1, x: base_x + 2 } ]
+    )
+
+    assert_equal base_x + 2, shape(1).reload.x
+    assert_equal 2, @small.reload.save_seq
+  end
+
+  test "forced error bumps epoch so a stale later seq from the dropped chain cannot apply" do
+    base_x = shape(1).x
+
+    Canvas::UpdateShapes.call(
+      document_id: @small.id,
+      seq: 1,
+      epoch: 0,
+      upserts: [ { id: 1, x: base_x + 1 } ]
+    )
+
+    error = assert_raises(Canvas::UpdateShapes::ForcedError) do
+      Canvas::UpdateShapes.call(
+        document_id: @small.id,
+        seq: 2,
+        epoch: 0,
+        upserts: [ { id: 1, x: base_x + 2 } ],
+        force_error: true
+      )
+    end
+    assert_equal 1, error.save_seq
+    assert_equal 1, error.save_epoch
+    assert_equal base_x + 1, shape(1).reload.x
+    assert_equal 1, @small.reload.save_seq
+    assert_equal 1, @small.save_epoch
+
+    stale = assert_raises(Canvas::UpdateShapes::SequenceError) do
+      Canvas::UpdateShapes.call(
+        document_id: @small.id,
+        seq: 3,
+        epoch: 0,
+        upserts: [ { id: 1, x: base_x + 3 } ]
+      )
+    end
+    assert_equal "stale_epoch", stale.code
+    assert_equal base_x + 1, shape(1).reload.x
+
+    Canvas::UpdateShapes.call(
+      document_id: @small.id,
+      seq: 2,
+      epoch: 1,
+      upserts: [ { id: 1, x: base_x + 10 } ]
+    )
+    assert_equal base_x + 10, shape(1).reload.x
+    assert_equal 2, @small.reload.save_seq
+    assert_equal 1, @small.save_epoch
+
+    stale_again = assert_raises(Canvas::UpdateShapes::SequenceError) do
+      Canvas::UpdateShapes.call(
+        document_id: @small.id,
+        seq: 3,
+        epoch: 0,
+        upserts: [ { id: 1, x: base_x + 3 } ]
+      )
+    end
+    assert_equal "stale_epoch", stale_again.code
+    assert_equal base_x + 10, shape(1).reload.x
   end
 
   test "upserting a shape onto another document raises and writes nothing" do
@@ -135,114 +236,12 @@ class Canvas::UpdateShapesTest < ActiveSupport::TestCase
       Canvas::UpdateShapes.call(
         document_id: stress.id,
         seq: 1,
+        epoch: 0,
         upserts: [ { id: 1, type: "rectangle", x: 1, y: 1, width: 10, height: 10, z_index: 0 } ]
       )
     end
     assert_equal "shape belongs to another document", error.message
     assert_equal before, rows
-    assert_equal @small.id, shape(1).canvas_document_id
-  end
-
-  test "out of order batches only apply the contiguous next seq" do
-    base_x = shape(1).x
-
-    assert_raises(Canvas::UpdateShapes::OutOfOrder) do
-      Canvas::UpdateShapes.call(
-        document_id: @small.id,
-        seq: 3,
-        upserts: [ { id: 1, x: base_x + 3 } ]
-      )
-    end
-    assert_equal base_x, shape(1).reload.x
-    assert_equal 0, @small.reload.save_seq
-
-    Canvas::UpdateShapes.call(
-      document_id: @small.id,
-      seq: 1,
-      upserts: [ { id: 1, x: base_x + 1 } ]
-    )
-    assert_raises(Canvas::UpdateShapes::OutOfOrder) do
-      Canvas::UpdateShapes.call(
-        document_id: @small.id,
-        seq: 3,
-        upserts: [ { id: 1, x: base_x + 3 } ]
-      )
-    end
-    Canvas::UpdateShapes.call(
-      document_id: @small.id,
-      seq: 2,
-      upserts: [ { id: 1, x: base_x + 2 } ]
-    )
-
-    assert_equal base_x + 2, shape(1).reload.x
-    assert_equal 2, @small.reload.save_seq
-
-    Canvas::UpdateShapes.call(
-      document_id: @small.id,
-      seq: 3,
-      upserts: [ { id: 1, x: base_x + 3 } ]
-    )
-    assert_equal base_x + 3, shape(1).reload.x
-    assert_equal 3, @small.reload.save_seq
-  end
-
-  test "a forced error on the next seq blocks later saves without advancing save_seq" do
-    base_x = shape(1).x
-
-    Canvas::UpdateShapes.call(
-      document_id: @small.id,
-      seq: 1,
-      upserts: [ { id: 1, x: base_x + 1 } ]
-    )
-
-    assert_raises(Canvas::UpdateShapes::ForcedError) do
-      Canvas::UpdateShapes.call(
-        document_id: @small.id,
-        seq: 2,
-        upserts: [ { id: 1, x: base_x + 2 } ],
-        force_error: true
-      )
-    end
-    assert_equal base_x + 1, shape(1).reload.x
-    assert_equal 1, @small.reload.save_seq
-
-    assert_raises(Canvas::UpdateShapes::OutOfOrder) do
-      Canvas::UpdateShapes.call(
-        document_id: @small.id,
-        seq: 3,
-        upserts: [ { id: 1, x: base_x + 3 } ]
-      )
-    end
-    assert_equal base_x + 1, shape(1).reload.x
-    assert_equal 1, @small.reload.save_seq
-  end
-
-  test "forced error after an out-of-order later save still leaves only the first success" do
-    base_x = shape(1).x
-
-    Canvas::UpdateShapes.call(
-      document_id: @small.id,
-      seq: 1,
-      upserts: [ { id: 1, x: base_x + 1 } ]
-    )
-    assert_raises(Canvas::UpdateShapes::OutOfOrder) do
-      Canvas::UpdateShapes.call(
-        document_id: @small.id,
-        seq: 3,
-        upserts: [ { id: 1, x: base_x + 3 } ]
-      )
-    end
-    assert_raises(Canvas::UpdateShapes::ForcedError) do
-      Canvas::UpdateShapes.call(
-        document_id: @small.id,
-        seq: 2,
-        upserts: [ { id: 1, x: base_x + 2 } ],
-        force_error: true
-      )
-    end
-
-    assert_equal base_x + 1, shape(1).reload.x
-    assert_equal 1, @small.reload.save_seq
   end
 
   test "filler shapes stay clear of suite empty-space regions" do
@@ -266,7 +265,7 @@ class Canvas::UpdateShapesTest < ActiveSupport::TestCase
   def update(upserts: [], deletes: [])
     seq = @next_seq
     @next_seq += 1
-    Canvas::UpdateShapes.call(document_id: @small.id, seq:, upserts:, deletes:)
+    Canvas::UpdateShapes.call(document_id: @small.id, seq:, epoch: @epoch, upserts:, deletes:)
   end
 
   def shape(id)

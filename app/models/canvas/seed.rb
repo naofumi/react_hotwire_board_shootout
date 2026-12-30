@@ -40,8 +40,8 @@ class Canvas::Seed
     Canvas::Shape.delete_all
     Canvas::Document.delete_all
     Canvas::Document.insert_all!([
-      { id: SMALL_ID, title: SMALL_TITLE, save_seq: 0, created_at: now, updated_at: now },
-      { id: STRESS_ID, title: STRESS_TITLE, save_seq: 0, created_at: now, updated_at: now }
+      { id: SMALL_ID, title: SMALL_TITLE, save_seq: 0, save_epoch: 0, created_at: now, updated_at: now },
+      { id: STRESS_ID, title: STRESS_TITLE, save_seq: 0, save_epoch: 0, created_at: now, updated_at: now }
     ])
   end
 
