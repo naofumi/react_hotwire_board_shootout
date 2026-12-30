@@ -8,6 +8,7 @@ import {
   marqueeRect,
   pointerMoved,
   selectOnly,
+  shapeBounds,
   shapesIntersectingMarquee,
   toggleSelection,
   type Marquee,
@@ -121,6 +122,17 @@ export function CanvasViewport({ shapes }: { readonly shapes: readonly Shape[] }
     };
   }, []);
 
+  const boundsForShape = (shape: Shape) => {
+    const el = viewportRef.current?.querySelector(
+      `[data-testid="shape"][data-shape-id="${CSS.escape(shape.id)}"]`,
+    );
+    if (el instanceof SVGGraphicsElement) {
+      const box = el.getBBox();
+      return { x: box.x, y: box.y, width: box.width, height: box.height };
+    }
+    return shapeBounds(shape);
+  };
+
   const finishMarquee = (gesture: MarqueeGesture, endScreen: Point) => {
     marqueeRef.current = null;
     setMarquee(null);
@@ -128,7 +140,9 @@ export function CanvasViewport({ shapes }: { readonly shapes: readonly Shape[] }
       setSelectedIds(clearSelectionIds());
       return;
     }
-    const hits = shapesIntersectingMarquee(shapesRef.current, gesture.marquee);
+    const endDoc = screenToDocument(cameraRef.current, endScreen);
+    const finalMarquee = { start: gesture.marquee.start, end: endDoc };
+    const hits = shapesIntersectingMarquee(shapesRef.current, finalMarquee, boundsForShape);
     setSelectedIds((current) => applyMarqueeSelection(current, hits, gesture.shift));
   };
 

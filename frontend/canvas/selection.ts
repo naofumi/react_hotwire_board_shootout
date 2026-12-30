@@ -45,9 +45,10 @@ export function marqueeRect(marquee: Marquee): Rect {
 export function shapesIntersectingMarquee(
   shapes: readonly Shape[],
   marquee: Marquee,
+  boundsFor: (shape: Shape) => Rect = shapeBounds,
 ): readonly string[] {
   const box = marqueeRect(marquee);
-  return shapes.filter((shape) => rectsIntersect(box, shapeBounds(shape))).map((shape) => shape.id);
+  return shapes.filter((shape) => rectsIntersect(box, boundsFor(shape))).map((shape) => shape.id);
 }
 
 export function selectOnly(shapeId: string): ReadonlySet<string> {

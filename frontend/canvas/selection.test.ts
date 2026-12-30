@@ -103,6 +103,18 @@ describe("selection geometry", () => {
       }),
     ).toEqual([]);
   });
+
+  it("uses a supplied bounds resolver for intersection", () => {
+    const hits = shapesIntersectingMarquee(
+      [text],
+      { start: { x: 90, y: 236 }, end: { x: 200, y: 239 } },
+      () => ({ x: 100, y: 236.5, width: 90, height: 22 }),
+    );
+    expect(hits).toEqual(["3"]);
+    expect(
+      shapesIntersectingMarquee([text], { start: { x: 90, y: 236 }, end: { x: 200, y: 239 } }),
+    ).toEqual([]);
+  });
 });
 
 describe("selection rules", () => {
