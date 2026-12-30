@@ -26,7 +26,6 @@ Rails.application.routes.draw do
       post "board/reset", to: "boards#reset"
       post "board/move", to: "boards#move"
       post "canvas/reset", to: "canvas#reset"
-      post "canvas/save", to: "canvas#save"
     end
   end
 end

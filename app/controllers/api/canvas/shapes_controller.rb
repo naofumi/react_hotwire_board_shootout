@@ -1,35 +1,27 @@
 module Api
   module Canvas
     class ShapesController < BaseController
-      include ForceSaveError
-
-      before_action :reject_forced_save_error, only: :create
-
       def create
         document = ::Canvas::UpdateShapes.call(
           document_id: params[:document_id],
-          upserts: shape_upserts,
-          deletes: shape_deletes
+          seq: params.require(:seq),
+          upserts: Array(params[:upserts]),
+          deletes: Array(params[:deletes]),
+          force_error: forced_save_error?
         )
         render json: document.as_api_json
       rescue ::Canvas::UpdateShapes::InvalidUpdate => e
         render json: { error: e.message }, status: :unprocessable_entity
+      rescue ::Canvas::UpdateShapes::OutOfOrder => e
+        render json: { error: e.message }, status: :conflict
+      rescue ::Canvas::UpdateShapes::ForcedError
+        render json: { error: "forced_save_failure" }, status: :unprocessable_entity
       end
 
       private
 
-      def shape_upserts
-        raw = params[:upserts].presence || params[:shapes]
-        return [] if raw.blank?
-
-        Array(raw)
-      end
-
-      def shape_deletes
-        raw = params[:deletes].presence || params[:delete_ids]
-        return [] if raw.blank?
-
-        Array(raw)
+      def forced_save_error?
+        Rails.env.test? && request.headers["X-Force-Error"] == "save"
       end
     end
   end

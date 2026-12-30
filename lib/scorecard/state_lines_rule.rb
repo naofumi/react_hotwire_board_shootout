@@ -90,7 +90,7 @@ module Scorecard
           reason: "Canvas document JSON. Round-two paths are out of the board state_lines count."
         ),
         "app/controllers/api/canvas/shapes_controller.rb" => entry(
-          sha256: "5990a5bc9c3a27008340a3b5ca9302cb8f5cc36acda175a1d3b6671aee1c2ce7",
+          sha256: "c345156bd43bb78ff05955899e14f595108ddf5d0201cfde859260de5ccdc8a9",
           react: exclude,
           hotwire: exclude,
           reason: "Canvas shape save JSON. Round-two paths are out of the board state_lines count."
@@ -107,12 +107,6 @@ module Scorecard
           hotwire: exclude,
           reason: "Test-only failure switch. It does not compute order or build the payload.",
           borderline: true
-        ),
-        "app/controllers/concerns/force_save_error.rb" => entry(
-          sha256: "ad2e5bb8637306135da4ed8541275b7b334e5cead1fa167ec9b0d43c0da28508",
-          react: exclude,
-          hotwire: exclude,
-          reason: "Canvas test-only failure switch. Round-two paths are out of the board state_lines count."
         ),
         "app/controllers/hotwire/boards_controller.rb" => entry(
           sha256: "710489aae03548a8fcc196dc2ac65bc06b799adc0f92a128787d95656bfece94",
@@ -141,7 +135,7 @@ module Scorecard
           reason: "Test-only controller."
         ),
         "app/controllers/test/canvas_controller.rb" => entry(
-          sha256: "31be131a0d17f2790b2e9b751efeb91ed2eae018bb2729dab78eae2e2aba3ace",
+          sha256: "427fd642183062f36b5c5c41bbf556b47c2d9502f3716220b8ee6ea5300d18bd",
           react: exclude,
           hotwire: exclude,
           reason: "Canvas test-only controller. Round-two paths are out of the board state_lines count."
@@ -195,13 +189,13 @@ module Scorecard
           reason: "Canvas namespace module. Round-two paths are out of the board state_lines count."
         ),
         "app/models/canvas/document.rb" => entry(
-          sha256: "8290dcc382d5754127a33b367e4ff67630c2e121083d58b2a383e4a5ec569065",
+          sha256: "e705b0e46ca060b1b35fc08afdbeb2db94208d3e8f6b06615ca71771f81317a1",
           react: exclude,
           hotwire: exclude,
           reason: "Canvas document model. Round-two paths are out of the board state_lines count."
         ),
         "app/models/canvas/seed.rb" => entry(
-          sha256: "2bf94196422794b57e5973ab085ace752b01bb4007eb659013c3164d8f261f5a",
+          sha256: "7f72a643ee8103ed518b06f84cbe249e776cf78226e383ff7c4eb0293eb3fae8",
           react: exclude,
           hotwire: exclude,
           reason: "Canvas seed data. Round-two paths are out of the board state_lines count."
@@ -213,7 +207,7 @@ module Scorecard
           reason: "Canvas shape model. Round-two paths are out of the board state_lines count."
         ),
         "app/models/canvas/update_shapes.rb" => entry(
-          sha256: "538761c2fb60e1a16295a9e7e5a939593bf2cda706957ef832b06fe024061455",
+          sha256: "9a19614d1c29a2a6901fc7b063552d3c238cb758c105a3f8b40e5cd3ac5b4ffa",
           react: exclude,
           hotwire: exclude,
           reason: "Canvas shape persistence. Round-two paths are out of the board state_lines count."

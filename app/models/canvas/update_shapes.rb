@@ -1,23 +1,35 @@
 class Canvas::UpdateShapes
   class InvalidUpdate < StandardError; end
+  class OutOfOrder < StandardError; end
+  class ForcedError < StandardError; end
 
   UPSERT_KEYS = %w[id type x y width height text z_index].freeze
 
-  def self.call(document_id:, upserts: nil, deletes: nil)
-    new(document_id:, upserts:, deletes:).call
+  def self.call(document_id:, seq:, upserts: nil, deletes: nil, force_error: false)
+    new(document_id:, seq:, upserts:, deletes:, force_error:).call
   end
 
-  def initialize(document_id:, upserts: nil, deletes: nil)
+  def initialize(document_id:, seq:, upserts: nil, deletes: nil, force_error: false)
     @document_id = document_id
+    @force_error = force_error
     @upserts = Array(upserts)
-    @deletes = Array(deletes).map { |id| Integer(id) }
-  rescue ArgumentError, TypeError
-    raise InvalidUpdate, "delete ids must be integers"
+    begin
+      @seq = Integer(seq)
+    rescue ArgumentError, TypeError
+      raise InvalidUpdate, "seq must be an integer"
+    end
+    begin
+      @deletes = Array(deletes).map { |id| Integer(id) }
+    rescue ArgumentError, TypeError
+      raise InvalidUpdate, "delete ids must be integers"
+    end
   end
 
   def call
     Canvas::Document.transaction do
       document = Canvas::Document.lock.find(@document_id)
+      raise OutOfOrder, "save seq must be #{document.save_seq + 1}" unless @seq == document.save_seq + 1
+      raise ForcedError, "forced_save_failure" if @force_error
 
       if @deletes.any?
         document.shapes.where(id: @deletes).delete_all
@@ -27,6 +39,7 @@ class Canvas::UpdateShapes
         apply_upsert!(document, normalize_attrs(raw))
       end
 
+      document.update_columns(save_seq: @seq, updated_at: Time.current)
       document.reload
     end
   end

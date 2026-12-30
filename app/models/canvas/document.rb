@@ -9,12 +9,14 @@ class Canvas::Document < ApplicationRecord
     dependent: :destroy
 
   validates :title, presence: true, uniqueness: true
+  validates :save_seq, presence: true, numericality: { only_integer: true, greater_than_or_equal_to: 0 }
 
   def as_api_json
     {
       document: {
         id: id.to_s,
         title: title,
+        save_seq: save_seq,
         shapes: shapes.map(&:as_api_json)
       }
     }
