@@ -35,8 +35,10 @@ import {
   STRESS_DOCUMENT_ID,
 } from "./helpers/canvas";
 import {
+  fetchCanvasDocument,
   holdMutations,
   resetCanvas,
+  waitForPersistedSaveSeq,
   waitForPersistedShape,
   waitForPersistedShapeCount,
   withForceSaveError,
@@ -45,9 +47,7 @@ import {
 const CANVAS_NOT_BUILT = "Canvas backend and UIs are not built";
 
 test.describe.configure({ mode: "serial" });
-// Missing later-slice controls (btn-duplicate, etc.) must fail as locator
-// errors under test.fail, not as hard test timeouts. Keep this until those
-// controls exist for every scenario.
+// Fail blocked actions before the test timeout, which test.fail does not absorb.
 test.use({ actionTimeout: 5_000 });
 
 test.beforeEach(async ({ page }, testInfo) => {
@@ -400,6 +400,7 @@ test("12a. three in-flight saves all succeed and persist in order", async ({ pag
   test.fail(true, CANVAS_NOT_BUILT);
   await expect(canvasRoot(page)).toBeVisible();
 
+  const beforeDoc = await fetchCanvasDocument(page, SMALL_DOCUMENT_ID);
   const gate = await holdMutations(page);
   try {
     await selectShape(page, SEED_RECTANGLE.id);
@@ -411,6 +412,7 @@ test("12a. three in-flight saves all succeed and persist in order", async ({ pag
     await gate.releaseAll();
 
     await expectGeometry(page, { x: SEED_RECTANGLE.x + 3, y: SEED_RECTANGLE.y });
+    await waitForPersistedSaveSeq(page, SMALL_DOCUMENT_ID, beforeDoc.save_seq + 3);
     await waitForPersistedShape(page, SMALL_DOCUMENT_ID, SEED_RECTANGLE.id, {
       x: SEED_RECTANGLE.x + 3,
       y: SEED_RECTANGLE.y,

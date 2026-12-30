@@ -136,46 +136,54 @@ export async function focusCanvas(page: Page): Promise<void> {
   await canvasViewport(page).click({ position: { x: 8, y: 8 } });
 }
 
-// Absolute viewport point where this shape is topmost.
-// Seed shape 1's bbox center sits under seed shape 4. Use viewport coords so
-// Playwright boundingBox drift under SVG camera transforms cannot mis-click.
 export async function shapeHitPoint(
   page: Page,
   shapeId: string,
 ): Promise<{ x: number; y: number }> {
-  const point = await page.evaluate((id) => {
-    const el = document.querySelector(`[data-testid="shape"][data-shape-id="${id}"]`);
-    if (!(el instanceof Element)) return null;
-    const rect = el.getBoundingClientRect();
-    if (rect.width <= 0 || rect.height <= 0) return null;
+  let point: { x: number; y: number } | null = null;
+  await expect
+    .poll(
+      async () => {
+        point = await page.evaluate((id) => {
+          const el = document.querySelector(`[data-testid="shape"][data-shape-id="${id}"]`);
+          if (!(el instanceof Element)) return null;
+          const rect = el.getBoundingClientRect();
+          if (rect.width <= 0 || rect.height <= 0) return null;
 
-    const belongs = (node: Element | null): boolean => {
-      if (!node) return false;
-      const shape = node.closest('[data-testid="shape"]');
-      return shape?.getAttribute("data-shape-id") === id;
-    };
+          const belongs = (node: Element | null): boolean => {
+            if (!node) return false;
+            const shape = node.closest('[data-testid="shape"]');
+            return shape?.getAttribute("data-shape-id") === id;
+          };
 
-    const tryAt = (x: number, y: number): { x: number; y: number } | null =>
-      belongs(document.elementFromPoint(x, y)) ? { x, y } : null;
+          const tryAt = (x: number, y: number): { x: number; y: number } | null =>
+            belongs(document.elementFromPoint(x, y)) ? { x, y } : null;
 
-    const fractions = [0.2, 0.35, 0.5, 0.65, 0.8];
-    for (const fy of fractions) {
-      for (const fx of fractions) {
-        const found = tryAt(rect.left + rect.width * fx, rect.top + rect.height * fy);
-        if (found) return found;
-      }
-    }
+          const fractions = [0.2, 0.35, 0.5, 0.65, 0.8];
+          for (const fy of fractions) {
+            for (const fx of fractions) {
+              const found = tryAt(
+                rect.left + rect.width * fx,
+                rect.top + rect.height * fy,
+              );
+              if (found) return found;
+            }
+          }
 
-    const step = Math.max(2, Math.floor(Math.min(rect.width, rect.height) / 20));
-    for (let y = rect.top + 1; y < rect.bottom; y += step) {
-      for (let x = rect.left + 1; x < rect.right; x += step) {
-        const found = tryAt(x, y);
-        if (found) return found;
-      }
-    }
-    return null;
-  }, shapeId);
-
+          const step = Math.max(2, Math.floor(Math.min(rect.width, rect.height) / 20));
+          for (let y = rect.top + 1; y < rect.bottom; y += step) {
+            for (let x = rect.left + 1; x < rect.right; x += step) {
+              const found = tryAt(x, y);
+              if (found) return found;
+            }
+          }
+          return null;
+        }, shapeId);
+        return point;
+      },
+      { timeout: 5_000 },
+    )
+    .not.toBeNull();
   if (!point) throw new Error(`No unoccluded hit point for shape ${shapeId}`);
   return point;
 }

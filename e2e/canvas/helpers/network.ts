@@ -23,8 +23,6 @@ export type PersistedDocument = {
   shapes: PersistedShape[];
 };
 
-// Shared GET used by both apps' persistence checks. Hotwire saves elsewhere;
-// both write through Canvas::UpdateShapes into the same document.
 export async function fetchCanvasDocument(
   page: Page,
   documentId: string,
@@ -42,6 +40,13 @@ export async function fetchCanvasDocument(
   return body.document;
 }
 
+function shapeById(
+  document: PersistedDocument,
+  shapeId: string,
+): PersistedShape | undefined {
+  return document.shapes.find((entry) => String(entry.id) === String(shapeId));
+}
+
 export async function waitForPersistedShape(
   page: Page,
   documentId: string,
@@ -51,7 +56,7 @@ export async function waitForPersistedShape(
   await expect
     .poll(async () => {
       const document = await fetchCanvasDocument(page, documentId);
-      const shape = document.shapes.find((entry) => entry.id === shapeId);
+      const shape = shapeById(document, shapeId);
       if (!shape) return null;
       return {
         x: shape.x,
@@ -75,6 +80,19 @@ export async function waitForPersistedShapeCount(
       return document.shapes.length;
     })
     .toBe(count);
+}
+
+export async function waitForPersistedSaveSeq(
+  page: Page,
+  documentId: string,
+  saveSeq: number,
+): Promise<void> {
+  await expect
+    .poll(async () => {
+      const document = await fetchCanvasDocument(page, documentId);
+      return document.save_seq;
+    })
+    .toBe(saveSeq);
 }
 
 function isMutating(request: Request): boolean {
