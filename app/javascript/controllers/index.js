@@ -1,3 +1,6 @@
 import { application } from "controllers/application"
-import { eagerLoadControllersFrom } from "@hotwired/stimulus-loading"
-eagerLoadControllersFrom("controllers", application)
+import BoardController from "controllers/board_controller"
+import CardDetailController from "controllers/card_detail_controller"
+
+application.register("board", BoardController)
+application.register("card-detail", CardDetailController)

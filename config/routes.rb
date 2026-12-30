@@ -9,6 +9,10 @@ Rails.application.routes.draw do
     root to: "boards#show"
     get "cards/:id", to: "boards#show", as: :card
     post "moves", to: "moves#create"
+
+    namespace :canvas do
+      get ":document_id", to: "documents#show", as: :document
+    end
   end
 
   namespace :api do

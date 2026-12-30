@@ -1,0 +1,61 @@
+body {
+  margin: 0;
+  background: #f4f1ea;
+  color: #1c1917;
+  font-family: system-ui, sans-serif;
+}
+
+.canvas-root {
+  width: 100vw;
+  height: 100vh;
+}
+
+.canvas-viewport {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  touch-action: none;
+  cursor: default;
+  background:
+    linear-gradient(90deg, rgb(28 25 23 / 6%) 1px, transparent 1px),
+    linear-gradient(rgb(28 25 23 / 6%) 1px, transparent 1px),
+    #f4f1ea;
+  background-size: 24px 24px;
+}
+
+.canvas-viewport:focus {
+  outline: none;
+}
+
+.canvas-viewport.is-panning {
+  cursor: grab;
+}
+
+.canvas-viewport.is-panning:active {
+  cursor: grabbing;
+}
+
+.canvas-scene {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  transform-origin: 0 0;
+}
+
+.canvas-scene [data-testid="shape"] {
+  fill: #fff;
+  stroke: #1c1917;
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.canvas-scene text[data-testid="shape"] {
+  fill: #1c1917;
+  stroke: none;
+  font-size: 14px;
+  font-family: system-ui, sans-serif;
+  user-select: none;
+}
