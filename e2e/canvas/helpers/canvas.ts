@@ -136,8 +136,67 @@ export async function focusCanvas(page: Page): Promise<void> {
   await canvasViewport(page).click({ position: { x: 8, y: 8 } });
 }
 
+// Absolute viewport point where this shape is topmost.
+// Seed shape 1's bbox center sits under seed shape 4. Use viewport coords so
+// Playwright boundingBox drift under SVG camera transforms cannot mis-click.
+export async function shapeHitPoint(
+  page: Page,
+  shapeId: string,
+): Promise<{ x: number; y: number }> {
+  const point = await page.evaluate((id) => {
+    const el = document.querySelector(`[data-testid="shape"][data-shape-id="${id}"]`);
+    if (!(el instanceof Element)) return null;
+    const rect = el.getBoundingClientRect();
+    if (rect.width <= 0 || rect.height <= 0) return null;
+
+    const belongs = (node: Element | null): boolean => {
+      if (!node) return false;
+      const shape = node.closest('[data-testid="shape"]');
+      return shape?.getAttribute("data-shape-id") === id;
+    };
+
+    const tryAt = (x: number, y: number): { x: number; y: number } | null =>
+      belongs(document.elementFromPoint(x, y)) ? { x, y } : null;
+
+    const fractions = [0.2, 0.35, 0.5, 0.65, 0.8];
+    for (const fy of fractions) {
+      for (const fx of fractions) {
+        const found = tryAt(rect.left + rect.width * fx, rect.top + rect.height * fy);
+        if (found) return found;
+      }
+    }
+
+    const step = Math.max(2, Math.floor(Math.min(rect.width, rect.height) / 20));
+    for (let y = rect.top + 1; y < rect.bottom; y += step) {
+      for (let x = rect.left + 1; x < rect.right; x += step) {
+        const found = tryAt(x, y);
+        if (found) return found;
+      }
+    }
+    return null;
+  }, shapeId);
+
+  if (!point) throw new Error(`No unoccluded hit point for shape ${shapeId}`);
+  return point;
+}
+
+export async function clickShape(
+  page: Page,
+  shapeId: string,
+  options: { modifiers?: "Shift"[] } = {},
+): Promise<void> {
+  const point = await shapeHitPoint(page, shapeId);
+  const modifiers = options.modifiers ?? [];
+  for (const modifier of modifiers) await page.keyboard.down(modifier);
+  try {
+    await page.mouse.click(point.x, point.y);
+  } finally {
+    for (const modifier of [...modifiers].reverse()) await page.keyboard.up(modifier);
+  }
+}
+
 export async function selectShape(page: Page, shapeId: string): Promise<void> {
-  await shapeById(page, shapeId).click();
+  await clickShape(page, shapeId);
   await expect(shapeById(page, shapeId)).toHaveAttribute("data-selected", "true");
 }
 
@@ -220,14 +279,10 @@ export async function dragShapeBy(
   shapeId: string,
   delta: { x: number; y: number },
 ): Promise<void> {
-  const target = shapeById(page, shapeId);
-  const box = await target.boundingBox();
-  if (!box) throw new Error(`No bounding box for shape ${shapeId}`);
-  const startX = box.x + box.width / 2;
-  const startY = box.y + box.height / 2;
-  await page.mouse.move(startX, startY);
+  const start = await shapeHitPoint(page, shapeId);
+  await page.mouse.move(start.x, start.y);
   await page.mouse.down();
-  await page.mouse.move(startX + delta.x, startY + delta.y, { steps: 10 });
+  await page.mouse.move(start.x + delta.x, start.y + delta.y, { steps: 10 });
   await page.mouse.up();
 }
 

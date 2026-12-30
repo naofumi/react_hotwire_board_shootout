@@ -3,6 +3,7 @@ import { canvasPath } from "./helpers/app";
 import {
   canvasRoot,
   clearSelection,
+  clickShape,
   commitProp,
   createRectangle,
   createTextAt,
@@ -33,12 +34,20 @@ import {
   SMALL_DOCUMENT_ID,
   STRESS_DOCUMENT_ID,
 } from "./helpers/canvas";
-import { holdMutations, resetCanvas, withForceSaveError } from "./helpers/network";
+import {
+  holdMutations,
+  resetCanvas,
+  waitForPersistedShape,
+  waitForPersistedShapeCount,
+  withForceSaveError,
+} from "./helpers/network";
 
 const CANVAS_NOT_BUILT = "Canvas backend and UIs are not built";
 
 test.describe.configure({ mode: "serial" });
-// Fail blocked actions before the test timeout, which test.fail does not absorb.
+// Missing later-slice controls (btn-duplicate, etc.) must fail as locator
+// errors under test.fail, not as hard test timeouts. Keep this until those
+// controls exist for every scenario.
 test.use({ actionTimeout: 5_000 });
 
 test.beforeEach(async ({ page }, testInfo) => {
@@ -101,9 +110,7 @@ test("3. click select, shift-click add, empty click clears; panels match", async
     height: SEED_RECTANGLE.height,
   });
 
-  await page.keyboard.down("Shift");
-  await shapeById(page, SEED_ELLIPSE.id).click();
-  await page.keyboard.up("Shift");
+  await clickShape(page, SEED_ELLIPSE.id, { modifiers: ["Shift"] });
   await expect(shapeById(page, SEED_RECTANGLE.id)).toHaveAttribute("data-selected", "true");
   await expect(shapeById(page, SEED_ELLIPSE.id)).toHaveAttribute("data-selected", "true");
   await expect(layerRow(page, SEED_RECTANGLE.id)).toHaveAttribute("data-selected", "true");
@@ -152,6 +159,10 @@ test("5. drag one shape and many shapes; relative offsets and persistence", asyn
     width: SEED_RECTANGLE.width,
     height: SEED_RECTANGLE.height,
   });
+  await waitForPersistedShape(page, SMALL_DOCUMENT_ID, SEED_RECTANGLE.id, {
+    x: SEED_RECTANGLE.x + 40,
+    y: SEED_RECTANGLE.y + 20,
+  });
 
   await page.reload();
   await expect(canvasRoot(page)).toBeVisible();
@@ -163,9 +174,7 @@ test("5. drag one shape and many shapes; relative offsets and persistence", asyn
     height: SEED_RECTANGLE.height,
   });
 
-  await page.keyboard.down("Shift");
-  await shapeById(page, SEED_ELLIPSE.id).click();
-  await page.keyboard.up("Shift");
+  await clickShape(page, SEED_ELLIPSE.id, { modifiers: ["Shift"] });
   await dragShapeBy(page, SEED_RECTANGLE.id, { x: 10, y: -10 });
 
   await selectShape(page, SEED_RECTANGLE.id);
@@ -175,6 +184,14 @@ test("5. drag one shape and many shapes; relative offsets and persistence", asyn
   });
   await selectShape(page, SEED_ELLIPSE.id);
   await expectGeometry(page, {
+    x: SEED_ELLIPSE.x + 10,
+    y: SEED_ELLIPSE.y - 10,
+  });
+  await waitForPersistedShape(page, SMALL_DOCUMENT_ID, SEED_RECTANGLE.id, {
+    x: SEED_RECTANGLE.x + 50,
+    y: SEED_RECTANGLE.y + 10,
+  });
+  await waitForPersistedShape(page, SMALL_DOCUMENT_ID, SEED_ELLIPSE.id, {
     x: SEED_ELLIPSE.x + 10,
     y: SEED_ELLIPSE.y - 10,
   });
@@ -208,6 +225,10 @@ test("6. resize single rectangle by handle; no handles for multi-select", async 
     width: SEED_RECTANGLE.width + 30,
     height: SEED_RECTANGLE.height + 20,
   });
+  await waitForPersistedShape(page, SMALL_DOCUMENT_ID, SEED_RECTANGLE.id, {
+    width: SEED_RECTANGLE.width + 30,
+    height: SEED_RECTANGLE.height + 20,
+  });
 
   await page.reload();
   await expect(canvasRoot(page)).toBeVisible();
@@ -219,9 +240,7 @@ test("6. resize single rectangle by handle; no handles for multi-select", async 
     height: SEED_RECTANGLE.height + 20,
   });
 
-  await page.keyboard.down("Shift");
-  await shapeById(page, SEED_ELLIPSE.id).click();
-  await page.keyboard.up("Shift");
+  await clickShape(page, SEED_ELLIPSE.id, { modifiers: ["Shift"] });
   await expect(page.getByTestId("resize-handle")).toHaveCount(0);
 });
 
@@ -240,6 +259,10 @@ test("7. arrow nudge and Shift+Arrow nudge persist", async ({ page }) => {
 
   await page.keyboard.press("Shift+ArrowDown");
   await expectGeometry(page, {
+    x: SEED_RECTANGLE.x + 1,
+    y: SEED_RECTANGLE.y + 10,
+  });
+  await waitForPersistedShape(page, SMALL_DOCUMENT_ID, SEED_RECTANGLE.id, {
     x: SEED_RECTANGLE.x + 1,
     y: SEED_RECTANGLE.y + 10,
   });
@@ -266,6 +289,10 @@ test("8. layers click selects; prop-x commits; prop-text focus blocks delete hot
   await selectShape(page, SEED_RECTANGLE.id);
   await commitProp(page, "x", String(SEED_RECTANGLE.x + 15));
   await expectGeometry(page, { x: SEED_RECTANGLE.x + 15, y: SEED_RECTANGLE.y });
+  await waitForPersistedShape(page, SMALL_DOCUMENT_ID, SEED_RECTANGLE.id, {
+    x: SEED_RECTANGLE.x + 15,
+    y: SEED_RECTANGLE.y,
+  });
 
   await page.reload();
   await expect(canvasRoot(page)).toBeVisible();
@@ -384,6 +411,10 @@ test("12a. three in-flight saves all succeed and persist in order", async ({ pag
     await gate.releaseAll();
 
     await expectGeometry(page, { x: SEED_RECTANGLE.x + 3, y: SEED_RECTANGLE.y });
+    await waitForPersistedShape(page, SMALL_DOCUMENT_ID, SEED_RECTANGLE.id, {
+      x: SEED_RECTANGLE.x + 3,
+      y: SEED_RECTANGLE.y,
+    });
     await page.reload();
     await expect(canvasRoot(page)).toBeVisible();
     await selectShape(page, SEED_RECTANGLE.id);
@@ -460,6 +491,10 @@ test("14. rapid repeated drags on stress document keep final geometry", async ({
     await dragShapeBy(page, shapeId, { x: 5, y: 0 });
   }
   await expectGeometry(page, { x: before.x + 40, y: before.y });
+  await waitForPersistedShape(page, STRESS_DOCUMENT_ID, shapeId, {
+    x: before.x + 40,
+    y: before.y,
+  });
 
   await page.reload();
   await expect(canvasRoot(page)).toBeVisible();
@@ -504,6 +539,14 @@ test("16. rectangle and text tools create shapes that persist and undo", async (
   await expect(prop(page, "text")).toHaveValue("Text");
   const textIds = await selectedShapeIds(page);
   expect(textIds).toHaveLength(1);
+  await waitForPersistedShapeCount(page, SMALL_DOCUMENT_ID, before + 2);
+  await waitForPersistedShape(page, SMALL_DOCUMENT_ID, rectIds[0]!, {
+    x: createdRect.x,
+    y: createdRect.y,
+    width: createdRect.width,
+    height: createdRect.height,
+  });
+  await waitForPersistedShape(page, SMALL_DOCUMENT_ID, textIds[0]!, { text: "Text" });
 
   await page.reload();
   await expect(canvasRoot(page)).toBeVisible();
