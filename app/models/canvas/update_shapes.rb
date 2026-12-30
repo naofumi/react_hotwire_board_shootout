@@ -96,4 +96,3 @@ class Canvas::UpdateShapes
     shape.save!
   end
 end
-

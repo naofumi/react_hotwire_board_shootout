@@ -213,7 +213,7 @@ module Scorecard
           reason: "Canvas shape model. Round-two paths are out of the board state_lines count."
         ),
         "app/models/canvas/update_shapes.rb" => entry(
-          sha256: "4cf05009f2ce155e56e485526f5de33969d99a177f7a14d482125e8deef701d2",
+          sha256: "538761c2fb60e1a16295a9e7e5a939593bf2cda706957ef832b06fe024061455",
           react: exclude,
           hotwire: exclude,
           reason: "Canvas shape persistence. Round-two paths are out of the board state_lines count."
