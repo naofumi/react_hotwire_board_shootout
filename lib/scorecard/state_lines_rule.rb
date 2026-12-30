@@ -8,7 +8,8 @@ module Scorecard
       "Do not count render markup, CSS, tests, seeds, or route wiring. " \
       "Both apps count the server code that builds the board state the UI shows. React counts the JSON payload builders. Hotwire counts the ERB lines that derive focus, autofocus, and the open card, not the surrounding markup. " \
       "Lines that only paint a lifted card, a dragging class, or a placeholder size are not counted. " \
-      "Each scanned source file is locked to the bytes this rule names. " \
+      "Round-two canvas paths under StateLinesRule::CANVAS_PREFIXES are skipped entirely. " \
+      "Each remaining scanned source file is locked to the bytes this rule names. " \
       "A whole-file include counts every code line in that file. " \
       "A line include counts only the listed code lines. " \
       "If a scanned file is missing from this rule, or a locked file's bytes changed, state_lines is not measured."
@@ -16,10 +17,29 @@ module Scorecard
     SCAN_ROOTS = %w[frontend app/javascript app/models app/controllers app/views].freeze
     EXTENSIONS = %w[.rb .js .ts .tsx .css .erb].freeze
 
+    # Round-two canvas paths. Board state_lines skips them so new canvas files
+    # do not need per-file hashes and cannot change the board count.
+    CANVAS_PREFIXES = %w[
+      frontend/canvas/
+      frontend/entrypoints/canvas
+      app/controllers/api/canvas
+      app/controllers/react/canvas
+      app/controllers/test/canvas
+      app/models/canvas
+      app/views/layouts/react_canvas
+      app/views/react/canvas/
+      app/views/hotwire/canvas/
+      app/javascript/controllers/canvas/
+    ].freeze
+
     module_function
 
     def files
       @files ||= build
+    end
+
+    def canvas_path?(relative)
+      CANVAS_PREFIXES.any? { |prefix| relative == prefix || relative.start_with?(prefix) }
     end
 
     def include_all
@@ -77,24 +97,6 @@ module Scorecard
           reason: "Persists order and returns the board payload for a React move. Hotwire does not call it.",
           borderline: true
         ),
-        "app/controllers/api/canvas.rb" => entry(
-          sha256: "b7ea6797b2f7a5f9fde10a095dbcb1f2ced61958d3b796ed388bcdb678b9048d",
-          react: exclude,
-          hotwire: exclude,
-          reason: "Canvas namespace module. Round-two paths are out of the board state_lines count."
-        ),
-        "app/controllers/api/canvas/documents_controller.rb" => entry(
-          sha256: "cb04b0bf11371e514804fbc9baad4ef34fd6f816bd72df16873cb0750464d8ba",
-          react: exclude,
-          hotwire: exclude,
-          reason: "Canvas document JSON. Round-two paths are out of the board state_lines count."
-        ),
-        "app/controllers/api/canvas/shapes_controller.rb" => entry(
-          sha256: "231fefbd0c00b4d6c75bceb0ca40ba04f24814d94c8ff6cc95e85cb2ca26a6ab",
-          react: exclude,
-          hotwire: exclude,
-          reason: "Canvas shape save JSON. Round-two paths are out of the board state_lines count."
-        ),
         "app/controllers/application_controller.rb" => entry(
           sha256: "c7279227656b36b3500f97e5331b497f88eb66f60f0b7d8a2e2a69c65bf9130d",
           react: exclude,
@@ -133,12 +135,6 @@ module Scorecard
           react: exclude,
           hotwire: exclude,
           reason: "Test-only controller."
-        ),
-        "app/controllers/test/canvas_controller.rb" => entry(
-          sha256: "427fd642183062f36b5c5c41bbf556b47c2d9502f3716220b8ee6ea5300d18bd",
-          react: exclude,
-          hotwire: exclude,
-          reason: "Canvas test-only controller. Round-two paths are out of the board state_lines count."
         ),
         "app/javascript/application.js" => entry(
           sha256: "3e4802ea8bdeda7360f14941d75faa6296c83549a925bc84be2679302ff8358c",
@@ -181,36 +177,6 @@ module Scorecard
           react: exclude,
           hotwire: exclude,
           reason: "Abstract record base class."
-        ),
-        "app/models/canvas.rb" => entry(
-          sha256: "5e67ec6d0ffd8999fb52107ddc8f3542d40923a745c6984925a41016c76d352b",
-          react: exclude,
-          hotwire: exclude,
-          reason: "Canvas namespace module. Round-two paths are out of the board state_lines count."
-        ),
-        "app/models/canvas/document.rb" => entry(
-          sha256: "241fb61ebe35287fbcd5a8f26ee27ea18890793369e88213313d6105ee65062e",
-          react: exclude,
-          hotwire: exclude,
-          reason: "Canvas document model. Round-two paths are out of the board state_lines count."
-        ),
-        "app/models/canvas/seed.rb" => entry(
-          sha256: "13edcbdb021685f543183c2b8a544101d7831aa363d7c9cea9914c009982213f",
-          react: exclude,
-          hotwire: exclude,
-          reason: "Canvas seed data. Round-two paths are out of the board state_lines count."
-        ),
-        "app/models/canvas/shape.rb" => entry(
-          sha256: "d3a436db94a76fa9801e48fd299d67aa9598a90d8f626175f17e48a1bdbdc59c",
-          react: exclude,
-          hotwire: exclude,
-          reason: "Canvas shape model. Round-two paths are out of the board state_lines count."
-        ),
-        "app/models/canvas/update_shapes.rb" => entry(
-          sha256: "b21189da5f225fa395e85ec1ec063ca6ad9d186e35bdb74a99083c44b64e118f",
-          react: exclude,
-          hotwire: exclude,
-          reason: "Canvas shape persistence. Round-two paths are out of the board state_lines count."
         ),
         "app/models/board/move_cards.rb" => entry(
           sha256: "253edea9ec5a7ca2a5d783c3011d360b72873c2d12bab6597fe4f78e8c9e5866",

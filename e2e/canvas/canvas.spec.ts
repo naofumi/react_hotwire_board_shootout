@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { canvasPath } from "./helpers/app";
+import { expectFailUntilBuilt } from "./helpers/built";
 import {
   canvasRoot,
   clearSelection,
@@ -35,26 +36,27 @@ import {
 } from "./helpers/canvas";
 import { holdMutations, resetCanvas, withForceSaveError } from "./helpers/network";
 
-const CANVAS_NOT_BUILT = "Canvas backend and UIs are not built";
+const CANVAS_NOT_BUILT = "Canvas UI slice for this scenario is not built";
 
 test.describe.configure({ mode: "serial" });
+// Keep action/expect timeouts below the test timeout so expected-fail scenarios
+// surface a locator error (soft under test.fail) instead of a hard test timeout.
+// Needed once shapes render: Playwright clicks the bbox center, and seed shape 4
+// overlaps the center of seed shape 1.
+test.use({ actionTimeout: 5_000, expect: { timeout: 5_000 } });
 
 test.beforeEach(async ({ page }, testInfo) => {
   await resetCanvas(page);
   await page.goto(canvasPath(testInfo, SMALL_DOCUMENT_ID));
 });
 
-test("1. small seed renders 200 shapes with known rectangle, ellipse, and text", async ({
-  page,
-}) => {
-  test.fail(true, CANVAS_NOT_BUILT);
+test("1. small seed renders 200 shapes with known rectangle, ellipse, and text", async ({ page }, testInfo) => {
+  expectFailUntilBuilt(testInfo, "1", CANVAS_NOT_BUILT);
   await expectSeedSmallDocument(page);
 });
 
-test("2. pan then zoom leaves document coordinates; reload resets camera", async ({
-  page,
-}) => {
-  test.fail(true, CANVAS_NOT_BUILT);
+test("2. pan then zoom leaves document coordinates; reload resets camera", async ({ page }, testInfo) => {
+  expectFailUntilBuilt(testInfo, "2", CANVAS_NOT_BUILT);
   await expect(canvasRoot(page)).toBeVisible();
   await selectShape(page, SEED_RECTANGLE.id);
   const before = await readGeometry(page);
@@ -83,10 +85,8 @@ test("2. pan then zoom leaves document coordinates; reload resets camera", async
   expect(afterReloadBox.width).toBeCloseTo(beforeBox.width, 0);
 });
 
-test("3. click select, shift-click add, empty click clears; panels match", async ({
-  page,
-}) => {
-  test.fail(true, CANVAS_NOT_BUILT);
+test("3. click select, shift-click add, empty click clears; panels match", async ({ page }, testInfo) => {
+  expectFailUntilBuilt(testInfo, "3", CANVAS_NOT_BUILT);
   await expect(canvasRoot(page)).toBeVisible();
 
   await selectShape(page, SEED_RECTANGLE.id);
@@ -113,10 +113,8 @@ test("3. click select, shift-click add, empty click clears; panels match", async
   await expect(layerRow(page, SEED_ELLIPSE.id)).toHaveAttribute("data-selected", "false");
 });
 
-test("4. marquee select intersects; shift-marquee unions; empty marquee keeps selection", async ({
-  page,
-}) => {
-  test.fail(true, CANVAS_NOT_BUILT);
+test("4. marquee select intersects; shift-marquee unions; empty marquee keeps selection", async ({ page }, testInfo) => {
+  expectFailUntilBuilt(testInfo, "4", CANVAS_NOT_BUILT);
   await expect(canvasRoot(page)).toBeVisible();
 
   await marqueeSelect(page, { x: 90, y: 90 }, { x: 220, y: 200 });
@@ -136,10 +134,8 @@ test("4. marquee select intersects; shift-marquee unions; empty marquee keeps se
   expect(await selectedShapeIds(page)).toEqual([SEED_ELLIPSE.id]);
 });
 
-test("5. drag one shape and many shapes; relative offsets and persistence", async ({
-  page,
-}) => {
-  test.fail(true, CANVAS_NOT_BUILT);
+test("5. drag one shape and many shapes; relative offsets and persistence", async ({ page }, testInfo) => {
+  expectFailUntilBuilt(testInfo, "5", CANVAS_NOT_BUILT);
   await expect(canvasRoot(page)).toBeVisible();
 
   await selectShape(page, SEED_RECTANGLE.id);
@@ -191,10 +187,8 @@ test("5. drag one shape and many shapes; relative offsets and persistence", asyn
   });
 });
 
-test("6. resize single rectangle by handle; no handles for multi-select", async ({
-  page,
-}) => {
-  test.fail(true, CANVAS_NOT_BUILT);
+test("6. resize single rectangle by handle; no handles for multi-select", async ({ page }, testInfo) => {
+  expectFailUntilBuilt(testInfo, "6", CANVAS_NOT_BUILT);
   await expect(canvasRoot(page)).toBeVisible();
 
   await selectShape(page, SEED_RECTANGLE.id);
@@ -223,8 +217,8 @@ test("6. resize single rectangle by handle; no handles for multi-select", async 
   await expect(page.getByTestId("resize-handle")).toHaveCount(0);
 });
 
-test("7. arrow nudge and Shift+Arrow nudge persist", async ({ page }) => {
-  test.fail(true, CANVAS_NOT_BUILT);
+test("7. arrow nudge and Shift+Arrow nudge persist", async ({ page }, testInfo) => {
+  expectFailUntilBuilt(testInfo, "7", CANVAS_NOT_BUILT);
   await expect(canvasRoot(page)).toBeVisible();
 
   await selectShape(page, SEED_RECTANGLE.id);
@@ -251,10 +245,8 @@ test("7. arrow nudge and Shift+Arrow nudge persist", async ({ page }) => {
   });
 });
 
-test("8. layers click selects; prop-x commits; prop-text focus blocks delete hotkey", async ({
-  page,
-}) => {
-  test.fail(true, CANVAS_NOT_BUILT);
+test("8. layers click selects; prop-x commits; prop-text focus blocks delete hotkey", async ({ page }, testInfo) => {
+  expectFailUntilBuilt(testInfo, "8", CANVAS_NOT_BUILT);
   await expect(canvasRoot(page)).toBeVisible();
   await expect(layersPanel(page)).toBeVisible();
 
@@ -277,8 +269,8 @@ test("8. layers click selects; prop-x commits; prop-text focus blocks delete hot
   await expect(prop(page, "text")).toBeFocused();
 });
 
-test("9. z-order, duplicate offset 10,10, and delete", async ({ page }) => {
-  test.fail(true, CANVAS_NOT_BUILT);
+test("9. z-order, duplicate offset 10,10, and delete", async ({ page }, testInfo) => {
+  expectFailUntilBuilt(testInfo, "9", CANVAS_NOT_BUILT);
   await expect(canvasRoot(page)).toBeVisible();
 
   const beforeOrder = await layerOrderIds(page);
@@ -314,10 +306,8 @@ test("9. z-order, duplicate offset 10,10, and delete", async ({ page }) => {
   expect(await selectedShapeIds(page)).toEqual([]);
 });
 
-test("10. undo/redo reverse a move; one drag is one step; nudges undo one at a time", async ({
-  page,
-}) => {
-  test.fail(true, CANVAS_NOT_BUILT);
+test("10. undo/redo reverse a move; one drag is one step; nudges undo one at a time", async ({ page }, testInfo) => {
+  expectFailUntilBuilt(testInfo, "10", CANVAS_NOT_BUILT);
   await expect(canvasRoot(page)).toBeVisible();
 
   await selectShape(page, SEED_RECTANGLE.id);
@@ -345,10 +335,8 @@ test("10. undo/redo reverse a move; one drag is one step; nudges undo one at a t
   await expectGeometry(page, { x: SEED_RECTANGLE.x, y: SEED_RECTANGLE.y });
 });
 
-test("11. forced save error rolls back move and shows dismissible banner", async ({
-  page,
-}) => {
-  test.fail(true, CANVAS_NOT_BUILT);
+test("11. forced save error rolls back move and shows dismissible banner", async ({ page }, testInfo) => {
+  expectFailUntilBuilt(testInfo, "11", CANVAS_NOT_BUILT);
   await expect(canvasRoot(page)).toBeVisible();
 
   await selectShape(page, SEED_RECTANGLE.id);
@@ -367,8 +355,8 @@ test("11. forced save error rolls back move and shows dismissible banner", async
   await expect(errorBanner(page)).toBeHidden();
 });
 
-test("12a. three in-flight saves all succeed and persist in order", async ({ page }) => {
-  test.fail(true, CANVAS_NOT_BUILT);
+test("12a. three in-flight saves all succeed and persist in order", async ({ page }, testInfo) => {
+  expectFailUntilBuilt(testInfo, "12a", CANVAS_NOT_BUILT);
   await expect(canvasRoot(page)).toBeVisible();
 
   const gate = await holdMutations(page);
@@ -391,10 +379,8 @@ test("12a. three in-flight saves all succeed and persist in order", async ({ pag
   }
 });
 
-test("12b. second in-flight save fails; later optimistic save is dropped", async ({
-  page,
-}) => {
-  test.fail(true, CANVAS_NOT_BUILT);
+test("12b. second in-flight save fails; later optimistic save is dropped", async ({ page }, testInfo) => {
+  expectFailUntilBuilt(testInfo, "12b", CANVAS_NOT_BUILT);
   await expect(canvasRoot(page)).toBeVisible();
 
   const failGate = await holdMutations(page, { failAt: 1 });
@@ -414,8 +400,8 @@ test("12b. second in-flight save fails; later optimistic save is dropped", async
   }
 });
 
-test("13. undo after rollback cannot revive the dropped third save", async ({ page }) => {
-  test.fail(true, CANVAS_NOT_BUILT);
+test("13. undo after rollback cannot revive the dropped third save", async ({ page }, testInfo) => {
+  expectFailUntilBuilt(testInfo, "13", CANVAS_NOT_BUILT);
   await expect(canvasRoot(page)).toBeVisible();
 
   const failGate = await holdMutations(page, { failAt: 1 });
@@ -441,10 +427,8 @@ test("13. undo after rollback cannot revive the dropped third save", async ({ pa
   await expectGeometry(page, { x: SEED_RECTANGLE.x + 1, y: SEED_RECTANGLE.y });
 });
 
-test("14. rapid repeated drags on stress document keep final geometry", async ({
-  page,
-}, testInfo) => {
-  test.fail(true, CANVAS_NOT_BUILT);
+test("14. rapid repeated drags on stress document keep final geometry", async ({ page }, testInfo) => {
+  expectFailUntilBuilt(testInfo, "14", CANVAS_NOT_BUILT);
   await page.goto(canvasPath(testInfo, STRESS_DOCUMENT_ID));
   await expect(canvasRoot(page)).toBeVisible();
   await expect(shapes(page)).toHaveCount(2000);
@@ -465,8 +449,8 @@ test("14. rapid repeated drags on stress document keep final geometry", async ({
   await expectGeometry(page, { x: before.x + 40, y: before.y });
 });
 
-test("15. empty selection actions are no-ops without error banner", async ({ page }) => {
-  test.fail(true, CANVAS_NOT_BUILT);
+test("15. empty selection actions are no-ops without error banner", async ({ page }, testInfo) => {
+  expectFailUntilBuilt(testInfo, "15", CANVAS_NOT_BUILT);
   await expect(canvasRoot(page)).toBeVisible();
 
   await clearSelection(page);
@@ -482,10 +466,8 @@ test("15. empty selection actions are no-ops without error banner", async ({ pag
   await expect(errorBanner(page)).toBeHidden();
 });
 
-test("16. rectangle and text tools create shapes that persist and undo", async ({
-  page,
-}) => {
-  test.fail(true, CANVAS_NOT_BUILT);
+test("16. rectangle and text tools create shapes that persist and undo", async ({ page }, testInfo) => {
+  expectFailUntilBuilt(testInfo, "16", CANVAS_NOT_BUILT);
   await expect(canvasRoot(page)).toBeVisible();
   const before = await shapes(page).count();
 
