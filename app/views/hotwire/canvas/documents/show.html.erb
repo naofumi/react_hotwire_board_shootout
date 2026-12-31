@@ -3,21 +3,33 @@
 <div
   class="canvas-root"
   data-testid="canvas-root"
-  data-controller="canvas--camera">
+  data-controller="canvas--camera canvas--selection">
   <div
     class="canvas-viewport"
     data-testid="canvas-viewport"
     data-canvas--camera-target="viewport"
+    data-canvas--selection-target="viewport"
     tabindex="0"
-    data-action="wheel->canvas--camera#wheel pointerdown->canvas--camera#pointerDown pointermove->canvas--camera#pointerMove pointerup->canvas--camera#pointerUp pointercancel->canvas--camera#pointerUp contextmenu->canvas--camera#contextMenu">
+    data-action="wheel->canvas--camera#wheel pointerdown->canvas--camera#pointerDown pointermove->canvas--camera#pointerMove pointerup->canvas--camera#pointerUp pointercancel->canvas--camera#pointerUp contextmenu->canvas--camera#contextMenu pointerdown->canvas--selection#pointerDown pointermove->canvas--selection#pointerMove pointerup->canvas--selection#pointerUp pointercancel->canvas--selection#pointerUp">
     <svg
       class="canvas-scene"
       data-testid="canvas-scene"
       data-canvas--camera-target="scene"
+      data-canvas--selection-target="scene"
       xmlns="http://www.w3.org/2000/svg">
       <% @document.shapes.each do |shape| %>
         <%= render "hotwire/canvas/documents/shape", shape: shape %>
       <% end %>
+      <rect
+        class="canvas-selection-box"
+        data-testid="selection-box"
+        data-canvas--selection-target="selectionBox"
+        hidden
+        pointer-events="none"
+        x="0"
+        y="0"
+        width="0"
+        height="0" />
     </svg>
   </div>
 </div>
