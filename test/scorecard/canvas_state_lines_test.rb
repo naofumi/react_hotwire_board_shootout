@@ -24,8 +24,16 @@ class ScorecardCanvasStateLinesTest < ActiveSupport::TestCase
     assert_equal 795, board_react.value
     assert_equal 573, board_hotwire.value
 
-    canvas = Scorecard::CanvasStateLines.measure("react")
-    refute_includes canvas.counted.map(&:first), "frontend/state.ts"
+    canvas_react = Scorecard::CanvasStateLines.measure("react")
+    canvas_hotwire = Scorecard::CanvasStateLines.measure("hotwire")
+
+    assert_equal 2122, canvas_react.value
+    assert_equal 1852, canvas_hotwire.value
+    refute_includes canvas_react.counted.map(&:first), "frontend/state.ts"
+    assert_includes canvas_react.counted.map(&:first), "frontend/canvas/CanvasViewport.tsx"
+    assert_includes canvas_react.counted.map(&:first), "frontend/canvas/CanvasPage.tsx"
+    assert_includes canvas_react.counted.map(&:first), "frontend/canvas/PropertiesPanel.tsx"
+    refute_includes canvas_react.counted.map(&:first), "frontend/canvas/ShapeNode.tsx"
   end
 
   test "every scanned canvas path is locked in the canvas rule" do

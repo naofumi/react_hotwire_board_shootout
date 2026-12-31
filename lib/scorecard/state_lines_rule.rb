@@ -20,6 +20,8 @@ module Scorecard
       "Do not count render markup, CSS, tests, seeds, or route wiring. " \
       "Both apps count the server code that builds the document state the UI shows. React counts the JSON payload builders. Hotwire counts the ERB lines that pass save sequencing into the client, not the surrounding markup. " \
       "Lines that only paint selection attributes, resize handles, or a marquee box are not counted. " \
+      "React canvas components use line excepts for JSX render markup and paint-only geometry derived immediately before it, " \
+      "the same way Hotwire line excepts skip DOM paint inside Stimulus controllers. " \
       "Only files with a canvas path segment are scanned. " \
       "Each scanned source file is locked to the bytes this rule names. " \
       "A whole-file include counts every code line in that file. " \
@@ -433,8 +435,8 @@ module Scorecard
         "app/javascript/controllers/canvas/layers_controller.js" => entry(
           sha256: "8828dff8a3b5457b571d91fcfd0ad6e04b0f3eec0d75165b61384d3eb6f476b8",
           react: exclude,
-          hotwire: include_all,
-          reason: "Syncs Hotwire layer rows with selection and document order. React does not run it.",
+          hotwire: except(26),
+          reason: "Syncs Hotwire layer rows with selection and document order. Excluded line only paints the selected attribute. React excludes LayersPanel markup entirely.",
           borderline: true
         ),
         "app/javascript/controllers/canvas/properties_controller.js" => entry(
@@ -454,8 +456,8 @@ module Scorecard
         "app/javascript/controllers/canvas/tools_controller.js" => entry(
           sha256: "d8368dd0eb0eb950f704f8fc5170184c6b0058b5af3f1d2989ac0b891d6fa989",
           react: exclude,
-          hotwire: include_all,
-          reason: "Holds Hotwire current tool state. React does not run it.",
+          hotwire: except(29),
+          reason: "Holds Hotwire current tool state. Excluded line only toggles the active toolbar class. React excludes Toolbar markup.",
           borderline: true
         ),
         "app/models/canvas.rb" => entry(
@@ -523,16 +525,25 @@ module Scorecard
         ),
         "frontend/canvas/CanvasPage.tsx" => entry(
           sha256: "e5d11a2a7c6ffe1b296ea7c7bfde195c36dfefdefa2f6eaf12f0bec4ae2ed6dd",
-          react: include_all,
+          react: except(
+            276, 277, 278, 279, 280, 285, 286, 287, 288, 289, 290, 291, 292, 293, 294, 295, 296, 297, 298, 299,
+            300, 301, 302, 303, 304, 305, 306, 307, 308, 309, 310, 311, 312, 313, 314, 315, 316, 317, 318, 319, 320,
+            321, 322, 323, 324, 325, 326, 327, 328, 329, 330, 331, 332, 333, 334, 335
+          ),
           hotwire: exclude,
-          reason: "Holds React load, save, tool, and selection wiring, and syncs viewport commits into save state. JSX shell is mixed in; counted as state host. Hotwire does not run it.",
+          reason: "Holds React load, save, tool, and selection wiring, and syncs viewport commits into save state. JSX and the load-error markup are excluded. Hotwire does not run it.",
           borderline: true
         ),
         "frontend/canvas/CanvasViewport.tsx" => entry(
           sha256: "f92174c3a8d1a4931df15d83716c6fdee0a8d8754a3c909fddde70c5c31a3932",
-          react: include_all,
+          react: except(
+            634, 635, 636, 637, 638, 639, 640, 641, 642, 644, 645, 646, 647, 648, 649, 651, 652, 653, 654, 655, 656,
+            657, 658, 659, 660, 661, 662, 663, 664, 665, 666, 667, 668, 669, 670, 671, 672, 673, 674, 675, 676, 677, 678,
+            679, 680, 681, 682, 683, 684, 685, 686, 687, 688, 689, 690, 691, 692, 693, 694, 695, 696, 697, 698, 699, 700,
+            701, 702, 703, 704, 705, 706, 707
+          ),
           hotwire: exclude,
-          reason: "Holds React camera, selection, and in-progress gesture state. JSX paint is mixed in; ShapeNode is counted separately as exclude. Hotwire does not run it.",
+          reason: "Holds React camera, selection, and in-progress gesture state. Excluded lines only derive marquee, create-preview, and handle geometry for paint, or JSX render markup. ShapeNode stays exclude. Hotwire does not run it.",
           borderline: true
         ),
         "frontend/canvas/LayersPanel.tsx" => entry(
@@ -544,9 +555,12 @@ module Scorecard
         ),
         "frontend/canvas/PropertiesPanel.tsx" => entry(
           sha256: "719f6eecb8b6c09ff97e26ab1741dfc522345b286a243898a00a68d2e7d81221",
-          react: include_all,
+          react: except(
+            94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116,
+            117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127
+          ),
           hotwire: exclude,
-          reason: "Holds React property draft and editing state and commits into document ops. Hotwire does not run it.",
+          reason: "Holds React property draft and editing state and commits into document ops. JSX field markup is excluded. Hotwire does not run it.",
           borderline: true
         ),
         "frontend/canvas/ResizeHandles.tsx" => entry(
