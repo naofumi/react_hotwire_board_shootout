@@ -8,6 +8,7 @@ export const Toolbar = memo(function Toolbar({
   onSendBackward,
   onDuplicate,
   onDelete,
+  onRequestCanvasFocus,
 }: {
   readonly tool: Tool;
   readonly onToolChange: (tool: Tool) => void;
@@ -15,7 +16,13 @@ export const Toolbar = memo(function Toolbar({
   readonly onSendBackward: () => void;
   readonly onDuplicate: () => void;
   readonly onDelete: () => void;
+  readonly onRequestCanvasFocus: () => void;
 }) {
+  const run = (action: () => void) => {
+    action();
+    onRequestCanvasFocus();
+  };
+
   return (
     <div className="canvas-toolbar">
       <div className="toolbar-group">
@@ -24,7 +31,7 @@ export const Toolbar = memo(function Toolbar({
           data-testid="tool-select"
           className={tool === "select" ? "is-active" : undefined}
           aria-pressed={tool === "select"}
-          onClick={() => onToolChange("select")}
+          onClick={() => run(() => onToolChange("select"))}
         >
           Select
         </button>
@@ -33,7 +40,7 @@ export const Toolbar = memo(function Toolbar({
           data-testid="tool-rectangle"
           className={tool === "rectangle" ? "is-active" : undefined}
           aria-pressed={tool === "rectangle"}
-          onClick={() => onToolChange("rectangle")}
+          onClick={() => run(() => onToolChange("rectangle"))}
         >
           Rectangle
         </button>
@@ -42,7 +49,7 @@ export const Toolbar = memo(function Toolbar({
           data-testid="tool-ellipse"
           className={tool === "ellipse" ? "is-active" : undefined}
           aria-pressed={tool === "ellipse"}
-          onClick={() => onToolChange("ellipse")}
+          onClick={() => run(() => onToolChange("ellipse"))}
         >
           Ellipse
         </button>
@@ -51,22 +58,22 @@ export const Toolbar = memo(function Toolbar({
           data-testid="tool-text"
           className={tool === "text" ? "is-active" : undefined}
           aria-pressed={tool === "text"}
-          onClick={() => onToolChange("text")}
+          onClick={() => run(() => onToolChange("text"))}
         >
           Text
         </button>
       </div>
       <div className="toolbar-group">
-        <button type="button" data-testid="btn-bring-forward" onClick={onBringForward}>
+        <button type="button" data-testid="btn-bring-forward" onClick={() => run(onBringForward)}>
           Bring forward
         </button>
-        <button type="button" data-testid="btn-send-backward" onClick={onSendBackward}>
+        <button type="button" data-testid="btn-send-backward" onClick={() => run(onSendBackward)}>
           Send backward
         </button>
-        <button type="button" data-testid="btn-duplicate" onClick={onDuplicate}>
+        <button type="button" data-testid="btn-duplicate" onClick={() => run(onDuplicate)}>
           Duplicate
         </button>
-        <button type="button" data-testid="btn-delete" onClick={onDelete}>
+        <button type="button" data-testid="btn-delete" onClick={() => run(onDelete)}>
           Delete
         </button>
       </div>

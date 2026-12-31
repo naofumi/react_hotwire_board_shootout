@@ -104,16 +104,24 @@ export function duplicateShapes(
   };
 }
 
+function roundDoc(n: number): number {
+  return Math.round(n);
+}
+
 export function createBoxShape(
   shapes: readonly Shape[],
   type: "rectangle" | "ellipse",
   a: Point,
   b: Point,
 ): { shapes: Shape[]; shape: Shape } {
-  const x = Math.min(a.x, b.x);
-  const y = Math.min(a.y, b.y);
-  const width = Math.max(MIN_SHAPE_SIZE, Math.abs(b.x - a.x));
-  const height = Math.max(MIN_SHAPE_SIZE, Math.abs(b.y - a.y));
+  const left = roundDoc(Math.min(a.x, b.x));
+  const right = roundDoc(Math.max(a.x, b.x));
+  const top = roundDoc(Math.min(a.y, b.y));
+  const bottom = roundDoc(Math.max(a.y, b.y));
+  const x = left;
+  const y = top;
+  const width = Math.max(MIN_SHAPE_SIZE, right - left);
+  const height = Math.max(MIN_SHAPE_SIZE, bottom - top);
   let maxZ = -1;
   for (const shape of shapes) {
     if (shape.zIndex > maxZ) maxZ = shape.zIndex;
@@ -142,8 +150,8 @@ export function createTextShape(
   const shape: Shape = {
     id: nextShapeIds(shapes, 1)[0]!,
     type: "text",
-    x: point.x,
-    y: point.y,
+    x: roundDoc(point.x),
+    y: roundDoc(point.y),
     text,
     zIndex: maxZ + 1,
   };
@@ -165,11 +173,11 @@ export function commonPropertyValue(
       case "y":
         return String(shape.y);
       case "width": {
-        if (shape.type === "text") return String(shapeBounds(shape).width);
+        if (shape.type === "text") return String(Math.round(shapeBounds(shape).width));
         return String(shape.width);
       }
       case "height": {
-        if (shape.type === "text") return String(shapeBounds(shape).height);
+        if (shape.type === "text") return String(Math.round(shapeBounds(shape).height));
         return String(shape.height);
       }
       case "text":
@@ -208,7 +216,9 @@ export function applyProperty(
     );
   }
 
-  const parsed = Number(raw);
+  const trimmed = raw.trim();
+  if (trimmed === "") return shapes as Shape[];
+  const parsed = Number(trimmed);
   if (!Number.isFinite(parsed)) return shapes as Shape[];
   const value = Math.round(parsed);
 

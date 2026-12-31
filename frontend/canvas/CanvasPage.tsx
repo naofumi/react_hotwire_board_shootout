@@ -161,6 +161,7 @@ export function CanvasPage({ documentId }: { readonly documentId: string }) {
         onSendBackward={onSendBackward}
         onDuplicate={onDuplicate}
         onDelete={onDelete}
+        onRequestCanvasFocus={focusCanvas}
       />
       <div className="canvas-body">
         <CanvasViewport

@@ -138,6 +138,18 @@ describe("creation", () => {
     });
   });
 
+  it("rounds created geometry to integers for later upsert", () => {
+    const { shape } = createBoxShape(
+      [rectangle],
+      "rectangle",
+      { x: 210.4, y: 30.6 },
+      { x: 259.9, y: 70.1 },
+    );
+    expect(shape).toMatchObject({ x: 210, y: 31, width: 50, height: 39 }); // corners rounded independently
+    const text = createTextShape([rectangle], { x: 210.5, y: 100.5 }).shape;
+    expect(text).toMatchObject({ x: 211, y: 101 });
+  });
+
   it("creates text with the seed string", () => {
     const { shape } = createTextShape([rectangle], { x: 50, y: 50 });
     expect(shape).toMatchObject({
@@ -148,6 +160,13 @@ describe("creation", () => {
       text: DEFAULT_TEXT,
       zIndex: 1,
     });
+  });
+});
+
+describe("applyProperty empty values", () => {
+  it("no-ops on blank numeric input instead of writing 0", () => {
+    expect(applyProperty([rectangle], new Set(["1"]), "x", "")).toEqual([rectangle]);
+    expect(applyProperty([rectangle], new Set(["1"]), "x", "   ")).toEqual([rectangle]);
   });
 });
 

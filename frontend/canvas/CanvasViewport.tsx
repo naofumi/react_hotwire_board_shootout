@@ -353,6 +353,7 @@ export function CanvasViewport({
     onShapesCommitRef.current(created.shapes);
     onSelectedIdsChangeRef.current(selectOnly(created.shape.id));
     onToolChangeRef.current("select");
+    viewportRef.current?.focus({ preventScroll: true });
   };
 
   const beginMove = (
@@ -406,6 +407,7 @@ export function CanvasViewport({
     const startsPan = event.button === 1 || (event.button === 0 && spaceHeld.current);
     if (startsPan) {
       event.preventDefault();
+      event.currentTarget.focus({ preventScroll: true });
       event.currentTarget.setPointerCapture(event.pointerId);
       panRef.current = { pointerId: event.pointerId, x: event.clientX, y: event.clientY };
       setPanning(true);
@@ -421,6 +423,7 @@ export function CanvasViewport({
 
     if (currentTool === "rectangle" || currentTool === "ellipse") {
       event.preventDefault();
+      viewport.focus({ preventScroll: true });
       const gesture: CreateGesture = {
         pointerId: event.pointerId,
         type: currentTool,
@@ -443,6 +446,7 @@ export function CanvasViewport({
     const shapeId = shapeIdFromTarget(event.target);
     if (shapeId) {
       event.preventDefault();
+      viewport.focus({ preventScroll: true });
       if (event.shiftKey) {
         onSelectedIdsChangeRef.current(toggleSelection(selectedIdsRef.current, shapeId));
         return;
@@ -454,6 +458,7 @@ export function CanvasViewport({
       return;
     }
 
+    viewport.focus({ preventScroll: true });
     const gesture: MarqueeGesture = {
       pointerId: event.pointerId,
       shift: event.shiftKey,
