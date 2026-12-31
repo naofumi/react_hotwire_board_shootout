@@ -3,49 +3,137 @@
 <div
   class="canvas-root"
   data-testid="canvas-root"
-  data-controller="canvas--camera canvas--selection">
-  <div
-    class="canvas-viewport"
-    data-testid="canvas-viewport"
-    data-canvas--camera-target="viewport"
-    data-canvas--selection-target="viewport"
-    tabindex="0"
-    data-action="wheel->canvas--camera#wheel pointerdown->canvas--camera#pointerDown pointermove->canvas--camera#pointerMove pointerup->canvas--camera#pointerUp pointercancel->canvas--camera#pointerUp contextmenu->canvas--camera#contextMenu pointerdown->canvas--selection#pointerDown pointermove->canvas--selection#pointerMove pointerup->canvas--selection#pointerUp pointercancel->canvas--selection#pointerUp">
-    <svg
-      class="canvas-scene"
-      data-testid="canvas-scene"
-      data-canvas--camera-target="scene"
-      data-canvas--selection-target="scene"
-      xmlns="http://www.w3.org/2000/svg">
-      <% @document.shapes.each do |shape| %>
-        <%= render "hotwire/canvas/documents/shape", shape: shape %>
-      <% end %>
-      <rect
-        class="canvas-selection-box"
-        data-testid="selection-box"
-        data-canvas--selection-target="selectionBox"
-        hidden
-        pointer-events="none"
-        x="0"
-        y="0"
-        width="0"
-        height="0" />
-      <g
-        class="canvas-resize-handles"
-        data-canvas--selection-target="handles"
-        hidden>
-        <% %w[nw n ne e se s sw w].each do |handle| %>
+  data-controller="canvas--camera canvas--selection canvas--tools canvas--layers canvas--properties"
+  data-canvas--selection-canvas--tools-outlet="[data-controller~=canvas--tools]"
+  data-canvas--selection-canvas--layers-outlet="[data-controller~=canvas--layers]"
+  data-canvas--selection-canvas--properties-outlet="[data-controller~=canvas--properties]"
+  data-canvas--layers-canvas--selection-outlet="[data-controller~=canvas--selection]"
+  data-canvas--properties-canvas--selection-outlet="[data-controller~=canvas--selection]"
+  data-canvas--selection-save-url-value="<%= hotwire_canvas_shapes_path(@document) %>"
+  data-canvas--selection-save-seq-value="<%= @document.save_seq %>"
+  data-canvas--selection-save-epoch-value="<%= @document.save_epoch %>"
+  data-canvas--tools-current-value="select">
+  <p class="error-banner" role="alert" data-testid="error-banner" data-canvas--selection-target="banner" hidden>Save failed</p>
+  <div class="canvas-chrome">
+    <div class="canvas-toolbar" role="toolbar" aria-label="Canvas tools">
+      <div class="canvas-toolbar__group">
+        <button type="button" class="canvas-tool is-active" data-testid="tool-select" data-tool="select" data-canvas--tools-target="button" data-action="click->canvas--tools#select">Select</button>
+        <button type="button" class="canvas-tool" data-testid="tool-rectangle" data-tool="rectangle" data-canvas--tools-target="button" data-action="click->canvas--tools#select">Rectangle</button>
+        <button type="button" class="canvas-tool" data-testid="tool-ellipse" data-tool="ellipse" data-canvas--tools-target="button" data-action="click->canvas--tools#select">Ellipse</button>
+        <button type="button" class="canvas-tool" data-testid="tool-text" data-tool="text" data-canvas--tools-target="button" data-action="click->canvas--tools#select">Text</button>
+      </div>
+      <div class="canvas-toolbar__group">
+        <button type="button" class="canvas-action" data-testid="btn-bring-forward" data-action="click->canvas--selection#bringForward">Bring forward</button>
+        <button type="button" class="canvas-action" data-testid="btn-send-backward" data-action="click->canvas--selection#sendBackward">Send backward</button>
+        <button type="button" class="canvas-action" data-testid="btn-duplicate" data-action="click->canvas--selection#duplicate">Duplicate</button>
+        <button type="button" class="canvas-action" data-testid="btn-delete" data-action="click->canvas--selection#deleteSelection">Delete</button>
+      </div>
+      <div class="canvas-toolbar__group">
+        <button type="button" class="canvas-action" data-testid="btn-undo" data-action="click->canvas--selection#undo">Undo</button>
+        <button type="button" class="canvas-action" data-testid="btn-redo" data-action="click->canvas--selection#redo">Redo</button>
+      </div>
+    </div>
+
+    <div class="canvas-workspace">
+      <div
+        class="canvas-viewport"
+        data-testid="canvas-viewport"
+        data-canvas--camera-target="viewport"
+        data-canvas--selection-target="viewport"
+        tabindex="0"
+        data-action="wheel->canvas--camera#wheel pointerdown->canvas--camera#pointerDown pointermove->canvas--camera#pointerMove pointerup->canvas--camera#pointerUp pointercancel->canvas--camera#pointerUp contextmenu->canvas--camera#contextMenu pointerdown->canvas--selection#pointerDown pointermove->canvas--selection#pointerMove pointerup->canvas--selection#pointerUp pointercancel->canvas--selection#pointerUp">
+        <svg
+          class="canvas-scene"
+          data-testid="canvas-scene"
+          data-canvas--camera-target="scene"
+          data-canvas--selection-target="scene"
+          xmlns="http://www.w3.org/2000/svg">
+          <% @document.shapes.each do |shape| %>
+            <%= render "hotwire/canvas/documents/shape", shape: shape %>
+          <% end %>
           <rect
-            class="canvas-resize-handle"
-            data-testid="resize-handle"
-            data-canvas--selection-target="handle"
-            data-handle="<%= handle %>"
+            class="canvas-selection-box"
+            data-testid="selection-box"
+            data-canvas--selection-target="selectionBox"
+            hidden
+            pointer-events="none"
             x="0"
             y="0"
-            width="8"
-            height="8" />
-        <% end %>
-      </g>
-    </svg>
+            width="0"
+            height="0" />
+          <g
+            class="canvas-resize-handles"
+            data-canvas--selection-target="handles"
+            hidden>
+            <% %w[nw n ne e se s sw w].each do |handle| %>
+              <rect
+                class="canvas-resize-handle"
+                data-canvas--selection-target="handle"
+                data-handle="<%= handle %>"
+                x="0"
+                y="0"
+                width="8"
+                height="8" />
+            <% end %>
+          </g>
+        </svg>
+      </div>
+
+      <aside class="canvas-sidebar">
+        <div
+          class="canvas-layers-panel"
+          data-testid="layers-panel"
+          data-canvas--layers-target="panel">
+          <div class="canvas-panel__title">Layers</div>
+          <div class="canvas-layers-list" data-canvas--layers-target="list">
+            <% @document.shapes.reverse_each do |shape| %>
+              <%= render "hotwire/canvas/documents/layer_row", shape: shape %>
+            <% end %>
+          </div>
+        </div>
+
+        <div
+          class="canvas-properties-panel"
+          data-testid="properties-panel">
+          <div class="canvas-panel__title">Properties</div>
+          <label class="canvas-prop">
+            <span>X</span>
+            <input type="text" data-testid="prop-x" data-canvas--properties-target="x" data-prop="x" data-action="keydown->canvas--properties#keyDown focus->canvas--properties#focus" />
+          </label>
+          <label class="canvas-prop">
+            <span>Y</span>
+            <input type="text" data-testid="prop-y" data-canvas--properties-target="y" data-prop="y" data-action="keydown->canvas--properties#keyDown focus->canvas--properties#focus" />
+          </label>
+          <label class="canvas-prop">
+            <span>W</span>
+            <input type="text" data-testid="prop-width" data-canvas--properties-target="width" data-prop="width" data-action="keydown->canvas--properties#keyDown focus->canvas--properties#focus" />
+          </label>
+          <label class="canvas-prop">
+            <span>H</span>
+            <input type="text" data-testid="prop-height" data-canvas--properties-target="height" data-prop="height" data-action="keydown->canvas--properties#keyDown focus->canvas--properties#focus" />
+          </label>
+          <label class="canvas-prop">
+            <span>Text</span>
+            <input type="text" data-testid="prop-text" data-canvas--properties-target="text" data-prop="text" data-action="keydown->canvas--properties#keyDown focus->canvas--properties#focus" />
+          </label>
+        </div>
+      </aside>
+    </div>
   </div>
+
+  <svg class="canvas-templates" hidden aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <g data-canvas--selection-target="rectangleShapeTemplate">
+      <%= render "hotwire/canvas/documents/shape", shape: canvas_template_shape("rectangle"), template: true %>
+    </g>
+    <g data-canvas--selection-target="ellipseShapeTemplate">
+      <%= render "hotwire/canvas/documents/shape", shape: canvas_template_shape("ellipse"), template: true %>
+    </g>
+    <g data-canvas--selection-target="textShapeTemplate">
+      <%= render "hotwire/canvas/documents/shape", shape: canvas_template_shape("text"), template: true %>
+    </g>
+  </svg>
+
+  <template data-canvas--layers-target="rowTemplate">
+    <%= render "hotwire/canvas/documents/layer_row", shape: canvas_template_shape("rectangle") %>
+  </template>
 </div>
