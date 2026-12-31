@@ -14,10 +14,10 @@ module Scorecard
       AppServer.with_server("test") do |url|
         stdout, stderr, status = Open3.capture3(
           { "PLAYWRIGHT_BASE_URL" => url },
-          "npx", "playwright", "test", "--project=#{app}", "--reporter=json"
+          "npx", "playwright", "test", "e2e/board.spec.ts", "--project=#{app}", "--reporter=json"
         )
         payload = parse_json(stdout, stderr)
-        found = scenarios(payload, app)
+        found = scenarios(payload, app, file_filter: /e2e\/board\.spec\.ts\z/)
         scenario_rows(found) + [
           Report::Row.new(key: "playwright_exit", value: status.exitstatus, measured: true),
           Report::Row.new(key: "pass_rule", value: PASS_RULE, measured: false)
@@ -31,9 +31,11 @@ module Scorecard
       raise Error, "playwright did not return JSON\n#{stderr}"
     end
 
-    def self.scenarios(payload, app)
+    def self.scenarios(payload, app, file_filter: nil)
       found = {}
-      walk(Array(payload["suites"])) do |spec|
+      walk(Array(payload["suites"])) do |spec, file|
+        next if file_filter && !file_filter.match?(file.to_s)
+
         id = scenario_id(spec["title"].to_s)
         next if id.nil?
 
@@ -63,10 +65,11 @@ module Scorecard
       ids.uniq.sort_by { |id| [ id.to_i, id[/[a-z]\z/] || "" ] }
     end
 
-    def self.walk(suites, &block)
+    def self.walk(suites, file = nil, &block)
       suites.each do |suite|
-        Array(suite["specs"]).each(&block)
-        walk(Array(suite["suites"]), &block)
+        current = suite["file"] || file
+        Array(suite["specs"]).each { |spec| block.call(spec, current) }
+        walk(Array(suite["suites"]), current, &block)
       end
     end
 

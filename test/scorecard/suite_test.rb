@@ -8,6 +8,7 @@ class ScorecardSuiteTest < ActiveSupport::TestCase
     payload = {
       "suites" => [
         {
+          "file" => "e2e/board.spec.ts",
           "specs" => [
             {
               "title" => "2. drag card to another column and persist across reload",
@@ -31,6 +32,7 @@ class ScorecardSuiteTest < ActiveSupport::TestCase
     payload = {
       "suites" => [
         {
+          "file" => "e2e/board.spec.ts",
           "specs" => [
             {
               "title" => "1. seed renders four columns with seed card order",
@@ -53,6 +55,7 @@ class ScorecardSuiteTest < ActiveSupport::TestCase
     payload = {
       "suites" => [
         {
+          "file" => "e2e/board.spec.ts",
           "specs" => [
             {
               "title" => "9a. three in-flight moves all succeed and persist in order",
@@ -84,6 +87,47 @@ class ScorecardSuiteTest < ActiveSupport::TestCase
     assert_equal "fail", found["9b"]
     assert_nil found["9"]
     assert_equal [ "scenario 9a", "scenario 9b" ], rows.map(&:key)
+  end
+
+  test "file filter keeps board and canvas scenario ids apart" do
+    payload = {
+      "suites" => [
+        {
+          "file" => "e2e/board.spec.ts",
+          "specs" => [
+            {
+              "title" => "5. keyboard-move one card to the next column and keep focus",
+              "tests" => [
+                {
+                  "projectName" => "react",
+                  "results" => [ { "status" => "passed" } ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "file" => "e2e/canvas/canvas.spec.ts",
+          "specs" => [
+            {
+              "title" => "5. drag one shape and many shapes; relative offsets and persistence",
+              "tests" => [
+                {
+                  "projectName" => "react",
+                  "results" => [ { "status" => "failed" } ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+
+    board = Scorecard::Suite.scenarios(payload, "react", file_filter: /e2e\/board\.spec\.ts\z/)
+    canvas = Scorecard::Suite.scenarios(payload, "react", file_filter: /e2e\/canvas\//)
+
+    assert_equal "pass", board["5"]
+    assert_equal "fail", canvas["5"]
   end
 
   test "the contract suite lists 9a and 9b before 10" do
