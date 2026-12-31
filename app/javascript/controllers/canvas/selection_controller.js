@@ -11,6 +11,7 @@ import {
   shapeBounds,
   translateGeometry
 } from "controllers/canvas/geometry"
+import { createDocumentSession } from "controllers/canvas/document_session"
 
 const CLICK_THRESHOLD_PX = 4
 const MOVE_THRESHOLD_PX = 4
@@ -27,10 +28,16 @@ export default class extends Controller {
     "handle",
     "rectangleShapeTemplate",
     "ellipseShapeTemplate",
-    "textShapeTemplate"
+    "textShapeTemplate",
+    "banner"
   ]
 
   static outlets = ["canvas--tools", "canvas--layers", "canvas--properties"]
+  static values = {
+    saveUrl: String,
+    saveSeq: { type: Number, default: 0 },
+    saveEpoch: { type: Number, default: 0 }
+  }
 
   connect() {
     this.selectedIds = new Set()
@@ -38,12 +45,21 @@ export default class extends Controller {
     this.raf = null
     this.handleBounds = null
     this.nextShapeId = null
+    this.connected = true
+    this.saveControllers = new Map()
+    this.saveTail = Promise.resolve()
+    this.session = createDocumentSession({
+      saveSeq: this.saveSeqValue,
+      saveEpoch: this.saveEpochValue,
+      shapes: this.captureShapes()
+    })
 
     this.onKeyDown = (event) => this.keyDown(event)
     this.onCamera = () => this.paintHandles()
     window.addEventListener("keydown", this.onKeyDown)
     this.element.addEventListener("canvas:camera", this.onCamera)
     this.hideSelectionBox()
+    this.paintBanner()
     this.paint()
   }
 
@@ -56,10 +72,13 @@ export default class extends Controller {
   }
 
   disconnect() {
+    this.connected = false
     window.removeEventListener("keydown", this.onKeyDown)
     this.element.removeEventListener("canvas:camera", this.onCamera)
     this.cancelRaf()
     this.endGesture()
+    for (const controller of this.saveControllers.values()) controller.abort()
+    this.saveControllers.clear()
   }
 
   currentTool() {
@@ -209,9 +228,13 @@ export default class extends Controller {
       return
     }
 
-    if (this.selectedIds.size === 0) return
+    const hadError = this.session?.hasError()
+    const hadSelection = this.selectedIds.size > 0
+    if (!hadError && !hadSelection) return
     event.preventDefault()
-    this.selectedIds = new Set()
+    if (hadError) this.session.clearError()
+    if (hadSelection) this.selectedIds = new Set()
+    this.paintBanner()
     this.paint()
   }
 
@@ -221,6 +244,17 @@ export default class extends Controller {
 
     const meta = event.metaKey || event.ctrlKey
 
+    if (meta && event.key.toLowerCase() === "z") {
+      event.preventDefault()
+      if (event.shiftKey) this.redo()
+      else this.undo()
+      return true
+    }
+    if (meta && event.key.toLowerCase() === "y") {
+      event.preventDefault()
+      this.redo()
+      return true
+    }
     if (meta && event.key.toLowerCase() === "d") {
       event.preventDefault()
       this.duplicate()
@@ -271,6 +305,7 @@ export default class extends Controller {
   }
 
   createTextAt(point) {
+    const beforeSelection = [...this.selectedIds]
     const doc = this.screenToDoc(point.x, point.y)
     const el = this.cloneShapeElement({
       id: this.allocateShapeId(),
@@ -283,7 +318,7 @@ export default class extends Controller {
     this.selectedIds = new Set([el.dataset.shapeId])
     this.setTool("select")
     this.paint()
-    this.commitDocumentChange("create")
+    this.commitDocumentChange("create", { beforeSelection })
     setTimeout(() => {
       if (this.hasCanvasPropertiesOutlet) this.canvasPropertiesOutlet.focusText()
     }, 0)
@@ -440,6 +475,7 @@ export default class extends Controller {
       }
     }
 
+    const beforeSelection = [...this.selectedIds]
     applyShapeGeometry(gesture.el, {
       ...geometry,
       x: Math.round(geometry.x),
@@ -450,7 +486,7 @@ export default class extends Controller {
     this.selectedIds = new Set([gesture.el.dataset.shapeId])
     this.setTool("select")
     this.paint()
-    this.commitDocumentChange("create")
+    this.commitDocumentChange("create", { beforeSelection })
   }
 
   commitTransform(_gesture) {
@@ -538,6 +574,7 @@ export default class extends Controller {
 
   duplicate() {
     if (this.selectedIds.size === 0) return
+    const beforeSelection = [...this.selectedIds]
     const originals = this.orderedShapeElements().filter((el) =>
       this.selectedIds.has(el.dataset.shapeId)
     )
@@ -561,18 +598,35 @@ export default class extends Controller {
 
     this.selectedIds = new Set(copies.map((el) => el.dataset.shapeId))
     this.paint()
-    this.commitDocumentChange("duplicate")
+    this.commitDocumentChange("duplicate", { beforeSelection })
   }
 
   deleteSelection() {
     if (this.selectedIds.size === 0) return
+    const beforeSelection = [...this.selectedIds]
     for (const id of [...this.selectedIds]) {
       const el = this.shapeElement(id)
       if (el) this.removeShapeElement(el)
     }
     this.selectedIds = new Set()
     this.paint()
-    this.commitDocumentChange("delete")
+    this.commitDocumentChange("delete", { beforeSelection })
+  }
+
+  undo() {
+    if (this.gesture) return
+    const result = this.session.undo()
+    if (!result) return
+    this.applyShapes(result.shapes, result.selection)
+    this.enqueueSave(result.save)
+  }
+
+  redo() {
+    if (this.gesture) return
+    const result = this.session.redo()
+    if (!result) return
+    this.applyShapes(result.shapes, result.selection)
+    this.enqueueSave(result.save)
   }
 
   applyProperty(name, raw, before) {
@@ -825,6 +879,7 @@ export default class extends Controller {
       handleEl.setAttribute("y", pos.y)
       handleEl.setAttribute("width", size)
       handleEl.setAttribute("height", size)
+      handleEl.setAttribute("data-testid", "resize-handle")
       handleEl.removeAttribute("hidden")
     }
   }
@@ -834,6 +889,9 @@ export default class extends Controller {
     if (!this.hasHandlesTarget) return
     this.handlesTarget.setAttribute("hidden", "")
     this.handlesTarget.style.display = "none"
+    for (const handleEl of this.handleTargets) {
+      handleEl.removeAttribute("data-testid")
+    }
   }
 
   showSelectionBox(x1, y1, x2, y2) {
@@ -870,7 +928,193 @@ export default class extends Controller {
     this.hideSelectionBox()
   }
 
-  commitDocumentChange(_kind) {}
+  commitDocumentChange(_kind, { beforeSelection } = {}) {
+    const save = this.session.commitChange({
+      beforeShapes: this.session.currentShapes(),
+      afterShapes: this.captureShapes(),
+      beforeSelection: beforeSelection ?? [...this.selectedIds],
+      afterSelection: [...this.selectedIds]
+    })
+    if (!save) return
+    this.enqueueSave(save)
+  }
+
+  captureShapes() {
+    return this.orderedShapeElements().map((el) => this.serializeShape(el))
+  }
+
+  serializeShape(el) {
+    const type = el.dataset.shapeType
+    const shape = {
+      id: String(el.dataset.shapeId),
+      type,
+      x: Number(el.dataset.x),
+      y: Number(el.dataset.y),
+      z_index: Number(el.dataset.zIndex)
+    }
+    if (type === "text") {
+      shape.text = el.dataset.text || el.textContent || ""
+    } else {
+      shape.width = Number(el.dataset.width)
+      shape.height = Number(el.dataset.height)
+    }
+    return shape
+  }
+
+  applyShapes(shapes, selectionIds) {
+    const desired = new Map(shapes.map((shape) => [String(shape.id), shape]))
+    for (const el of [...this.orderedShapeElements()]) {
+      if (!desired.has(el.dataset.shapeId)) this.removeShapeElement(el)
+    }
+
+    const ordered = [...shapes].sort(
+      (a, b) => a.z_index - b.z_index || Number(a.id) - Number(b.id)
+    )
+    for (const shape of ordered) {
+      let el = this.shapeElement(shape.id)
+      if (!el) {
+        el = this.cloneShapeElement({
+          id: shape.id,
+          type: shape.type,
+          x: shape.x,
+          y: shape.y,
+          width: shape.width,
+          height: shape.height,
+          text: shape.text
+        })
+        this.insertShapeElement(el)
+      } else if (shape.type === "text") {
+        el.dataset.text = shape.text ?? ""
+        el.textContent = shape.text ?? ""
+        applyShapeGeometry(el, { type: "text", x: shape.x, y: shape.y, width: 0, height: 0 })
+      } else {
+        applyShapeGeometry(el, {
+          type: shape.type,
+          x: shape.x,
+          y: shape.y,
+          width: shape.width,
+          height: shape.height
+        })
+      }
+      el.dataset.zIndex = String(shape.z_index)
+    }
+
+    this.applyZOrder(ordered.map((shape) => this.shapeElement(shape.id)).filter(Boolean))
+    this.selectedIds = new Set((selectionIds || []).map(String))
+    this.nextShapeId = null
+    this.paint()
+  }
+
+  enqueueSave(save) {
+    const controller = new AbortController()
+    this.saveControllers.set(save.id, controller)
+    const request = this.postSave(save, controller.signal)
+    this.saveTail = this.saveTail.then(() => this.finishSave(save.id, request))
+  }
+
+  postSave(save, signal) {
+    const token = document.querySelector("meta[name='csrf-token']")?.getAttribute("content")
+    const body = new FormData()
+    body.append("seq", String(save.seq))
+    body.append("epoch", String(save.epoch))
+    for (const upsert of save.upserts) {
+      for (const [key, value] of Object.entries(upsert)) {
+        if (value == null) continue
+        body.append(`upserts[][${key}]`, String(value))
+      }
+    }
+    for (const id of save.deletes) body.append("deletes[]", String(id))
+
+    return fetch(this.saveUrlValue, {
+      method: "POST",
+      signal,
+      headers: {
+        Accept: "text/html",
+        ...(token ? { "X-CSRF-Token": token } : {})
+      },
+      body
+    })
+  }
+
+  readSaveStatus(response) {
+    const seqHeader = response.headers.get("X-Canvas-Save-Seq")
+    const epochHeader = response.headers.get("X-Canvas-Save-Epoch")
+    const saveSeq = seqHeader == null || seqHeader === "" ? undefined : Number(seqHeader)
+    const saveEpoch = epochHeader == null || epochHeader === "" ? undefined : Number(epochHeader)
+    return {
+      error: response.headers.get("X-Canvas-Save-Error") || undefined,
+      saveSeq: Number.isFinite(saveSeq) ? saveSeq : undefined,
+      saveEpoch: Number.isFinite(saveEpoch) ? saveEpoch : undefined
+    }
+  }
+
+  async finishSave(id, request) {
+    let response
+    try {
+      response = await request
+    } catch (error) {
+      if (error?.name === "AbortError" || !this.connected) return
+      if (!this.session.pendingSaves().some((save) => save.id === id)) return
+      this.rollbackSave(id)
+      return
+    }
+    if (!this.connected || !this.session.pendingSaves().some((save) => save.id === id)) return
+
+    const status = this.readSaveStatus(response)
+    if (!this.connected || !this.session.pendingSaves().some((save) => save.id === id)) return
+
+    if (response.status === 409 && status.error === "predecessor_pending") {
+      const save = this.session.pendingSaves().find((item) => item.id === id)
+      if (!save) return
+      const controller = new AbortController()
+      this.saveControllers.set(id, controller)
+      await this.finishSave(id, this.postSave(save, controller.signal))
+      return
+    }
+
+    if (response.status === 409 && (status.error === "stale_epoch" || status.error === "seq_stale")) {
+      this.saveControllers.delete(id)
+      return
+    }
+
+    if (!response.ok) {
+      this.rollbackSave(id, status)
+      return
+    }
+
+    this.saveControllers.delete(id)
+    const result = this.session.accept(id, {
+      saveSeq: status.saveSeq,
+      saveEpoch: status.saveEpoch
+    })
+    if (result.kind === "committed") this.paintBanner()
+  }
+
+  rollbackSave(id, status = {}) {
+    const result = this.session.fail(id, {
+      saveSeq: status.saveSeq,
+      saveEpoch: status.saveEpoch,
+      error: status.error
+    })
+    this.saveControllers.delete(id)
+    if (result.kind !== "rollback") return
+    for (const droppedId of result.droppedIds) {
+      const controller = this.saveControllers.get(droppedId)
+      if (controller) {
+        controller.abort()
+        this.saveControllers.delete(droppedId)
+      }
+    }
+    this.applyShapes(result.shapes, [...this.selectedIds].filter((shapeId) =>
+      result.shapes.some((shape) => String(shape.id) === String(shapeId))
+    ))
+    this.paintBanner()
+  }
+
+  paintBanner() {
+    if (!this.hasBannerTarget) return
+    this.bannerTarget.hidden = !this.session?.hasError()
+  }
 
   handleFromEvent(event) {
     const path = typeof event.composedPath === "function" ? event.composedPath() : []

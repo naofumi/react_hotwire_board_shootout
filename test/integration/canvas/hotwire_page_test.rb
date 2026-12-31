@@ -20,7 +20,8 @@ class Canvas::HotwirePageTest < ActionDispatch::IntegrationTest
     assert_select "[data-testid=canvas-viewport]"
     assert_select "[data-testid=canvas-scene]", 1
     assert_select "[data-testid=selection-box][pointer-events=none][hidden]", 1
-    assert_select "[data-testid=resize-handle]", 8
+    assert_select "[data-canvas--selection-target=handle]", 8
+    assert_select "[data-testid=resize-handle]", 0
     assert_select "[data-testid=canvas-scene] [data-testid=shape]", 200
     assert_select "[data-testid=layers-panel]"
     assert_select "[data-testid=layers-panel] [data-testid=layer-row]", 200
@@ -38,6 +39,12 @@ class Canvas::HotwirePageTest < ActionDispatch::IntegrationTest
     assert_select "[data-testid=btn-send-backward]"
     assert_select "[data-testid=btn-duplicate]"
     assert_select "[data-testid=btn-delete]"
+    assert_select "[data-testid=btn-undo]"
+    assert_select "[data-testid=btn-redo]"
+    assert_select "[data-testid=error-banner][hidden]", 1
+    assert_select "[data-canvas--selection-save-url-value]"
+    assert_select "[data-canvas--selection-save-seq-value=?]", "0"
+    assert_select "[data-canvas--selection-save-epoch-value=?]", "0"
 
     assert_select %(rect[data-testid=shape][data-shape-id="1"][data-shape-type=rectangle][data-selected=false][data-z-index="0"][x="100"][y="100"][width="120"][height="80"])
     assert_select %(ellipse[data-testid=shape][data-shape-id="2"][data-shape-type=ellipse][data-selected=false][cx="330.0"][cy="150.0"][rx="50.0"][ry="50.0"])
@@ -74,6 +81,7 @@ class Canvas::HotwirePageTest < ActionDispatch::IntegrationTest
     assert_includes modulepreloads(response.body), matching_asset(response.body, "controllers/canvas/layers_controller")
     assert_includes modulepreloads(response.body), matching_asset(response.body, "controllers/canvas/properties_controller")
     assert_includes modulepreloads(response.body), matching_asset(response.body, "controllers/canvas/geometry")
+    assert_includes modulepreloads(response.body), matching_asset(response.body, "controllers/canvas/document_session")
     assert_not_includes modulepreloads(response.body), matching_asset(response.body, "controllers/board_controller")
     assert_no_match %r{href="/assets/hotwire[^_]}, response.body
     assert_no_match %r{import "application"}, response.body
@@ -94,6 +102,7 @@ class Canvas::HotwirePageTest < ActionDispatch::IntegrationTest
     assert_not_includes modulepreloads(response.body), matching_asset(response.body, "controllers/canvas/layers_controller")
     assert_not_includes modulepreloads(response.body), matching_asset(response.body, "controllers/canvas/properties_controller")
     assert_not_includes modulepreloads(response.body), matching_asset(response.body, "controllers/canvas/geometry")
+    assert_not_includes modulepreloads(response.body), matching_asset(response.body, "controllers/canvas/document_session")
     assert_select "main[data-controller=?]", "board"
   end
 

@@ -97,6 +97,13 @@ module Scorecard
           reason: "Test-only failure switch. It does not compute order or build the payload.",
           borderline: true
         ),
+        "app/controllers/concerns/force_save_error.rb" => entry(
+          sha256: "00a7779b2852adb598eb00d9140c1ead8264fe1cc5cc2270fce145f8a36e9bdb",
+          react: exclude,
+          hotwire: exclude,
+          reason: "Test-only canvas save failure switch. It does not compute order or build the payload.",
+          borderline: true
+        ),
         "app/controllers/hotwire/boards_controller.rb" => entry(
           sha256: "710489aae03548a8fcc196dc2ac65bc06b799adc0f92a128787d95656bfece94",
           react: exclude,

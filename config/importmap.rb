@@ -12,3 +12,4 @@ pin "controllers/canvas/tools_controller", to: "controllers/canvas/tools_control
 pin "controllers/canvas/layers_controller", to: "controllers/canvas/layers_controller.js", preload: "canvas"
 pin "controllers/canvas/properties_controller", to: "controllers/canvas/properties_controller.js", preload: "canvas"
 pin "controllers/canvas/geometry", to: "controllers/canvas/geometry.js", preload: "canvas"
+pin "controllers/canvas/document_session", to: "controllers/canvas/document_session.js", preload: "canvas"

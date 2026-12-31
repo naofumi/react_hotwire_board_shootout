@@ -9,7 +9,11 @@
   data-canvas--selection-canvas--properties-outlet="[data-controller~=canvas--properties]"
   data-canvas--layers-canvas--selection-outlet="[data-controller~=canvas--selection]"
   data-canvas--properties-canvas--selection-outlet="[data-controller~=canvas--selection]"
+  data-canvas--selection-save-url-value="<%= hotwire_canvas_shapes_path(@document) %>"
+  data-canvas--selection-save-seq-value="<%= @document.save_seq %>"
+  data-canvas--selection-save-epoch-value="<%= @document.save_epoch %>"
   data-canvas--tools-current-value="select">
+  <p class="error-banner" role="alert" data-testid="error-banner" data-canvas--selection-target="banner" hidden>Save failed</p>
   <div class="canvas-chrome">
     <div class="canvas-toolbar" role="toolbar" aria-label="Canvas tools">
       <div class="canvas-toolbar__group">
@@ -23,6 +27,10 @@
         <button type="button" class="canvas-action" data-testid="btn-send-backward" data-action="click->canvas--selection#sendBackward">Send backward</button>
         <button type="button" class="canvas-action" data-testid="btn-duplicate" data-action="click->canvas--selection#duplicate">Duplicate</button>
         <button type="button" class="canvas-action" data-testid="btn-delete" data-action="click->canvas--selection#deleteSelection">Delete</button>
+      </div>
+      <div class="canvas-toolbar__group">
+        <button type="button" class="canvas-action" data-testid="btn-undo" data-action="click->canvas--selection#undo">Undo</button>
+        <button type="button" class="canvas-action" data-testid="btn-redo" data-action="click->canvas--selection#redo">Redo</button>
       </div>
     </div>
 
@@ -60,7 +68,6 @@
             <% %w[nw n ne e se s sw w].each do |handle| %>
               <rect
                 class="canvas-resize-handle"
-                data-testid="resize-handle"
                 data-canvas--selection-target="handle"
                 data-handle="<%= handle %>"
                 x="0"
