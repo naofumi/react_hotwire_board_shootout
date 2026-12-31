@@ -1014,21 +1014,38 @@ export default class extends Controller {
 
   postSave(save, signal) {
     const token = document.querySelector("meta[name='csrf-token']")?.getAttribute("content")
+    const body = new FormData()
+    body.append("seq", String(save.seq))
+    body.append("epoch", String(save.epoch))
+    for (const upsert of save.upserts) {
+      for (const [key, value] of Object.entries(upsert)) {
+        if (value == null) continue
+        body.append(`upserts[][${key}]`, String(value))
+      }
+    }
+    for (const id of save.deletes) body.append("deletes[]", String(id))
+
     return fetch(this.saveUrlValue, {
       method: "POST",
       signal,
       headers: {
-        Accept: "application/json",
-        "Content-Type": "application/json",
+        Accept: "text/html",
         ...(token ? { "X-CSRF-Token": token } : {})
       },
-      body: JSON.stringify({
-        seq: save.seq,
-        epoch: save.epoch,
-        upserts: save.upserts,
-        deletes: save.deletes
-      })
+      body
     })
+  }
+
+  readSaveStatus(response) {
+    const seqHeader = response.headers.get("X-Canvas-Save-Seq")
+    const epochHeader = response.headers.get("X-Canvas-Save-Epoch")
+    const saveSeq = seqHeader == null || seqHeader === "" ? undefined : Number(seqHeader)
+    const saveEpoch = epochHeader == null || epochHeader === "" ? undefined : Number(epochHeader)
+    return {
+      error: response.headers.get("X-Canvas-Save-Error") || undefined,
+      saveSeq: Number.isFinite(saveSeq) ? saveSeq : undefined,
+      saveEpoch: Number.isFinite(saveEpoch) ? saveEpoch : undefined
+    }
   }
 
   async finishSave(id, request) {
@@ -1043,15 +1060,10 @@ export default class extends Controller {
     }
     if (!this.connected || !this.session.pendingSaves().some((save) => save.id === id)) return
 
-    let body = null
-    try {
-      body = await response.json()
-    } catch (_) {
-      body = null
-    }
+    const status = this.readSaveStatus(response)
     if (!this.connected || !this.session.pendingSaves().some((save) => save.id === id)) return
 
-    if (response.status === 409 && body?.error === "predecessor_pending") {
+    if (response.status === 409 && status.error === "predecessor_pending") {
       const save = this.session.pendingSaves().find((item) => item.id === id)
       if (!save) return
       const controller = new AbortController()
@@ -1060,29 +1072,29 @@ export default class extends Controller {
       return
     }
 
-    if (response.status === 409 && (body?.error === "stale_epoch" || body?.error === "seq_stale")) {
+    if (response.status === 409 && (status.error === "stale_epoch" || status.error === "seq_stale")) {
       this.saveControllers.delete(id)
       return
     }
 
     if (!response.ok) {
-      this.rollbackSave(id, body)
+      this.rollbackSave(id, status)
       return
     }
 
     this.saveControllers.delete(id)
     const result = this.session.accept(id, {
-      saveSeq: body.save_seq,
-      saveEpoch: body.save_epoch
+      saveSeq: status.saveSeq,
+      saveEpoch: status.saveEpoch
     })
     if (result.kind === "committed") this.paintBanner()
   }
 
-  rollbackSave(id, body = {}) {
+  rollbackSave(id, status = {}) {
     const result = this.session.fail(id, {
-      saveSeq: body?.save_seq,
-      saveEpoch: body?.save_epoch,
-      error: body?.error
+      saveSeq: status.saveSeq,
+      saveEpoch: status.saveEpoch,
+      error: status.error
     })
     this.saveControllers.delete(id)
     if (result.kind !== "rollback") return
