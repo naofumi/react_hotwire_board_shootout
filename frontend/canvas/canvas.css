@@ -10,11 +10,52 @@ body {
 
 .canvas-root {
   display: flex;
+  flex-direction: column;
   height: 100vh;
+}
+
+.canvas-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  align-items: center;
+  padding: 8px 12px;
+  border-bottom: 1px solid #d1d5db;
+  background: #fff;
+}
+
+.toolbar-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.canvas-toolbar button {
+  appearance: none;
+  border: 1px solid #d1d5db;
+  background: #fff;
+  color: #111827;
+  border-radius: 4px;
+  padding: 4px 10px;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.canvas-toolbar button.is-active {
+  border-color: #2563eb;
+  background: #dbeafe;
+}
+
+.canvas-body {
+  display: flex;
+  flex: 1;
+  min-height: 0;
 }
 
 .canvas-viewport {
   flex: 1;
+  min-width: 0;
   overflow: hidden;
   user-select: none;
   background: #f3f4f6;
@@ -22,6 +63,107 @@ body {
 
 .canvas-viewport.is-panning {
   cursor: grabbing;
+}
+
+.canvas-sidebar {
+  display: flex;
+  flex-direction: column;
+  width: 240px;
+  flex-shrink: 0;
+  border-left: 1px solid #d1d5db;
+  background: #fff;
+  min-height: 0;
+}
+
+.panel-title {
+  padding: 8px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #6b7280;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.layers-panel {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.layers-list {
+  flex: 1;
+  overflow: auto;
+}
+
+.layer-row {
+  display: flex;
+  width: 100%;
+  gap: 8px;
+  align-items: center;
+  appearance: none;
+  border: 0;
+  border-bottom: 1px solid #f3f4f6;
+  background: transparent;
+  padding: 6px 12px;
+  font: inherit;
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.layer-row.is-selected {
+  background: #dbeafe;
+}
+
+.layer-row-type {
+  color: #6b7280;
+  text-transform: capitalize;
+}
+
+.layer-row-id {
+  margin-left: auto;
+  color: #9ca3af;
+  font-variant-numeric: tabular-nums;
+}
+
+.properties-panel {
+  flex-shrink: 0;
+}
+
+.properties-fields {
+  display: grid;
+  gap: 8px;
+  padding: 10px 12px 12px;
+}
+
+.prop-field {
+  display: grid;
+  grid-template-columns: 36px 1fr;
+  gap: 8px;
+  align-items: center;
+  font-size: 13px;
+}
+
+.prop-field span {
+  color: #6b7280;
+}
+
+.prop-field input {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid #d1d5db;
+  border-radius: 4px;
+  padding: 4px 8px;
+  font: inherit;
+  font-size: 13px;
+}
+
+.prop-field input:disabled {
+  background: #f9fafb;
+  color: #9ca3af;
 }
 
 .canvas-scene {
@@ -54,7 +196,8 @@ body {
   stroke: none;
 }
 
-.canvas-scene .selection-box {
+.canvas-scene .selection-box,
+.canvas-scene .create-preview {
   fill: rgb(37 99 235 / 12%);
   stroke: #2563eb;
   stroke-width: 1;

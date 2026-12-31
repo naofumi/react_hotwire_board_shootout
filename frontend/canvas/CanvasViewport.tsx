@@ -4,12 +4,13 @@ import {
   useRef,
   useState,
   type PointerEvent as ReactPointerEvent,
+  type RefObject,
 } from "react";
 import { flushSync } from "react-dom";
 import { cameraTransform, DEFAULT_CAMERA, panCamera, screenToDocument, setZoom, wheelZoom } from "./camera";
+import { createBoxShape, type Tool } from "./documentOps";
 import {
   applyBoundsToShape,
-  nudgeShapes,
   replaceShape,
   resizeBounds,
   selectionBoundsFor,
@@ -50,6 +51,14 @@ type MarqueeGesture = {
   marquee: Marquee;
 };
 
+type CreateGesture = {
+  pointerId: number;
+  type: "rectangle" | "ellipse";
+  startDoc: Point;
+  startScreen: Point;
+  currentDoc: Point;
+};
+
 function isEditable(target: EventTarget | null): boolean {
   return (
     target instanceof HTMLElement &&
@@ -87,39 +96,74 @@ function viewportPoint(viewport: HTMLElement, clientX: number, clientY: number):
   return { x: clientX - bounds.left, y: clientY - bounds.top };
 }
 
-function canvasFocused(viewport: HTMLElement | null): boolean {
-  if (!viewport) return false;
-  const active = document.activeElement;
-  return active === viewport || (active instanceof Node && viewport.contains(active));
-}
-
 export function CanvasViewport({
   shapes,
-  onShapesChange,
+  selectedIds,
+  tool,
+  onShapesCommit,
+  onSelectedIdsChange,
+  onToolChange,
+  onNudge,
+  onDuplicate,
+  onDelete,
+  onBringForward,
+  onSendBackward,
+  onCreateText,
+  viewportRef,
 }: {
   readonly shapes: readonly Shape[];
-  readonly onShapesChange: (shapes: readonly Shape[]) => void;
+  readonly selectedIds: ReadonlySet<string>;
+  readonly tool: Tool;
+  readonly onShapesCommit: (shapes: readonly Shape[]) => void;
+  readonly onSelectedIdsChange: (selectedIds: ReadonlySet<string>) => void;
+  readonly onToolChange: (tool: Tool) => void;
+  readonly onNudge: (key: string, shift: boolean) => void;
+  readonly onDuplicate: () => void;
+  readonly onDelete: () => void;
+  readonly onBringForward: () => void;
+  readonly onSendBackward: () => void;
+  readonly onCreateText: (point: Point) => void;
+  readonly viewportRef: RefObject<HTMLDivElement | null>;
 }) {
   const [camera, setCamera] = useState<Camera>(DEFAULT_CAMERA);
-  const [selectedIds, setSelectedIds] = useState<ReadonlySet<string>>(clearSelectionIds);
   const [marquee, setMarquee] = useState<Marquee | null>(null);
   const [transform, setTransform] = useState<TransformGesture | null>(null);
+  const [createPreview, setCreatePreview] = useState<CreateGesture | null>(null);
   const [panning, setPanning] = useState(false);
-  const viewportRef = useRef<HTMLDivElement>(null);
   const panRef = useRef<Pan | null>(null);
   const marqueeRef = useRef<MarqueeGesture | null>(null);
   const transformRef = useRef<TransformGesture | null>(null);
+  const createRef = useRef<CreateGesture | null>(null);
   const spaceHeld = useRef(false);
   const cameraRef = useRef(camera);
   const shapesRef = useRef(shapes);
   const selectedIdsRef = useRef(selectedIds);
-  const onShapesChangeRef = useRef(onShapesChange);
+  const toolRef = useRef(tool);
+  const onShapesCommitRef = useRef(onShapesCommit);
+  const onSelectedIdsChangeRef = useRef(onSelectedIdsChange);
+  const onToolChangeRef = useRef(onToolChange);
+  const onNudgeRef = useRef(onNudge);
+  const onDuplicateRef = useRef(onDuplicate);
+  const onDeleteRef = useRef(onDelete);
+  const onBringForwardRef = useRef(onBringForward);
+  const onSendBackwardRef = useRef(onSendBackward);
+  const onCreateTextRef = useRef(onCreateText);
 
   cameraRef.current = camera;
   shapesRef.current = shapes;
   selectedIdsRef.current = selectedIds;
-  onShapesChangeRef.current = onShapesChange;
+  toolRef.current = tool;
+  onShapesCommitRef.current = onShapesCommit;
+  onSelectedIdsChangeRef.current = onSelectedIdsChange;
+  onToolChangeRef.current = onToolChange;
+  onNudgeRef.current = onNudge;
+  onDuplicateRef.current = onDuplicate;
+  onDeleteRef.current = onDelete;
+  onBringForwardRef.current = onBringForward;
+  onSendBackwardRef.current = onSendBackward;
+  onCreateTextRef.current = onCreateText;
   transformRef.current = transform;
+  createRef.current = createPreview;
 
   useLayoutEffect(() => {
     window.setCanvasZoomForTest = (level) => {
@@ -137,11 +181,27 @@ export function CanvasViewport({
       event.preventDefault();
       const bounds = viewport.getBoundingClientRect();
       const cursor = { x: event.clientX - bounds.left, y: event.clientY - bounds.top };
-      setCamera((current) => wheelZoom(current, cursor, event.deltaY));
+      setCamera((current) => {
+        const nextCamera = wheelZoom(current, cursor, event.deltaY);
+        const create = createRef.current;
+        if (create) {
+          const next = {
+            ...create,
+            startDoc: screenToDocument(nextCamera, create.startScreen),
+            currentDoc: screenToDocument(nextCamera, {
+              x: event.clientX - bounds.left,
+              y: event.clientY - bounds.top,
+            }),
+          };
+          createRef.current = next;
+          setCreatePreview(next);
+        }
+        return nextCamera;
+      });
     };
     viewport.addEventListener("wheel", onWheel, { passive: false });
     return () => viewport.removeEventListener("wheel", onWheel);
-  }, []);
+  }, [viewportRef]);
 
   useEffect(() => {
     const releasePointer = (pointerId: number) => {
@@ -159,6 +219,21 @@ export function CanvasViewport({
       releasePointer(gesture.pointerId);
     };
 
+    const cancelCreate = () => {
+      const gesture = createRef.current;
+      if (!gesture) return;
+      createRef.current = null;
+      setCreatePreview(null);
+      releasePointer(gesture.pointerId);
+    };
+
+    const canvasFocused = () => {
+      const viewport = viewportRef.current;
+      if (!viewport) return false;
+      const active = document.activeElement;
+      return active === viewport || (active instanceof Node && viewport.contains(active));
+    };
+
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.code === "Space" && !isEditable(event.target)) {
         event.preventDefault();
@@ -172,6 +247,10 @@ export function CanvasViewport({
           cancelTransform();
           return;
         }
+        if (createRef.current) {
+          cancelCreate();
+          return;
+        }
         if (marqueeRef.current) {
           const gesture = marqueeRef.current;
           marqueeRef.current = null;
@@ -179,12 +258,35 @@ export function CanvasViewport({
           releasePointer(gesture.pointerId);
           return;
         }
-        setSelectedIds(clearSelectionIds());
+        onSelectedIdsChangeRef.current(clearSelectionIds());
         return;
       }
 
-      if (isEditable(event.target) || !canvasFocused(viewportRef.current)) return;
-      if (transformRef.current || marqueeRef.current) return;
+      if (isEditable(event.target) || !canvasFocused()) return;
+      if (transformRef.current || marqueeRef.current || createRef.current) return;
+
+      const meta = event.metaKey || event.ctrlKey;
+
+      if (meta && (event.key === "d" || event.key === "D")) {
+        event.preventDefault();
+        onDuplicateRef.current();
+        return;
+      }
+      if (meta && event.key === "]") {
+        event.preventDefault();
+        onBringForwardRef.current();
+        return;
+      }
+      if (meta && event.key === "[") {
+        event.preventDefault();
+        onSendBackwardRef.current();
+        return;
+      }
+      if (event.key === "Delete" || event.key === "Backspace") {
+        event.preventDefault();
+        onDeleteRef.current();
+        return;
+      }
 
       const deltaKey = event.key;
       if (
@@ -196,9 +298,7 @@ export function CanvasViewport({
         return;
       }
       event.preventDefault();
-      const ids = selectedIdsRef.current;
-      if (ids.size === 0) return;
-      onShapesChangeRef.current(nudgeShapes(shapesRef.current, ids, deltaKey, event.shiftKey));
+      onNudgeRef.current(deltaKey, event.shiftKey);
     };
     const onKeyUp = (event: KeyboardEvent) => {
       if (event.code === "Space") spaceHeld.current = false;
@@ -214,7 +314,7 @@ export function CanvasViewport({
       window.removeEventListener("keyup", onKeyUp);
       window.removeEventListener("blur", onBlur);
     };
-  }, []);
+  }, [viewportRef]);
 
   const boundsForShape = (shape: Shape) => {
     const el = viewportRef.current?.querySelector(
@@ -231,13 +331,15 @@ export function CanvasViewport({
     marqueeRef.current = null;
     setMarquee(null);
     if (!pointerMoved(gesture.startScreen, endScreen)) {
-      setSelectedIds(clearSelectionIds());
+      onSelectedIdsChangeRef.current(clearSelectionIds());
       return;
     }
     const endDoc = screenToDocument(cameraRef.current, endScreen);
     const finalMarquee = { start: gesture.marquee.start, end: endDoc };
     const hits = shapesIntersectingMarquee(shapesRef.current, finalMarquee, boundsForShape);
-    setSelectedIds((current) => applyMarqueeSelection(current, hits, gesture.shift));
+    onSelectedIdsChangeRef.current(
+      applyMarqueeSelection(selectedIdsRef.current, hits, gesture.shift),
+    );
   };
 
   const commitTransform = (gesture: TransformGesture) => {
@@ -245,14 +347,33 @@ export function CanvasViewport({
     setTransform(null);
     if (gesture.kind === "move") {
       if (gesture.delta.x === 0 && gesture.delta.y === 0) return;
-      onShapesChangeRef.current(translateShapes(shapesRef.current, gesture.ids, gesture.delta));
+      // Commit point: move gesture end
+      onShapesCommitRef.current(translateShapes(shapesRef.current, gesture.ids, gesture.delta));
       return;
     }
     const current = shapesRef.current.find((shape) => shape.id === gesture.shapeId);
     if (!current) return;
-    onShapesChangeRef.current(
+    // Commit point: resize gesture end
+    onShapesCommitRef.current(
       replaceShape(shapesRef.current, applyBoundsToShape(current, gesture.bounds)),
     );
+  };
+
+  const commitCreate = (gesture: CreateGesture, endScreen: Point) => {
+    createRef.current = null;
+    setCreatePreview(null);
+    if (!pointerMoved(gesture.startScreen, endScreen)) return;
+    const camera = cameraRef.current;
+    // Re-project both corners with the current camera so a mid-drag zoom
+    // cannot mix pre- and post-zoom document points.
+    const startDoc = screenToDocument(camera, gesture.startScreen);
+    const endDoc = screenToDocument(camera, endScreen);
+    const created = createBoxShape(shapesRef.current, gesture.type, startDoc, endDoc);
+    // Commit point: shape creation
+    onShapesCommitRef.current(created.shapes);
+    onSelectedIdsChangeRef.current(selectOnly(created.shape.id));
+    onToolChangeRef.current("select");
+    viewportRef.current?.focus({ preventScroll: true });
   };
 
   const beginMove = (
@@ -306,6 +427,7 @@ export function CanvasViewport({
     const startsPan = event.button === 1 || (event.button === 0 && spaceHeld.current);
     if (startsPan) {
       event.preventDefault();
+      event.currentTarget.focus({ preventScroll: true });
       event.currentTarget.setPointerCapture(event.pointerId);
       panRef.current = { pointerId: event.pointerId, x: event.clientX, y: event.clientY };
       setPanning(true);
@@ -314,23 +436,49 @@ export function CanvasViewport({
     if (event.button !== 0) return;
     if (handleFromTarget(event.target)) return;
 
+    const currentTool = toolRef.current;
+    const viewport = event.currentTarget;
+    const screen = viewportPoint(viewport, event.clientX, event.clientY);
+    const doc = screenToDocument(cameraRef.current, screen);
+
+    if (currentTool === "rectangle" || currentTool === "ellipse") {
+      event.preventDefault();
+      viewport.focus({ preventScroll: true });
+      const gesture: CreateGesture = {
+        pointerId: event.pointerId,
+        type: currentTool,
+        startDoc: doc,
+        startScreen: screen,
+        currentDoc: doc,
+      };
+      createRef.current = gesture;
+      setCreatePreview(gesture);
+      viewport.setPointerCapture(event.pointerId);
+      return;
+    }
+
+    if (currentTool === "text") {
+      event.preventDefault();
+      onCreateTextRef.current(doc);
+      return;
+    }
+
     const shapeId = shapeIdFromTarget(event.target);
     if (shapeId) {
       event.preventDefault();
+      viewport.focus({ preventScroll: true });
       if (event.shiftKey) {
-        setSelectedIds((current) => toggleSelection(current, shapeId));
+        onSelectedIdsChangeRef.current(toggleSelection(selectedIdsRef.current, shapeId));
         return;
       }
       const alreadySelected = selectedIdsRef.current.has(shapeId);
       const ids = alreadySelected ? selectedIdsRef.current : selectOnly(shapeId);
-      if (!alreadySelected) setSelectedIds(ids);
-      beginMove(event.currentTarget, event, ids);
+      if (!alreadySelected) onSelectedIdsChangeRef.current(ids);
+      beginMove(viewport, event, ids);
       return;
     }
 
-    const viewport = event.currentTarget;
-    const screen = viewportPoint(viewport, event.clientX, event.clientY);
-    const doc = screenToDocument(cameraRef.current, screen);
+    viewport.focus({ preventScroll: true });
     const gesture: MarqueeGesture = {
       pointerId: event.pointerId,
       shift: event.shiftKey,
@@ -349,6 +497,20 @@ export function CanvasViewport({
       pan.x = event.clientX;
       pan.y = event.clientY;
       setCamera((current) => panCamera(current, delta));
+      return;
+    }
+
+    const createGesture = createRef.current;
+    if (createGesture?.pointerId === event.pointerId) {
+      const screen = viewportPoint(event.currentTarget, event.clientX, event.clientY);
+      const camera = cameraRef.current;
+      const next = {
+        ...createGesture,
+        startDoc: screenToDocument(camera, createGesture.startScreen),
+        currentDoc: screenToDocument(camera, screen),
+      };
+      createRef.current = next;
+      setCreatePreview(next);
       return;
     }
 
@@ -389,6 +551,16 @@ export function CanvasViewport({
   };
 
   const onPointerUp = (event: ReactPointerEvent<HTMLDivElement>) => {
+    if (panRef.current?.pointerId === event.pointerId) {
+      panRef.current = null;
+      setPanning(false);
+    }
+    const createGesture = createRef.current;
+    if (createGesture?.pointerId === event.pointerId) {
+      const screen = viewportPoint(event.currentTarget, event.clientX, event.clientY);
+      commitCreate(createGesture, screen);
+      return;
+    }
     const transformGesture = transformRef.current;
     if (transformGesture?.pointerId === event.pointerId) {
       commitTransform(transformGesture);
@@ -405,6 +577,12 @@ export function CanvasViewport({
       panRef.current = null;
       setPanning(false);
     }
+    const createGesture = createRef.current;
+    if (createGesture?.pointerId === event.pointerId) {
+      const screen = viewportPoint(event.currentTarget, event.clientX, event.clientY);
+      commitCreate(createGesture, screen);
+      return;
+    }
     const transformGesture = transformRef.current;
     if (transformGesture?.pointerId === event.pointerId) {
       commitTransform(transformGesture);
@@ -419,6 +597,15 @@ export function CanvasViewport({
 
   const displayShapes = shapesWithGesture(shapes, transform);
   const box = marquee ? marqueeRect(marquee) : null;
+  const createRect = createPreview
+    ? {
+        x: Math.min(createPreview.startDoc.x, createPreview.currentDoc.x),
+        y: Math.min(createPreview.startDoc.y, createPreview.currentDoc.y),
+        width: Math.max(1, Math.abs(createPreview.currentDoc.x - createPreview.startDoc.x)),
+        height: Math.max(1, Math.abs(createPreview.currentDoc.y - createPreview.startDoc.y)),
+      }
+    : null;
+
   const handleBounds = (() => {
     if (transform?.kind === "resize") return transform.bounds;
     if (selectedIds.size !== 1) return null;
@@ -440,6 +627,27 @@ export function CanvasViewport({
       <svg className="canvas-scene" data-testid="canvas-scene">
         <g transform={cameraTransform(camera)}>
           <ShapeLayer shapes={displayShapes} selectedIds={selectedIds} />
+          {createRect ? (
+            createPreview?.type === "ellipse" ? (
+              <ellipse
+                className="create-preview"
+                cx={createRect.x + createRect.width / 2}
+                cy={createRect.y + createRect.height / 2}
+                rx={createRect.width / 2}
+                ry={createRect.height / 2}
+                pointerEvents="none"
+              />
+            ) : (
+              <rect
+                className="create-preview"
+                x={createRect.x}
+                y={createRect.y}
+                width={createRect.width}
+                height={createRect.height}
+                pointerEvents="none"
+              />
+            )
+          ) : null}
           {handleBounds ? (
             <ResizeHandles
               bounds={handleBounds}
