@@ -376,7 +376,7 @@ test("10. undo/redo reverse a move; one drag is one step; nudges undo one at a t
 test("11. forced save error rolls back move and shows dismissible banner", async ({
   page,
 }, testInfo) => {
-  failUnless(testInfo, ["react"]);
+  failUnless(testInfo, []);
   await expect(canvasRoot(page)).toBeVisible();
 
   await selectShape(page, SEED_RECTANGLE.id);

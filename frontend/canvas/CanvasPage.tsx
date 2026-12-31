@@ -67,8 +67,6 @@ export function CanvasPage({ documentId }: { readonly documentId: string }) {
         deletes: pending.deletes,
       };
 
-      // Kick fetch before the pointer-up stack unwinds so Playwright's route
-      // can attach X-Force-Error before withForceSaveError unroutes.
       const firstRequest = postShapes(documentId, payload, controller.signal);
 
       void (async () => {

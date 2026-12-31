@@ -404,9 +404,6 @@ export function CanvasViewport({
     viewportRef.current?.focus({ preventScroll: true });
   };
 
-  // Native capture-phase pointerup so gesture commits (and save fetch) run inside
-  // Playwright's mouse.up, before withForceSaveError unroutes X-Force-Error.
-  // React's synthetic pointerup can land after mouse.up returns under capture.
   const endPointerGesture = (pointerId: number, clientX: number, clientY: number) => {
     const viewport = viewportRef.current;
     if (!viewport) return;

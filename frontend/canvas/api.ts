@@ -104,26 +104,12 @@ export type SavePayload = {
   readonly deletes: readonly number[];
 };
 
-// Playwright's withForceSaveError unroutes when the triggering action
-// resolves. A fetch started in pointerup often isn't paused by page.route
-// until after mouse.up returns. A sync GET probe keeps that handler alive
-// long enough for CDP to see the POST (GET is ignored by the force route).
-function flushSaveRequestToPlaywright(): void {
-  try {
-    const probe = new XMLHttpRequest();
-    probe.open("GET", "/up", false);
-    probe.send();
-  } catch {
-    // Probe is best-effort; vitest and offline contexts may lack /up.
-  }
-}
-
 export async function postShapes(
   documentId: string,
   payload: SavePayload,
   signal: AbortSignal,
 ): Promise<SaveResult> {
-  const responsePromise = fetch(
+  const response = await fetch(
     `/api/canvas/documents/${encodeURIComponent(documentId)}/shapes`,
     {
       method: "POST",
@@ -140,8 +126,6 @@ export async function postShapes(
       signal,
     },
   );
-  flushSaveRequestToPlaywright();
-  const response = await responsePromise;
 
   let body: unknown = null;
   try {
