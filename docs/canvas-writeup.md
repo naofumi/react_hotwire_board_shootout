@@ -6,6 +6,8 @@ At Kaigi on Rails, I argued that most complex UIs do not need React. I hold that
 
 React wins the frame-timing row at 50 and 500 selected shapes, and the derived drag wall-time table shows Hotwire taking about twice as long per scripted drag at 500 shapes (Hotwire 1410.85 ms / React 713.595 ms at cpu=1; Hotwire 5749.9 ms / React 2721.97 ms at cpu=4). React also wins undo: median 12.75 ms against Hotwire's 61.5499267578125 ms. Hotwire wins the shipped JS and CSS bundle (54411 gzip bytes against React's 77554) and state-logic lines (1852 against 2122). Pointer-up to saved, drag-move one shape, and commit a property edit are within noise. Both apps pass 17/17 suite scenarios.
 
+The undo gap and the frame-timing / drag wall-time gaps are client rendering work inside the measured windows. Neither side waits on a server response, a Turbo stream, or a template HTML swap before the harness stops. Pointer-up to saved is the row that includes a save round trip, on both apps, and that row is within noise. All requests went to `127.0.0.1` on the same VM, so network latency was effectively zero. A design that waits on a round trip inside an interval is understated relative to a real network. Pure-client intervals are not. Real-network numbers are not measured.
+
 The numbers come from [`docs/results-canvas.md`](https://github.com/naofumi/react_hotwire_board_shootout/blob/main/docs/results-canvas.md). Anything that file did not measure is marked "not measured".
 
 ## 2. Setup
@@ -89,19 +91,81 @@ React 2122, Hotwire 1852. Difference 2122 - 1852 = 270. The counting rule exclud
 
 React's extra counted lines include `frontend/canvas/api.ts` (147) for JSON parse and fetch, and more server JSON builder lines on the shared models (`document.rb` 18 and `shape.rb` 16 on the React count, versus 7 and 3 on Hotwire, because `as_api_json` counts only for React). Hotwire's largest counted file is `selection_controller.js` at 985 lines. React spreads the matching work across `CanvasViewport.tsx` (583), `saveState.ts` (328), `CanvasPage.tsx` (252), and `documentOps.ts` (218). The gap is real under the written rule. It is still a line count, not a claim about which structure is easier to change.
 
-## 6. What it means
+## 6. Framework cost or round trip?
 
-Round one's write-up concluded that the board result was mostly about the spec and developer skill, not React versus Hotwire. Both boards met the suite. Hotwire shipped less JS and fewer state lines. Move latency was a tie. React's clear win was opening card detail by reusing client data.
+Readers will ask whether a gap comes from the frontend framework itself or from choosing a server round trip over client work. Interval start and end points are in [`docs/scorecard-canvas-intervals.md`](https://github.com/naofumi/react_hotwire_board_shootout/blob/main/docs/scorecard-canvas-intervals.md). Every request in this scorecard went to `127.0.0.1` on the same VM, so network latency was effectively zero. Any design that waits on a round trip inside a measured window is understated relative to a real network. Pure-client windows are not. Real-network numbers are not measured.
 
-This canvas round complicates that reading. A canvas with hundreds of selected shapes and 60 fps drag is close to the class of UI where React's update model is supposed to help, and the measurements partly show that. React is faster on the high-frequency path (frame timing at 50 and 500, roughly 2x drag wall time at 500) and on undo. Hotwire still ships less JS and counts fewer state lines, and the single-shape interactions that look like round one's moves stay within noise.
+I use three labels: (a) framework or rendering cost, (b) architecture choice (round trip versus client), (c) unclear. I do not invent numbers for code that was not built.
 
-So the claim that most complex UIs do not need React is not killed by this round, and it is not strengthened either. For board-like optimistic CRUD, round one still stands. For pointer-heavy document editing at hundreds of selected nodes, React showed a measurable runtime advantage in this build. Whether that advantage is worth the React runtime bytes depends on the product. This scorecard does not answer that product question.
+### Pointer-up to saved (within noise)
+
+**Window:** start at `pointerup` that ends a one-shape drag. End at the first animation frame after a successful save `fetch` response body is fully available to the page (empty body for Hotwire, JSON for React).
+
+**React:** `commitTransform` path ends the drag through `onShapesCommit` then `commitDocument` then `applySave` in `frontend/canvas/CanvasPage.tsx`, which calls `postShapes` in `frontend/canvas/api.ts`. The harness end waits on that response.
+
+**Hotwire:** `commitTransform` in `selection_controller.js` calls `commitDocumentChange` then `enqueueSave` then `postSave` (`fetch` to `/hotwire/canvas/:id/shapes`). `Hotwire::Canvas::ShapesController#create` answers with `head` and save headers. No Turbo stream and no HTML body on success. `finishSave` reads headers and calls `session.accept`. The harness end still waits on that response.
+
+**Classification:** (b) for what sits inside the window on both apps: the measured interval includes a save round trip by contract. The row is within noise (React median 30.39990234375 ms, Hotwire 29.5 ms), so there is no framework winner here. Because localhost hides WAN latency, this row understates a real network for both stacks the same way. How much is not measured.
+
+### Drag-move one shape (within noise)
+
+**Window:** start at drag `pointerup`. End at the first animation frame where `prop-x` shows the post-drag document X. Live SVG geometry during the drag does not move `prop-x`; the end marks local commit paint.
+
+**React:** pointer-up commits through `translateShapes` and `onShapesCommit` then `commitDocument` then `applySave` (`flushSync` setState). `prop-x` comes from the React properties panel reading committed shapes. `postShapes` is fired from `applySave`, but the harness stops on `prop-x`, not on the response.
+
+**Hotwire:** `commitTransform` calls `syncProperties` (writes `prop-x` via `properties_controller.js` `sync`) before `commitDocumentChange` / `enqueueSave`. The save `fetch` starts after `prop-x` is already updated. No HTML swap is required for that paint.
+
+**Classification:** pure client work inside the measured window on both sides. The row is within noise (React 13.8499755859375 ms, Hotwire 12.9998779296875 ms). No gap to attribute. The concurrent save request is outside the harness end.
+
+### Undo one step (React wins)
+
+**Window:** start at click on `btn-undo`. End at the first animation frame where `prop-x` shows the pre-move geometry.
+
+**React:** `onUndo` then `undoChange` (`saveState.ts`) then `applySave` (`flushSync`). Inverse save is enqueued and `postShapes` starts, but the harness end is optimistic `prop-x` from the state swap. No wait on the response.
+
+**Hotwire:** `undo()` then `session.undo()` (`document_session.js`) then `applyShapes` then `paint` then `syncProperties` (sets `prop-x`). Then `enqueueSave` starts `postSave`. Successful saves still return `head` only. Nothing in this path waits for the fetch, a Turbo stream, or a server-rendered template before `prop-x` updates. The 61.5499267578125 ms median is client work: full-document DOM sync in `applyShapes` plus panel sync.
+
+**Classification:** (a) framework / rendering cost. Both apps use the same architecture for this interval: restore locally, paint, enqueue inverse save without awaiting it. Hotwire did not choose a round trip inside the window. A Hotwire app could still, within Stimulus idioms, keep patching only dirty shapes from the JS document already held in `document_session` instead of rewriting every node in `applyShapes`. That code was not built, so I claim no number for it. A React app could also write every SVG node imperatively on undo. That would not be idiomatic React, and it was not built.
+
+### Commit a property edit (within noise)
+
+**Window:** start at Enter on `prop-x`. End at the first animation frame where the selected shape's SVG geometry reflects the new X.
+
+**React:** `PropertiesPanel` `commit` then `onCommit` then `commitDocument` then `applySave`. Scene nodes re-render from state. Save fetch starts but is not the harness end.
+
+**Hotwire:** `properties_controller.js` `commit` then `selection_controller.js` `applyProperty`, which calls `applyShapeGeometry` on selected elements, then `syncProperties` / `paintHandles`, then `commitDocumentChange` / `enqueueSave`. Scene attributes are written before the fetch returns.
+
+**Classification:** pure client inside the window on both sides. Within noise (React 4.2999267578125 ms, Hotwire 3.300048828125 ms). No gap to attribute.
+
+### Frame timing and derived drag wall time (React wins at 50 and 500)
+
+**Window:** consecutive `requestAnimationFrame` deltas while a scripted drag of N selected shapes runs. Saves run on pointer-up, after this window.
+
+**React:** each move updates `transform` state in `CanvasViewport.tsx`. No `postShapes` during the drag.
+
+**Hotwire:** each move runs `applyMove` then `applyShapeGeometry` on each selected target. No `postSave` during the drag. The plan requires no server round trip until pointer-up, and the code matches.
+
+**Classification:** (a) framework / rendering cost. Nothing in the drag path at 500 shapes touches the network. The roughly 2x wall-time gap at 500 shapes (1410.85 / 713.595 at cpu=1; 5749.9 / 2721.97 at cpu=4) is client work per pointer move. Same note as undo: a Hotwire build could try a cheaper per-frame paint strategy inside Stimulus. Numbers for that build are not measured.
+
+### Bundle and state lines
+
+**Bundle (Hotwire wins):** (a) shipping cost. React's total is dominated by `jsx-runtime-B--JYP1f.js` (67721 of 77554 gzip bytes). That is not a round-trip choice inside an interaction window.
+
+**State lines (Hotwire wins):** (c) unclear as a runtime claim. It is a counting-rule result, including React-only JSON API lines. It is not evidence about round trips versus client work during the measured intervals.
+
+## 7. What it means
+
+Round one's write-up concluded that the board result was mostly about the spec and developer skill, not React versus Hotwire. Both boards met the suite. Hotwire shipped less JS and fewer state lines. Move latency was a tie. React's clear win was opening card detail by reusing client data. That card-detail gap was an architecture choice: client data versus a server fetch.
+
+This canvas round complicates that reading. A canvas with hundreds of selected shapes and 60 fps drag is close to the class of UI where React's update model is supposed to help, and the measurements partly show that. The runtime wins that matter here (frame timing at 50 and 500, drag wall time at 500, undo) are classified above as client rendering cost, not as Hotwire waiting on the server inside those windows. Hotwire still ships less JS and counts fewer state lines, and the single-shape interactions that look like round one's moves stay within noise, including the one row that does wait on a save round trip.
+
+So the claim that most complex UIs do not need React is not killed by this round, and it is not strengthened either. For board-like optimistic CRUD, round one still stands. For pointer-heavy document editing at hundreds of selected nodes, React showed a measurable client-rendering advantage in this build. Whether that advantage is worth the React runtime bytes depends on the product. This scorecard does not answer that product question.
 
 Both apps still met the full contract. Capability is not the gap. Cost under load is.
 
-## 7. Limits of this round
+## 8. Limits of this round
 
-- **One shared VM, one browser.** Host `grok-bot-vm-414746930`, headless Chromium via Playwright, localhost only. Network throttling is not stated in the scorecard. I treat it as not applied.
+- **One shared VM, one browser.** Host `grok-bot-vm-414746930`, headless Chromium via Playwright, localhost only. Network throttling is not stated in the scorecard. I treat it as not applied. Round-trip intervals are understated versus a real network. How much is not measured.
 - **Frame-clock medians.** Many frame medians sit near 16.7 to 17.3 ms even with frame-rate limit and vsync disabled. The scorecard leans on p95, max, and slow counts when both medians sit in that band.
 - **Scripted Playwright input.** Drags are `mouse.move` with a fixed step count. That is not a human wrist.
 - **Trimmed frame samples in repo.** In-repo `canvas-frames-*.txt` files omit per-sample lines. Derived wall-time sums came from the experimenter's archived untrimmed files, as stated in the results doc. I did not remeasure.
