@@ -4,9 +4,13 @@ export default class extends Controller {
   static targets = ["list", "row", "rowTemplate"]
   static outlets = ["canvas--selection"]
 
+  rowsById = new Map()
+
   connect() {
-    this.rowsById = new Map()
     this.indexRows()
+    if (this.hasCanvasSelectionOutlet) {
+      this.syncSelection(this.canvasSelectionOutlet.selectedIds || new Set())
+    }
   }
 
   rowClick(event) {

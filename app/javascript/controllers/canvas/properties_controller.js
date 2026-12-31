@@ -5,8 +5,12 @@ export default class extends Controller {
   static targets = ["x", "y", "width", "height", "text"]
   static outlets = ["canvas--selection"]
 
+  draft = null
+
   connect() {
-    this.draft = null
+    if (this.hasCanvasSelectionOutlet) {
+      this.sync(this.canvasSelectionOutlet.selectedElements())
+    }
   }
 
   focus(event) {

@@ -47,6 +47,14 @@ export default class extends Controller {
     this.paint()
   }
 
+  canvasLayersOutletConnected() {
+    this.canvasLayersOutlet.syncSelection(this.selectedIds)
+  }
+
+  canvasPropertiesOutletConnected() {
+    this.syncProperties()
+  }
+
   disconnect() {
     window.removeEventListener("keydown", this.onKeyDown)
     this.element.removeEventListener("canvas:camera", this.onCamera)
