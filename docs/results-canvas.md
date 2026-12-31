@@ -13,7 +13,9 @@ Every table below uses that commit. The scorecard machine line on every command 
 | Bundle JS and CSS gzip bytes | 77554 | 54411 | Hotwire |
 | Frame timing during drag | see section | see section | React |
 | Pointer-up to saved | median 30.39990234375 ms | median 29.5 ms | within noise |
-| Named-interaction latency | see section | see section | no single winner |
+| Drag-move one shape | median 13.8499755859375 ms | median 12.9998779296875 ms | within noise |
+| Undo one step | median 12.75 ms | median 61.5499267578125 ms | React |
+| Commit a property edit | median 4.2999267578125 ms | median 3.300048828125 ms | within noise |
 | State lines | 2122 | 1852 | Hotwire |
 | Edge-case coverage | 17/17 pass | 17/17 pass | tie |
 
@@ -96,6 +98,27 @@ At shapes=1 both cpu settings, both medians sit on the frame clock and the p95 /
 
 React wins this rubric row.
 
+### Time to process the scripted 40-step drag (derived)
+
+Not a rubric row. Not counted in the scorecard winner column.
+
+The frames harness drags with Playwright `page.mouse.move(..., { steps: 40 })` in `script/scorecard/canvas_frames.mjs`. Each step waits for the page to take the input, so drag wall time is not fixed: it grows with how long the app spends per pointer move. The sum of all frame deltas in a file is the total wall time of its 20 drags. The experimenter computed the figures below from the archived full (untrimmed) files with:
+
+`grep -E "^frame sample" FILE | awk -F': ' '{s+=$2;n++} END{print s, n, s/20}'`
+
+`samples` here includes one boundary line, so it is one greater than the printed `frame samples` summary in the trimmed in-repo files. `per-drag ms` is `sum_of_deltas_ms / 20`.
+
+| shapes | cpu | React sum of deltas ms | React samples | React per-drag ms | Hotwire sum of deltas ms | Hotwire samples | Hotwire per-drag ms |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | 1 | 19161.1 | 1578 | 958.055 | 20443 | 1604 | 1022.15 |
+| 1 | 4 | 34355.8 | 2291 | 1717.79 | 36541.2 | 2368 | 1827.06 |
+| 50 | 1 | 18527.3 | 1507 | 926.365 | 23279.5 | 1598 | 1163.98 |
+| 50 | 4 | 35877.4 | 2354 | 1793.87 | 48404.2 | 2458 | 2420.21 |
+| 500 | 1 | 15494.9 | 1224 | 774.745 | 30140.9 | 1925 | 1507.05 |
+| 500 | 4 | 56990.4 | 2552 | 2849.52 | 117428 | 2431 | 5871.4 |
+
+At 50 and 500 shapes Hotwire takes longer per drag, which is consistent with the frames row going to React. The frame-delta medians alone understate that because both apps draw many short and ~17 ms frames.
+
 ## Pointer-up to saved
 
 The React command ran first. The Hotwire command ran next, on the same machine.
@@ -148,7 +171,7 @@ Undo: absolute median gap 61.5499267578125 − 12.75 = 48.7999267578125. Wider r
 
 Property edit: absolute median gap 4.2999267578125 − 3.300048828125 = 0.9998779296875. Wider range is Hotwire's 14.300048828125 − 2.5 = 11.800048828125. Within noise.
 
-This rubric row has no single winner. Drag-move and property edit are within noise. Undo is outside that noise floor, and React wins it.
+Undo one step: React wins. Drag-move one shape and commit a property edit are within noise.
 
 ## State lines
 
