@@ -122,6 +122,7 @@ describe("shapesWithGesture", () => {
       startDoc: { x: 0, y: 0 },
       startScreen: { x: 0, y: 0 },
       ids: new Set(["1", "2"]),
+      anchorId: "1",
       delta: { x: 10, y: -5 },
     };
     const moved = shapesWithGesture([rectangle, ellipse], move);
@@ -153,6 +154,7 @@ describe("shapesWithGesture", () => {
       startDoc: { x: 0, y: 0 },
       startScreen: { x: 0, y: 0 },
       ids,
+      anchorId: "1",
       delta,
     };
     const overlay = shapesWithGesture(shapes, move);

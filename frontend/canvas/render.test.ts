@@ -33,6 +33,9 @@ describe("canvas rendering", () => {
       onBringForward: noop,
       onSendBackward: noop,
       onCreateText: noop,
+      onUndo: noop,
+      onRedo: noop,
+      onEscape: noop,
       viewportRef: createRef<HTMLDivElement>(),
     }),
   );

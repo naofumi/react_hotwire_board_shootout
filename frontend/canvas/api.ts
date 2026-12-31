@@ -1,3 +1,4 @@
+import type { ShapeUpsert } from "./saveState";
 import type { CanvasDocument, Shape } from "./types";
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -73,4 +74,89 @@ export async function fetchDocument(
     throw new Error(`Document request failed (${response.status})`);
   }
   return parseDocument(await response.json());
+}
+
+export type SaveSuccess = {
+  readonly ok: true;
+  readonly document: CanvasDocument;
+};
+
+export type SaveFailure = {
+  readonly ok: false;
+  readonly kind:
+    | "predecessor_pending"
+    | "stale_epoch"
+    | "seq_stale"
+    | "forced_save_failure"
+    | "invalid"
+    | "http";
+  readonly saveSeq?: number;
+  readonly saveEpoch?: number;
+  readonly message?: string;
+};
+
+export type SaveResult = SaveSuccess | SaveFailure;
+
+export type SavePayload = {
+  readonly seq: number;
+  readonly epoch: number;
+  readonly upserts: readonly ShapeUpsert[];
+  readonly deletes: readonly number[];
+};
+
+export async function postShapes(
+  documentId: string,
+  payload: SavePayload,
+  signal: AbortSignal,
+): Promise<SaveResult> {
+  const response = await fetch(
+    `/api/canvas/documents/${encodeURIComponent(documentId)}/shapes`,
+    {
+      method: "POST",
+      headers: {
+        Accept: "application/json",
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        seq: payload.seq,
+        epoch: payload.epoch,
+        upserts: payload.upserts,
+        deletes: payload.deletes,
+      }),
+      signal,
+    },
+  );
+
+  let body: unknown = null;
+  try {
+    body = await response.json();
+  } catch {
+    body = null;
+  }
+
+  if (response.ok) {
+    return { ok: true, document: parseDocument(body) };
+  }
+
+  if (isRecord(body) && typeof body.error === "string") {
+    const saveSeq = typeof body.save_seq === "number" ? body.save_seq : undefined;
+    const saveEpoch = typeof body.save_epoch === "number" ? body.save_epoch : undefined;
+    switch (body.error) {
+      case "predecessor_pending":
+      case "stale_epoch":
+      case "seq_stale":
+      case "forced_save_failure":
+        return { ok: false, kind: body.error, saveSeq, saveEpoch };
+      default:
+        return {
+          ok: false,
+          kind: response.status === 422 ? "invalid" : "http",
+          saveSeq,
+          saveEpoch,
+          message: body.error,
+        };
+    }
+  }
+
+  return { ok: false, kind: "http", message: `Save failed (${response.status})` };
 }

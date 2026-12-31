@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { fetchDocument, parseDocument, parseShape } from "./api";
+import { fetchDocument, parseDocument, parseShape, postShapes } from "./api";
 
 const payload = {
   document: {
@@ -80,5 +80,74 @@ describe("fetchDocument", () => {
   it("fails on an error response", async () => {
     vi.stubGlobal("fetch", vi.fn(async () => new Response(null, { status: 404 })));
     await expect(fetchDocument("99", new AbortController().signal)).rejects.toThrow(/404/);
+  });
+});
+
+describe("postShapes", () => {
+  it("posts a batched save and parses the document", async () => {
+    const fetchMock = vi.fn(async () =>
+      Response.json({
+        document: {
+          ...payload.document,
+          save_seq: 1,
+          shapes: [{ id: "1", type: "rectangle", x: 140, y: 100, width: 120, height: 80, z_index: 0 }],
+        },
+      }),
+    );
+    vi.stubGlobal("fetch", fetchMock);
+    const signal = new AbortController().signal;
+    const result = await postShapes(
+      "1",
+      {
+        seq: 1,
+        epoch: 0,
+        upserts: [{ id: 1, type: "rectangle", x: 140, y: 100, width: 120, height: 80, z_index: 0 }],
+        deletes: [],
+      },
+      signal,
+    );
+    expect(result).toMatchObject({ ok: true, document: { saveSeq: 1 } });
+    expect(fetchMock).toHaveBeenCalledWith(
+      "/api/canvas/documents/1/shapes",
+      expect.objectContaining({ method: "POST", signal }),
+    );
+  });
+
+  it("classifies forced_save_failure and predecessor_pending", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () =>
+        Response.json(
+          { error: "forced_save_failure", save_seq: 1, save_epoch: 2 },
+          { status: 422 },
+        ),
+      ),
+    );
+    await expect(
+      postShapes("1", { seq: 2, epoch: 0, upserts: [], deletes: [] }, new AbortController().signal),
+    ).resolves.toEqual({
+      ok: false,
+      kind: "forced_save_failure",
+      saveSeq: 1,
+      saveEpoch: 2,
+    });
+
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () =>
+        Response.json(
+          { error: "predecessor_pending", save_seq: 0, save_epoch: 0 },
+          { status: 409 },
+        ),
+      ),
+    );
+    await expect(
+      postShapes("1", { seq: 2, epoch: 0, upserts: [], deletes: [] }, new AbortController().signal),
+    ).resolves.toEqual({
+      ok: false,
+      kind: "predecessor_pending",
+      saveSeq: 0,
+      saveEpoch: 0,
+    });
   });
 });

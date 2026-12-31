@@ -8,6 +8,8 @@ export const Toolbar = memo(function Toolbar({
   onSendBackward,
   onDuplicate,
   onDelete,
+  onUndo,
+  onRedo,
   onRequestCanvasFocus,
 }: {
   readonly tool: Tool;
@@ -16,6 +18,8 @@ export const Toolbar = memo(function Toolbar({
   readonly onSendBackward: () => void;
   readonly onDuplicate: () => void;
   readonly onDelete: () => void;
+  readonly onUndo: () => void;
+  readonly onRedo: () => void;
   readonly onRequestCanvasFocus: () => void;
 }) {
   const run = (action: () => void) => {
@@ -75,6 +79,12 @@ export const Toolbar = memo(function Toolbar({
         </button>
         <button type="button" data-testid="btn-delete" onClick={() => run(onDelete)}>
           Delete
+        </button>
+        <button type="button" data-testid="btn-undo" onClick={() => run(onUndo)}>
+          Undo
+        </button>
+        <button type="button" data-testid="btn-redo" onClick={() => run(onRedo)}>
+          Redo
         </button>
       </div>
     </div>

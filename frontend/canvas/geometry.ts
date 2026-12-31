@@ -122,6 +122,8 @@ export type MoveGesture = {
   readonly startDoc: Point;
   readonly startScreen: Point;
   readonly ids: ReadonlySet<string>;
+  /** Shape under the pointer at gesture start; a no-drag click selects only this. */
+  readonly anchorId: string;
   readonly delta: Point;
 };
 

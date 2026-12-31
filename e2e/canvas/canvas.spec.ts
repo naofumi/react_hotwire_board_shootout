@@ -43,7 +43,7 @@ import {
   waitForPersistedShapeCount,
   withForceSaveError,
 } from "./helpers/network";
-import { CANVAS_NOT_BUILT, failUnless } from "./helpers/expected";
+import { failUnless } from "./helpers/expected";
 
 test.describe.configure({ mode: "serial" });
 // Fail blocked actions before the test timeout, which test.fail does not absorb.
@@ -147,7 +147,7 @@ test("4. marquee select intersects; shift-marquee unions; empty marquee keeps se
 test("5. drag one shape and many shapes; relative offsets and persistence", async ({
   page,
 }, testInfo) => {
-  failUnless(testInfo, ["hotwire"]);
+  failUnless(testInfo, ["react", "hotwire"]);
   await expect(canvasRoot(page)).toBeVisible();
 
   await selectShape(page, SEED_RECTANGLE.id);
@@ -212,7 +212,7 @@ test("5. drag one shape and many shapes; relative offsets and persistence", asyn
 test("6. resize single rectangle by handle; no handles for multi-select", async ({
   page,
 }, testInfo) => {
-  failUnless(testInfo, ["hotwire"]);
+  failUnless(testInfo, ["react", "hotwire"]);
   await expect(canvasRoot(page)).toBeVisible();
 
   await selectShape(page, SEED_RECTANGLE.id);
@@ -244,7 +244,7 @@ test("6. resize single rectangle by handle; no handles for multi-select", async 
 });
 
 test("7. arrow nudge and Shift+Arrow nudge persist", async ({ page }, testInfo) => {
-  failUnless(testInfo, ["hotwire"]);
+  failUnless(testInfo, ["react", "hotwire"]);
   await expect(canvasRoot(page)).toBeVisible();
 
   await selectShape(page, SEED_RECTANGLE.id);
@@ -278,7 +278,7 @@ test("7. arrow nudge and Shift+Arrow nudge persist", async ({ page }, testInfo) 
 test("8. layers click selects; prop-x commits; prop-text focus blocks delete hotkey", async ({
   page,
 }, testInfo) => {
-  failUnless(testInfo, ["hotwire"]);
+  failUnless(testInfo, ["react", "hotwire"]);
   await expect(canvasRoot(page)).toBeVisible();
   await expect(layersPanel(page)).toBeVisible();
 
@@ -345,7 +345,7 @@ test("9. z-order, duplicate offset 10,10, and delete", async ({ page }, testInfo
 test("10. undo/redo reverse a move; one drag is one step; nudges undo one at a time", async ({
   page,
 }, testInfo) => {
-  failUnless(testInfo, ["hotwire"]);
+  failUnless(testInfo, ["react", "hotwire"]);
   await expect(canvasRoot(page)).toBeVisible();
 
   await selectShape(page, SEED_RECTANGLE.id);
@@ -375,8 +375,8 @@ test("10. undo/redo reverse a move; one drag is one step; nudges undo one at a t
 
 test("11. forced save error rolls back move and shows dismissible banner", async ({
   page,
-}) => {
-  test.fail(true, CANVAS_NOT_BUILT);
+}, testInfo) => {
+  failUnless(testInfo, ["react", "hotwire"]);
   await expect(canvasRoot(page)).toBeVisible();
 
   await selectShape(page, SEED_RECTANGLE.id);
@@ -396,7 +396,7 @@ test("11. forced save error rolls back move and shows dismissible banner", async
 });
 
 test("12a. three in-flight saves all succeed and persist in order", async ({ page }, testInfo) => {
-  failUnless(testInfo, ["hotwire"]);
+  failUnless(testInfo, ["react", "hotwire"]);
   await expect(canvasRoot(page)).toBeVisible();
 
   const beforeDoc = await fetchCanvasDocument(page, SMALL_DOCUMENT_ID);
@@ -428,7 +428,7 @@ test("12a. three in-flight saves all succeed and persist in order", async ({ pag
 test("12b. second in-flight save fails; later optimistic save is dropped", async ({
   page,
 }, testInfo) => {
-  failUnless(testInfo, ["hotwire"]);
+  failUnless(testInfo, ["react", "hotwire"]);
   await expect(canvasRoot(page)).toBeVisible();
 
   const failGate = await holdMutations(page, { failAt: 1 });
@@ -449,7 +449,7 @@ test("12b. second in-flight save fails; later optimistic save is dropped", async
 });
 
 test("13. undo after rollback cannot revive the dropped third save", async ({ page }, testInfo) => {
-  failUnless(testInfo, ["hotwire"]);
+  failUnless(testInfo, ["react", "hotwire"]);
   await expect(canvasRoot(page)).toBeVisible();
 
   const failGate = await holdMutations(page, { failAt: 1 });
@@ -478,7 +478,7 @@ test("13. undo after rollback cannot revive the dropped third save", async ({ pa
 test("14. rapid repeated drags on stress document keep final geometry", async ({
   page,
 }, testInfo) => {
-  failUnless(testInfo, ["hotwire"]);
+  failUnless(testInfo, ["react", "hotwire"]);
   await page.goto(canvasPath(testInfo, STRESS_DOCUMENT_ID));
   await expect(canvasRoot(page)).toBeVisible();
   await expect(shapes(page)).toHaveCount(2000);
@@ -524,8 +524,8 @@ test("15. empty selection actions are no-ops without error banner", async ({
 
 test("16. rectangle and text tools create shapes that persist and undo", async ({
   page,
-}) => {
-  test.fail(true, CANVAS_NOT_BUILT);
+}, testInfo) => {
+  failUnless(testInfo, ["react", "hotwire"]);
   await expect(canvasRoot(page)).toBeVisible();
   const before = await shapes(page).count();
 

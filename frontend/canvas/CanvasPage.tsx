@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { fetchDocument } from "./api";
+import { flushSync } from "react-dom";
+import { fetchDocument, postShapes } from "./api";
 import { CanvasViewport } from "./CanvasViewport";
 import {
   bringForward,
@@ -13,33 +14,128 @@ import { nudgeShapes } from "./geometry";
 import { LayersPanel } from "./LayersPanel";
 import { PropertiesPanel } from "./PropertiesPanel";
 import { clearSelectionIds, selectOnly, toggleSelection } from "./selection";
+import {
+  commitChange,
+  dismissErrorAndSelection,
+  failSave,
+  initialSaveState,
+  redoChange,
+  saveSucceeded,
+  setSelection,
+  undoChange,
+  visibleShapes,
+  type PendingSave,
+  type SaveState,
+} from "./saveState";
 import { Toolbar } from "./Toolbar";
-import type { CanvasDocument, Point, Shape } from "./types";
+import type { Point, Shape } from "./types";
 
 type LoadState =
   | { readonly status: "loading" }
-  | { readonly status: "loaded"; readonly document: CanvasDocument }
+  | { readonly status: "loaded" }
   | { readonly status: "failed"; readonly message: string };
 
 export function CanvasPage({ documentId }: { readonly documentId: string }) {
   const [load, setLoad] = useState<LoadState>({ status: "loading" });
-  const [shapes, setShapes] = useState<readonly Shape[]>([]);
-  const [selectedIds, setSelectedIds] = useState<ReadonlySet<string>>(clearSelectionIds);
+  const [save, setSave] = useState<SaveState | null>(null);
   const [tool, setTool] = useState<Tool>("select");
   const [focusTextToken, setFocusTextToken] = useState(0);
   const viewportRef = useRef<HTMLDivElement>(null);
-  const shapesRef = useRef(shapes);
-  const selectedIdsRef = useRef(selectedIds);
-  shapesRef.current = shapes;
-  selectedIdsRef.current = selectedIds;
+  const saveRef = useRef<SaveState | null>(null);
+  const controllers = useRef(new Map<number, AbortController>());
+  const sendRef = useRef<(pending: PendingSave) => void>(() => {});
+
+  saveRef.current = save;
+
+  const applySave = useCallback((next: SaveState, enqueued: PendingSave | null) => {
+    saveRef.current = next;
+    flushSync(() => {
+      setSave(next);
+    });
+    if (enqueued) sendRef.current(enqueued);
+  }, []);
+
+  const sendSave = useCallback(
+    (pending: PendingSave) => {
+      if (controllers.current.has(pending.id)) return;
+      const controller = new AbortController();
+      controllers.current.set(pending.id, controller);
+      const payload = {
+        seq: pending.seq,
+        epoch: pending.epoch,
+        upserts: pending.upserts,
+        deletes: pending.deletes,
+      };
+
+      const firstRequest = postShapes(documentId, payload, controller.signal);
+
+      void (async () => {
+        try {
+          let result = await firstRequest;
+          while (!controller.signal.aborted) {
+            if (result.ok) {
+              controllers.current.delete(pending.id);
+              const current = saveRef.current;
+              if (!current) return;
+              applySave(saveSucceeded(current, pending.id, result.document), null);
+              return;
+            }
+            if (result.kind === "predecessor_pending") {
+              result = await postShapes(documentId, payload, controller.signal);
+              continue;
+            }
+            controllers.current.delete(pending.id);
+            if (result.kind === "stale_epoch" || result.kind === "seq_stale") return;
+            for (const [pendingId, pendingController] of [...controllers.current]) {
+              if (pendingId > pending.id) {
+                controllers.current.delete(pendingId);
+                pendingController.abort();
+              }
+            }
+            const current = saveRef.current;
+            if (!current) return;
+            applySave(
+              failSave(current, pending.id, {
+                saveEpoch:
+                  result.kind === "forced_save_failure" ? result.saveEpoch : undefined,
+              }),
+              null,
+            );
+            return;
+          }
+        } catch (error: unknown) {
+          controllers.current.delete(pending.id);
+          if (error instanceof DOMException && error.name === "AbortError") return;
+          for (const [pendingId, pendingController] of [...controllers.current]) {
+            if (pendingId > pending.id) {
+              controllers.current.delete(pendingId);
+              pendingController.abort();
+            }
+          }
+          const current = saveRef.current;
+          if (!current) return;
+          applySave(failSave(current, pending.id), null);
+        }
+      })();
+    },
+    [applySave, documentId],
+  );
+  sendRef.current = sendSave;
 
   useEffect(() => {
     const controller = new AbortController();
+    for (const pending of controllers.current.values()) pending.abort();
+    controllers.current.clear();
+    setLoad({ status: "loading" });
+    setSave(null);
+    saveRef.current = null;
+
     fetchDocument(documentId, controller.signal).then(
       (document) => {
-        setLoad({ status: "loaded", document });
-        setShapes(document.shapes);
-        setSelectedIds(clearSelectionIds());
+        const next = initialSaveState(document);
+        saveRef.current = next;
+        setSave(next);
+        setLoad({ status: "loaded" });
         setTool("select");
       },
       (error: unknown) => {
@@ -53,73 +149,81 @@ export function CanvasPage({ documentId }: { readonly documentId: string }) {
     return () => controller.abort();
   }, [documentId]);
 
-  /**
-   * Single commit point for document-changing actions. Step 12 hooks save and
-   * undo onto this path; camera and in-progress gestures stay out.
-   */
   const commitDocument = useCallback(
     (nextShapes: readonly Shape[], nextSelection?: ReadonlySet<string>) => {
-      setShapes(nextShapes);
-      if (nextSelection) setSelectedIds(nextSelection);
+      const current = saveRef.current;
+      if (!current) return;
+      const selection = nextSelection ?? current.selectedIds;
+      const applied = commitChange(current, nextShapes, selection);
+      applySave(applied.state, applied.enqueued);
     },
-    [],
+    [applySave],
   );
 
   const focusCanvas = useCallback(() => {
     viewportRef.current?.focus();
   }, []);
 
+  const onSelectedIdsChange = useCallback((selectedIds: ReadonlySet<string>) => {
+    const current = saveRef.current;
+    if (!current) return;
+    const next = setSelection(current, selectedIds);
+    saveRef.current = next;
+    setSave(next);
+  }, []);
+
   const onLayerSelect = useCallback(
     (shapeId: string, shift: boolean) => {
-      setSelectedIds((current) => (shift ? toggleSelection(current, shapeId) : selectOnly(shapeId)));
+      const current = saveRef.current;
+      if (!current) return;
+      const selectedIds = shift
+        ? toggleSelection(current.selectedIds, shapeId)
+        : selectOnly(shapeId);
+      onSelectedIdsChange(selectedIds);
       focusCanvas();
     },
-    [focusCanvas],
+    [focusCanvas, onSelectedIdsChange],
   );
 
   const onNudge = useCallback(
     (key: string, shift: boolean) => {
-      const ids = selectedIdsRef.current;
-      if (ids.size === 0) return;
-      // Commit point: nudge keypress
-      commitDocument(nudgeShapes(shapesRef.current, ids, key, shift));
+      const current = saveRef.current;
+      if (!current || current.selectedIds.size === 0) return;
+      commitDocument(nudgeShapes(visibleShapes(current), current.selectedIds, key, shift));
     },
     [commitDocument],
   );
 
   const onDuplicate = useCallback(() => {
-    const ids = selectedIdsRef.current;
-    if (ids.size === 0) return;
-    // Commit point: duplicate
-    const result = duplicateShapes(shapesRef.current, ids);
+    const current = saveRef.current;
+    if (!current || current.selectedIds.size === 0) return;
+    const result = duplicateShapes(visibleShapes(current), current.selectedIds);
     commitDocument(result.shapes, result.selectedIds);
   }, [commitDocument]);
 
   const onDelete = useCallback(() => {
-    const ids = selectedIdsRef.current;
-    if (ids.size === 0) return;
-    // Commit point: delete
-    commitDocument(deleteShapes(shapesRef.current, ids), clearSelectionIds());
+    const current = saveRef.current;
+    if (!current || current.selectedIds.size === 0) return;
+    commitDocument(deleteShapes(visibleShapes(current), current.selectedIds), clearSelectionIds());
   }, [commitDocument]);
 
   const onBringForward = useCallback(() => {
-    const ids = selectedIdsRef.current;
-    if (ids.size === 0) return;
-    // Commit point: z-order bring forward
-    commitDocument(bringForward(shapesRef.current, ids));
+    const current = saveRef.current;
+    if (!current || current.selectedIds.size === 0) return;
+    commitDocument(bringForward(visibleShapes(current), current.selectedIds));
   }, [commitDocument]);
 
   const onSendBackward = useCallback(() => {
-    const ids = selectedIdsRef.current;
-    if (ids.size === 0) return;
-    // Commit point: z-order send backward
-    commitDocument(sendBackward(shapesRef.current, ids));
+    const current = saveRef.current;
+    if (!current || current.selectedIds.size === 0) return;
+    commitDocument(sendBackward(visibleShapes(current), current.selectedIds));
   }, [commitDocument]);
 
   const onCreateText = useCallback(
     (point: Point) => {
-      // Commit point: text creation
-      const created = createTextShape(shapesRef.current, point);
+      const current = saveRef.current;
+      if (!current) return;
+      const created = createTextShape(visibleShapes(current), point);
       commitDocument(created.shapes, selectOnly(created.shape.id));
       setTool("select");
       setFocusTextToken((token) => token + 1);
@@ -128,22 +232,46 @@ export function CanvasPage({ documentId }: { readonly documentId: string }) {
   );
 
   const onShapesCommit = useCallback(
-    (next: readonly Shape[]) => {
-      // Commit point: move/resize/create-drag end
-      commitDocument(next);
+    (next: readonly Shape[], nextSelection?: ReadonlySet<string>) => {
+      commitDocument(next, nextSelection);
     },
     [commitDocument],
   );
 
   const onPropertyCommit = useCallback(
     (next: readonly Shape[]) => {
-      // Commit point: committed property edit (including text commit)
       commitDocument(next);
     },
     [commitDocument],
   );
 
-  if (load.status === "loading") return null;
+  const onUndo = useCallback(() => {
+    const current = saveRef.current;
+    if (!current) return;
+    const applied = undoChange(current);
+    applySave(applied.state, applied.enqueued);
+  }, [applySave]);
+
+  const onRedo = useCallback(() => {
+    const current = saveRef.current;
+    if (!current) return;
+    const applied = redoChange(current);
+    applySave(applied.state, applied.enqueued);
+  }, [applySave]);
+
+  const onEscape = useCallback(() => {
+    const current = saveRef.current;
+    if (!current) return;
+    if (current.error) {
+      const next = dismissErrorAndSelection(current);
+      saveRef.current = next;
+      setSave(next);
+      return;
+    }
+    onSelectedIdsChange(clearSelectionIds());
+  }, [onSelectedIdsChange]);
+
+  if (load.status === "loading" || !save) return null;
   if (load.status === "failed") {
     return (
       <p className="canvas-load-error" role="alert">
@@ -152,8 +280,15 @@ export function CanvasPage({ documentId }: { readonly documentId: string }) {
     );
   }
 
+  const shapes = visibleShapes(save);
+
   return (
     <div className="canvas-root" data-testid="canvas-root">
+      {save.error ? (
+        <p className="error-banner" role="alert" data-testid="error-banner">
+          Save failed
+        </p>
+      ) : null}
       <Toolbar
         tool={tool}
         onToolChange={setTool}
@@ -161,15 +296,17 @@ export function CanvasPage({ documentId }: { readonly documentId: string }) {
         onSendBackward={onSendBackward}
         onDuplicate={onDuplicate}
         onDelete={onDelete}
+        onUndo={onUndo}
+        onRedo={onRedo}
         onRequestCanvasFocus={focusCanvas}
       />
       <div className="canvas-body">
         <CanvasViewport
           shapes={shapes}
-          selectedIds={selectedIds}
+          selectedIds={save.selectedIds}
           tool={tool}
           onShapesCommit={onShapesCommit}
-          onSelectedIdsChange={setSelectedIds}
+          onSelectedIdsChange={onSelectedIdsChange}
           onToolChange={setTool}
           onNudge={onNudge}
           onDuplicate={onDuplicate}
@@ -177,13 +314,16 @@ export function CanvasPage({ documentId }: { readonly documentId: string }) {
           onBringForward={onBringForward}
           onSendBackward={onSendBackward}
           onCreateText={onCreateText}
+          onUndo={onUndo}
+          onRedo={onRedo}
+          onEscape={onEscape}
           viewportRef={viewportRef}
         />
         <aside className="canvas-sidebar">
-          <LayersPanel shapes={shapes} selectedIds={selectedIds} onSelect={onLayerSelect} />
+          <LayersPanel shapes={shapes} selectedIds={save.selectedIds} onSelect={onLayerSelect} />
           <PropertiesPanel
             shapes={shapes}
-            selectedIds={selectedIds}
+            selectedIds={save.selectedIds}
             focusTextToken={focusTextToken}
             onCommit={onPropertyCommit}
             onRequestCanvasFocus={focusCanvas}

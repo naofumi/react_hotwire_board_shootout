@@ -214,8 +214,9 @@ body {
   cursor: pointer;
 }
 
-.canvas-load-error {
-  margin: 16px;
+.canvas-load-error,
+.error-banner {
+  margin: 8px 12px 0;
   padding: 8px 12px;
   border-radius: 6px;
   background: #fde8e8;
