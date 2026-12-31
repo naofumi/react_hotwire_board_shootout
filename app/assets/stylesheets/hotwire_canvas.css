@@ -78,3 +78,31 @@ body {
   vector-effect: non-scaling-stroke;
   pointer-events: none;
 }
+
+.canvas-resize-handles {
+  pointer-events: none;
+}
+
+.canvas-resize-handle {
+  fill: #fff;
+  stroke: #1d4ed8;
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+  pointer-events: all;
+  cursor: nwse-resize;
+}
+
+.canvas-resize-handle[data-handle="n"],
+.canvas-resize-handle[data-handle="s"] {
+  cursor: ns-resize;
+}
+
+.canvas-resize-handle[data-handle="e"],
+.canvas-resize-handle[data-handle="w"] {
+  cursor: ew-resize;
+}
+
+.canvas-resize-handle[data-handle="ne"],
+.canvas-resize-handle[data-handle="sw"] {
+  cursor: nesw-resize;
+}
