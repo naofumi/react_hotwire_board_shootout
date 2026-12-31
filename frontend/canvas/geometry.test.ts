@@ -3,6 +3,7 @@ import {
   applyBoundsToShape,
   nudgeDelta,
   nudgeShapes,
+  replaceShape,
   resizeBounds,
   shapesWithGesture,
   translateShapes,
@@ -140,5 +141,34 @@ describe("shapesWithGesture", () => {
       width: 150,
       height: 100,
     });
+  });
+
+  it("commits from the canonical list so a gesture delta is applied once", () => {
+    const shapes = [rectangle, ellipse];
+    const ids = new Set(["1"]);
+    const delta = { x: 40, y: 20 };
+    const move: MoveGesture = {
+      kind: "move",
+      pointerId: 1,
+      startDoc: { x: 0, y: 0 },
+      startScreen: { x: 0, y: 0 },
+      ids,
+      delta,
+    };
+    const overlay = shapesWithGesture(shapes, move);
+    expect(overlay[0]).toMatchObject({ x: 140, y: 120 });
+    expect(shapes[0]).toMatchObject({ x: 100, y: 100 });
+
+    const committed = translateShapes(shapes, ids, delta);
+    expect(committed[0]).toMatchObject({ x: 140, y: 120 });
+
+    // Wrong path: committing the overlay list would double-apply.
+    const doubled = translateShapes(overlay, ids, delta);
+    expect(doubled[0]).toMatchObject({ x: 180, y: 140 });
+
+    const bounds = { x: 100, y: 100, width: 150, height: 100 };
+    const resized = replaceShape(shapes, applyBoundsToShape(shapes[0]!, bounds));
+    expect(resized[0]).toMatchObject({ width: 150, height: 100 });
+    expect(shapes[0]).toMatchObject({ width: 120, height: 80 });
   });
 });
