@@ -63,6 +63,14 @@ body {
   pointer-events: none;
 }
 
+.canvas-scene .resize-handle {
+  fill: #ffffff;
+  stroke: #2563eb;
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+  cursor: pointer;
+}
+
 .canvas-load-error {
   margin: 16px;
   padding: 8px 12px;

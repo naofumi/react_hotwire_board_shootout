@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { fetchDocument } from "./api";
 import { CanvasViewport } from "./CanvasViewport";
-import type { CanvasDocument } from "./types";
+import type { CanvasDocument, Shape } from "./types";
 
 type LoadState =
   | { readonly status: "loading" }
@@ -10,11 +10,15 @@ type LoadState =
 
 export function CanvasPage({ documentId }: { readonly documentId: string }) {
   const [load, setLoad] = useState<LoadState>({ status: "loading" });
+  const [shapes, setShapes] = useState<readonly Shape[]>([]);
 
   useEffect(() => {
     const controller = new AbortController();
     fetchDocument(documentId, controller.signal).then(
-      (document) => setLoad({ status: "loaded", document }),
+      (document) => {
+        setLoad({ status: "loaded", document });
+        setShapes(document.shapes);
+      },
       (error: unknown) => {
         if (controller.signal.aborted) return;
         setLoad({
@@ -37,7 +41,7 @@ export function CanvasPage({ documentId }: { readonly documentId: string }) {
 
   return (
     <div className="canvas-root" data-testid="canvas-root">
-      <CanvasViewport shapes={load.document.shapes} />
+      <CanvasViewport shapes={shapes} onShapesChange={setShapes} />
     </div>
   );
 }

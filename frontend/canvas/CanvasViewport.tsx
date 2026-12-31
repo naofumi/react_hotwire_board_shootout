@@ -1,6 +1,26 @@
-import { useEffect, useLayoutEffect, useRef, useState, type PointerEvent } from "react";
+import {
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type PointerEvent as ReactPointerEvent,
+} from "react";
 import { flushSync } from "react-dom";
 import { cameraTransform, DEFAULT_CAMERA, panCamera, screenToDocument, setZoom, wheelZoom } from "./camera";
+import {
+  applyBoundsToShape,
+  nudgeShapes,
+  replaceShape,
+  resizeBounds,
+  selectionBoundsFor,
+  shapesWithGesture,
+  translateShapes,
+  type MoveGesture,
+  type ResizeGesture,
+  type ResizeHandleId,
+  type TransformGesture,
+} from "./geometry";
+import { ResizeHandles } from "./ResizeHandles";
 import { ShapeLayer } from "./ShapeNode";
 import {
   applyMarqueeSelection,
@@ -43,25 +63,63 @@ function shapeIdFromTarget(target: EventTarget | null): string | null {
   return shape?.getAttribute("data-shape-id") ?? null;
 }
 
+function handleFromTarget(target: EventTarget | null): ResizeHandleId | null {
+  if (!(target instanceof Element)) return null;
+  const handle = target.closest('[data-testid="resize-handle"]');
+  const value = handle?.getAttribute("data-handle");
+  if (
+    value === "nw" ||
+    value === "n" ||
+    value === "ne" ||
+    value === "e" ||
+    value === "se" ||
+    value === "s" ||
+    value === "sw" ||
+    value === "w"
+  ) {
+    return value;
+  }
+  return null;
+}
+
 function viewportPoint(viewport: HTMLElement, clientX: number, clientY: number): Point {
   const bounds = viewport.getBoundingClientRect();
   return { x: clientX - bounds.left, y: clientY - bounds.top };
 }
 
-export function CanvasViewport({ shapes }: { readonly shapes: readonly Shape[] }) {
+function canvasFocused(viewport: HTMLElement | null): boolean {
+  if (!viewport) return false;
+  const active = document.activeElement;
+  return active === viewport || (active instanceof Node && viewport.contains(active));
+}
+
+export function CanvasViewport({
+  shapes,
+  onShapesChange,
+}: {
+  readonly shapes: readonly Shape[];
+  readonly onShapesChange: (shapes: readonly Shape[]) => void;
+}) {
   const [camera, setCamera] = useState<Camera>(DEFAULT_CAMERA);
   const [selectedIds, setSelectedIds] = useState<ReadonlySet<string>>(clearSelectionIds);
   const [marquee, setMarquee] = useState<Marquee | null>(null);
+  const [transform, setTransform] = useState<TransformGesture | null>(null);
   const [panning, setPanning] = useState(false);
   const viewportRef = useRef<HTMLDivElement>(null);
   const panRef = useRef<Pan | null>(null);
   const marqueeRef = useRef<MarqueeGesture | null>(null);
+  const transformRef = useRef<TransformGesture | null>(null);
   const spaceHeld = useRef(false);
   const cameraRef = useRef(camera);
   const shapesRef = useRef(shapes);
+  const selectedIdsRef = useRef(selectedIds);
+  const onShapesChangeRef = useRef(onShapesChange);
 
   cameraRef.current = camera;
   shapesRef.current = shapes;
+  selectedIdsRef.current = selectedIds;
+  onShapesChangeRef.current = onShapesChange;
+  transformRef.current = transform;
 
   useLayoutEffect(() => {
     window.setCanvasZoomForTest = (level) => {
@@ -86,25 +144,61 @@ export function CanvasViewport({ shapes }: { readonly shapes: readonly Shape[] }
   }, []);
 
   useEffect(() => {
+    const releasePointer = (pointerId: number) => {
+      const viewport = viewportRef.current;
+      if (viewport?.hasPointerCapture(pointerId)) {
+        viewport.releasePointerCapture(pointerId);
+      }
+    };
+
+    const cancelTransform = () => {
+      const gesture = transformRef.current;
+      if (!gesture) return;
+      transformRef.current = null;
+      setTransform(null);
+      releasePointer(gesture.pointerId);
+    };
+
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.code === "Space" && !isEditable(event.target)) {
         event.preventDefault();
         spaceHeld.current = true;
         return;
       }
-      if (event.key !== "Escape" || isEditable(event.target)) return;
-      event.preventDefault();
-      if (marqueeRef.current) {
-        const gesture = marqueeRef.current;
-        marqueeRef.current = null;
-        setMarquee(null);
-        const viewport = viewportRef.current;
-        if (viewport?.hasPointerCapture(gesture.pointerId)) {
-          viewport.releasePointerCapture(gesture.pointerId);
+
+      if (event.key === "Escape" && !isEditable(event.target)) {
+        event.preventDefault();
+        if (transformRef.current) {
+          cancelTransform();
+          return;
         }
+        if (marqueeRef.current) {
+          const gesture = marqueeRef.current;
+          marqueeRef.current = null;
+          setMarquee(null);
+          releasePointer(gesture.pointerId);
+          return;
+        }
+        setSelectedIds(clearSelectionIds());
         return;
       }
-      setSelectedIds(clearSelectionIds());
+
+      if (isEditable(event.target) || !canvasFocused(viewportRef.current)) return;
+      if (transformRef.current || marqueeRef.current) return;
+
+      const deltaKey = event.key;
+      if (
+        deltaKey !== "ArrowLeft" &&
+        deltaKey !== "ArrowRight" &&
+        deltaKey !== "ArrowUp" &&
+        deltaKey !== "ArrowDown"
+      ) {
+        return;
+      }
+      event.preventDefault();
+      const ids = selectedIdsRef.current;
+      if (ids.size === 0) return;
+      onShapesChangeRef.current(nudgeShapes(shapesRef.current, ids, deltaKey, event.shiftKey));
     };
     const onKeyUp = (event: KeyboardEvent) => {
       if (event.code === "Space") spaceHeld.current = false;
@@ -146,7 +240,69 @@ export function CanvasViewport({ shapes }: { readonly shapes: readonly Shape[] }
     setSelectedIds((current) => applyMarqueeSelection(current, hits, gesture.shift));
   };
 
-  const onPointerDown = (event: PointerEvent<HTMLDivElement>) => {
+  const commitTransform = (gesture: TransformGesture) => {
+    transformRef.current = null;
+    setTransform(null);
+    if (gesture.kind === "move") {
+      if (gesture.delta.x === 0 && gesture.delta.y === 0) return;
+      onShapesChangeRef.current(translateShapes(shapesRef.current, gesture.ids, gesture.delta));
+      return;
+    }
+    const current = shapesRef.current.find((shape) => shape.id === gesture.shapeId);
+    if (!current) return;
+    onShapesChangeRef.current(
+      replaceShape(shapesRef.current, applyBoundsToShape(current, gesture.bounds)),
+    );
+  };
+
+  const beginMove = (
+    viewport: HTMLDivElement,
+    event: ReactPointerEvent<HTMLDivElement>,
+    ids: ReadonlySet<string>,
+  ) => {
+    const screen = viewportPoint(viewport, event.clientX, event.clientY);
+    const doc = screenToDocument(cameraRef.current, screen);
+    const gesture: MoveGesture = {
+      kind: "move",
+      pointerId: event.pointerId,
+      startDoc: doc,
+      startScreen: screen,
+      ids,
+      delta: { x: 0, y: 0 },
+    };
+    transformRef.current = gesture;
+    setTransform(gesture);
+    viewport.setPointerCapture(event.pointerId);
+  };
+
+  const onHandlePointerDown = (
+    handle: ResizeHandleId,
+    event: ReactPointerEvent<SVGRectElement>,
+  ) => {
+    event.preventDefault();
+    event.stopPropagation();
+    if (event.button !== 0) return;
+    const viewport = viewportRef.current;
+    if (!viewport) return;
+    const selectedId = [...selectedIdsRef.current][0];
+    if (!selectedId || selectedIdsRef.current.size !== 1) return;
+    const shape = shapesRef.current.find((entry) => entry.id === selectedId);
+    if (!shape) return;
+    const originBounds = selectionBoundsFor(shape, boundsForShape);
+    const gesture: ResizeGesture = {
+      kind: "resize",
+      pointerId: event.pointerId,
+      handle,
+      shapeId: selectedId,
+      originBounds,
+      bounds: originBounds,
+    };
+    transformRef.current = gesture;
+    setTransform(gesture);
+    viewport.setPointerCapture(event.pointerId);
+  };
+
+  const onPointerDown = (event: ReactPointerEvent<HTMLDivElement>) => {
     const startsPan = event.button === 1 || (event.button === 0 && spaceHeld.current);
     if (startsPan) {
       event.preventDefault();
@@ -156,13 +312,19 @@ export function CanvasViewport({ shapes }: { readonly shapes: readonly Shape[] }
       return;
     }
     if (event.button !== 0) return;
+    if (handleFromTarget(event.target)) return;
 
     const shapeId = shapeIdFromTarget(event.target);
     if (shapeId) {
       event.preventDefault();
-      setSelectedIds((current) =>
-        event.shiftKey ? toggleSelection(current, shapeId) : selectOnly(shapeId),
-      );
+      if (event.shiftKey) {
+        setSelectedIds((current) => toggleSelection(current, shapeId));
+        return;
+      }
+      const alreadySelected = selectedIdsRef.current.has(shapeId);
+      const ids = alreadySelected ? selectedIdsRef.current : selectOnly(shapeId);
+      if (!alreadySelected) setSelectedIds(ids);
+      beginMove(event.currentTarget, event, ids);
       return;
     }
 
@@ -180,13 +342,40 @@ export function CanvasViewport({ shapes }: { readonly shapes: readonly Shape[] }
     setMarquee(gesture.marquee);
   };
 
-  const onPointerMove = (event: PointerEvent<HTMLDivElement>) => {
+  const onPointerMove = (event: ReactPointerEvent<HTMLDivElement>) => {
     const pan = panRef.current;
     if (pan?.pointerId === event.pointerId) {
       const delta = { x: event.clientX - pan.x, y: event.clientY - pan.y };
       pan.x = event.clientX;
       pan.y = event.clientY;
       setCamera((current) => panCamera(current, delta));
+      return;
+    }
+
+    const transformGesture = transformRef.current;
+    if (transformGesture?.pointerId === event.pointerId) {
+      const viewport = event.currentTarget;
+      const screen = viewportPoint(viewport, event.clientX, event.clientY);
+      const doc = screenToDocument(cameraRef.current, screen);
+      if (transformGesture.kind === "move") {
+        if (!pointerMoved(transformGesture.startScreen, screen)) return;
+        const next: MoveGesture = {
+          ...transformGesture,
+          delta: {
+            x: doc.x - transformGesture.startDoc.x,
+            y: doc.y - transformGesture.startDoc.y,
+          },
+        };
+        transformRef.current = next;
+        setTransform(next);
+        return;
+      }
+      const next: ResizeGesture = {
+        ...transformGesture,
+        bounds: resizeBounds(transformGesture.originBounds, transformGesture.handle, doc),
+      };
+      transformRef.current = next;
+      setTransform(next);
       return;
     }
 
@@ -199,17 +388,27 @@ export function CanvasViewport({ shapes }: { readonly shapes: readonly Shape[] }
     setMarquee(gesture.marquee);
   };
 
-  const onPointerUp = (event: PointerEvent<HTMLDivElement>) => {
+  const onPointerUp = (event: ReactPointerEvent<HTMLDivElement>) => {
+    const transformGesture = transformRef.current;
+    if (transformGesture?.pointerId === event.pointerId) {
+      commitTransform(transformGesture);
+      return;
+    }
     const gesture = marqueeRef.current;
     if (gesture?.pointerId !== event.pointerId) return;
     const screen = viewportPoint(event.currentTarget, event.clientX, event.clientY);
     finishMarquee(gesture, screen);
   };
 
-  const onLostPointerCapture = (event: PointerEvent<HTMLDivElement>) => {
+  const onLostPointerCapture = (event: ReactPointerEvent<HTMLDivElement>) => {
     if (panRef.current?.pointerId === event.pointerId) {
       panRef.current = null;
       setPanning(false);
+    }
+    const transformGesture = transformRef.current;
+    if (transformGesture?.pointerId === event.pointerId) {
+      commitTransform(transformGesture);
+      return;
     }
     const gesture = marqueeRef.current;
     if (gesture?.pointerId === event.pointerId) {
@@ -218,7 +417,14 @@ export function CanvasViewport({ shapes }: { readonly shapes: readonly Shape[] }
     }
   };
 
+  const displayShapes = shapesWithGesture(shapes, transform);
   const box = marquee ? marqueeRect(marquee) : null;
+  const handleBounds = (() => {
+    if (transform?.kind === "resize") return transform.bounds;
+    if (selectedIds.size !== 1) return null;
+    const soleSelected = displayShapes.find((shape) => selectedIds.has(shape.id));
+    return soleSelected ? shapeBounds(soleSelected) : null;
+  })();
 
   return (
     <div
@@ -233,7 +439,14 @@ export function CanvasViewport({ shapes }: { readonly shapes: readonly Shape[] }
     >
       <svg className="canvas-scene" data-testid="canvas-scene">
         <g transform={cameraTransform(camera)}>
-          <ShapeLayer shapes={shapes} selectedIds={selectedIds} />
+          <ShapeLayer shapes={displayShapes} selectedIds={selectedIds} />
+          {handleBounds ? (
+            <ResizeHandles
+              bounds={handleBounds}
+              zoom={camera.zoom}
+              onHandlePointerDown={onHandlePointerDown}
+            />
+          ) : null}
           {box ? (
             <rect
               className="selection-box"

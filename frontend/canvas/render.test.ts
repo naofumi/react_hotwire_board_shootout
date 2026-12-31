@@ -17,7 +17,9 @@ function shapeAttributes(shape: Shape, selected = false): string {
 }
 
 describe("canvas rendering", () => {
-  const html = renderToStaticMarkup(createElement(CanvasViewport, { shapes }));
+  const html = renderToStaticMarkup(
+    createElement(CanvasViewport, { shapes, onShapesChange: () => {} }),
+  );
 
   it("renders the viewport and an SVG scene at the default camera", () => {
     expect(html).toContain('data-testid="canvas-viewport"');
