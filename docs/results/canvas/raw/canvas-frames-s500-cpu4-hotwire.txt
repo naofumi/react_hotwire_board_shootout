@@ -1,0 +1,31 @@
+# command: bin/scorecard canvas-frames --app=hotwire --shapes=500 --cpu=4 --runs=20
+# cwd: /workspace/shootout-canvas-bench/repo
+# start: 2026-12-31 23:55:55 JST
+# uptime before:  23:55:55 up  5:04,  0 users,  load average: 1.36, 1.25, 1.19
+# nproc: 8
+# ---- stdout ----
+command: bin/scorecard canvas-frames --app=hotwire --shapes=500 --cpu=4 --runs=20
+commit: 0851652ae68a4c24cbcc7417195bc83c21e93ca0
+machine: host=grok-bot-vm-414746930 uname=Linux 6.12.115+ x86_64
+worktree: clean
+rails_env: test
+assets: bin/vite build
+nproc: 8
+uptime: 23:55:55 up  5:04,  0 users,  load average: 1.36, 1.25, 1.19
+frame_interval: requestAnimationFrame timestamps collected in page script for the duration of the drag; each sample is the delta between consecutive frames; median, p95, and max pool every delta from every completed run; Chromium launched with --disable-frame-rate-limit and --disable-gpu-vsync so deltas are not pinned to display refresh; slow frames are deltas > 20 ms
+shapes: 500
+cpu_throttle_rate: 4
+runs: 20
+frame median ms: 17.30000000000109
+frame p95 ms: 137.10000000000036
+frame max ms: 413.40000000000055
+frame slow (>20ms) count: 802
+frame failures: 0
+frame samples: 2430
+frame runs completed: 20
+# ---- stderr ----
+# ---- end ----
+# end: 2026-12-31 23:59:35 JST
+# exit code: 0
+# uptime after:  23:59:35 up  5:08,  0 users,  load average: 1.40, 1.32, 1.23
+# nproc after: 8

@@ -1,0 +1,21 @@
+# command: bin/scorecard canvas-bundle --app=react
+# cwd: /workspace/shootout-canvas-bench/repo
+# start: 2026-12-31 23:37:06 JST
+# uptime before:  23:37:06 up  4:45,  0 users,  load average: 1.13, 1.34, 1.14
+# nproc: 8
+# ---- stdout ----
+command: bin/scorecard canvas-bundle --app=react
+commit: 0851652ae68a4c24cbcc7417195bc83c21e93ca0
+machine: host=grok-bot-vm-414746930 uname=Linux 6.12.115+ x86_64
+worktree: clean
+gzip: Zlib.gzip default compression of each shipped JS and CSS file, summed
+js_css_gzip_bytes: 77554
+asset http://127.0.0.1:3971/vite/assets/canvas-BB4WfsaM.js: 8819
+asset http://127.0.0.1:3971/vite/assets/canvas-DpxVWQzZ.css: 1014
+asset http://127.0.0.1:3971/vite/assets/jsx-runtime-B--JYP1f.js: 67721
+# ---- stderr ----
+# ---- end ----
+# end: 2026-12-31 23:37:11 JST
+# exit code: 0
+# uptime after:  23:37:11 up  4:45,  0 users,  load average: 1.12, 1.33, 1.14
+# nproc after: 8

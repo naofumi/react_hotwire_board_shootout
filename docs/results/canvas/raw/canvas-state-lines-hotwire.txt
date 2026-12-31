@@ -1,0 +1,62 @@
+# command: bin/scorecard canvas-state-lines --app=hotwire
+# cwd: /workspace/shootout-canvas-bench/repo
+# start: 2026-12-31 23:37:29 JST
+# uptime before:  23:37:29 up  4:46,  0 users,  load average: 0.94, 1.28, 1.13
+# nproc: 8
+# ---- stdout ----
+command: bin/scorecard canvas-state-lines --app=hotwire
+commit: 0851652ae68a4c24cbcc7417195bc83c21e93ca0
+machine: host=grok-bot-vm-414746930 uname=Linux 6.12.115+ x86_64
+worktree: clean
+rule: Count non-blank, non-comment source lines whose job is holding, deriving, or syncing canvas state. On the client, count selection, camera, gesture state (in-progress move, resize, marquee, create), pending optimistic saves, rollback, undo/redo history, and derived panel state that is not plain render markup. On the server, count code that computes and persists shape geometry and z-order, and code that builds the document payload the UI uses. Do not count render markup, CSS, tests, seeds, or route wiring. Both apps count the server code that builds the document state the UI shows. React counts the JSON payload builders. Hotwire counts the ERB lines that pass save sequencing into the client, not the surrounding markup. Lines that only paint selection attributes, resize handles, or a marquee box are not counted. React canvas components use line excepts for JSX render markup and paint-only geometry derived immediately before it, the same way Hotwire line excepts skip DOM paint inside Stimulus controllers. Only files with a canvas path segment are scanned. Each scanned source file is locked to the bytes this rule names. A whole-file include counts every code line in that file. A line include counts only the listed code lines. If a scanned file is missing from this rule, or a locked file's bytes changed, state_lines is not measured.
+state_lines: 1852
+counted app/controllers/hotwire/canvas/documents_controller.rb: 10
+counted app/controllers/hotwire/canvas/documents_controller.rb reason: Loads the document and shapes Hotwire renders. React does not use this controller.
+counted app/controllers/hotwire/canvas/shapes_controller.rb: 50
+counted app/controllers/hotwire/canvas/shapes_controller.rb reason: Persists a Hotwire save and returns save headers. React does not call it.
+counted app/javascript/controllers/canvas/camera_controller.js: 90
+counted app/javascript/controllers/canvas/camera_controller.js reason: Holds Hotwire camera and pan gesture state. Excluded lines only apply the CSS transform or the panning class. React does not run it.
+counted app/javascript/controllers/canvas/document_session.js: 224
+counted app/javascript/controllers/canvas/document_session.js reason: Holds Hotwire pending saves, undo/redo, and rollback. React does not run it.
+counted app/javascript/controllers/canvas/geometry.js: 166
+counted app/javascript/controllers/canvas/geometry.js reason: Derives Hotwire shape geometry, resize, and marquee hits. React does not run it.
+counted app/javascript/controllers/canvas/layers_controller.js: 65
+counted app/javascript/controllers/canvas/layers_controller.js reason: Syncs Hotwire layer rows with selection and document order. Excluded line only paints the selected attribute. React excludes LayersPanel markup entirely.
+counted app/javascript/controllers/canvas/properties_controller.js: 71
+counted app/javascript/controllers/canvas/properties_controller.js reason: Holds Hotwire property draft state and commits edits into the selection controller. React does not run it.
+counted app/javascript/controllers/canvas/selection_controller.js: 985
+counted app/javascript/controllers/canvas/selection_controller.js reason: Holds Hotwire selection, gestures, pending saves wiring, and undo. Excluded lines only paint selection attributes, handles, or the marquee box. React does not run it.
+counted app/javascript/controllers/canvas/tools_controller.js: 25
+counted app/javascript/controllers/canvas/tools_controller.js reason: Holds Hotwire current tool state. Excluded line only toggles the active toolbar class. React excludes Toolbar markup.
+counted app/models/canvas/document.rb: 7
+counted app/models/canvas/document.rb reason: The shapes association order is the z-order both UIs read. as_api_json builds the JSON payload React uses. Validations are excluded. Hotwire does not use as_api_json.
+counted app/models/canvas/shape.rb: 3
+counted app/models/canvas/shape.rb reason: text_shape? gates geometry rules both UIs rely on. as_api_json builds the JSON shape payload React uses. Validations are excluded. Hotwire does not use as_api_json.
+counted app/models/canvas/update_shapes.rb: 153
+counted app/models/canvas/update_shapes.rb reason: Computes and persists shape geometry, deletes, and save sequencing.
+counted app/views/hotwire/canvas/documents/show.html.erb: 3
+counted app/views/hotwire/canvas/documents/show.html.erb reason: Passes save URL, save_seq, and save_epoch into the selection controller. Surrounding markup is not counted. React does not render this view.
+borderline app/controllers/api/canvas/documents_controller.rb: exclude. Builds the JSON document payload React loads. Hotwire does not call it.
+borderline app/controllers/api/canvas/shapes_controller.rb: exclude. Persists shape updates and returns the document payload for a React save. Hotwire does not call it.
+borderline app/controllers/hotwire/canvas/documents_controller.rb: include. Loads the document and shapes Hotwire renders. React does not use this controller.
+borderline app/controllers/hotwire/canvas/shapes_controller.rb: include. Persists a Hotwire save and returns save headers. React does not call it.
+borderline app/javascript/controllers/canvas/camera_controller.js: include. Holds Hotwire camera and pan gesture state. Excluded lines only apply the CSS transform or the panning class. React does not run it.
+borderline app/javascript/controllers/canvas/layers_controller.js: include. Syncs Hotwire layer rows with selection and document order. Excluded line only paints the selected attribute. React excludes LayersPanel markup entirely.
+borderline app/javascript/controllers/canvas/properties_controller.js: include. Holds Hotwire property draft state and commits edits into the selection controller. React does not run it.
+borderline app/javascript/controllers/canvas/selection_controller.js: include. Holds Hotwire selection, gestures, pending saves wiring, and undo. Excluded lines only paint selection attributes, handles, or the marquee box. React does not run it.
+borderline app/javascript/controllers/canvas/tools_controller.js: include. Holds Hotwire current tool state. Excluded line only toggles the active toolbar class. React excludes Toolbar markup.
+borderline app/models/canvas/document.rb: include. The shapes association order is the z-order both UIs read. as_api_json builds the JSON payload React uses. Validations are excluded. Hotwire does not use as_api_json.
+borderline app/models/canvas/shape.rb: include. text_shape? gates geometry rules both UIs rely on. as_api_json builds the JSON shape payload React uses. Validations are excluded. Hotwire does not use as_api_json.
+borderline app/views/hotwire/canvas/documents/show.html.erb: include. Passes save URL, save_seq, and save_epoch into the selection controller. Surrounding markup is not counted. React does not render this view.
+borderline frontend/canvas/CanvasPage.tsx: exclude. Holds React load, save, tool, and selection wiring, and syncs viewport commits into save state. JSX and the load-error markup are excluded. Hotwire does not run it.
+borderline frontend/canvas/CanvasViewport.tsx: exclude. Holds React camera, selection, and in-progress gesture state. Excluded lines only derive marquee, create-preview, and handle geometry for paint, or JSX render markup. ShapeNode stays exclude. Hotwire does not run it.
+borderline frontend/canvas/LayersPanel.tsx: exclude. Render markup for layer rows. Derived order lives in documentOps.
+borderline frontend/canvas/PropertiesPanel.tsx: exclude. Holds React property draft and editing state and commits into document ops. JSX field markup is excluded. Hotwire does not run it.
+borderline frontend/canvas/api.ts: exclude. Parses the JSON document, fetches it, and posts shape saves. Hotwire does not run it.
+borderline frontend/canvas/types.ts: exclude. Type declarations. They do not hold, derive, or sync state.
+# ---- stderr ----
+# ---- end ----
+# end: 2026-12-31 23:37:29 JST
+# exit code: 0
+# uptime after:  23:37:29 up  4:46,  0 users,  load average: 0.94, 1.28, 1.13
+# nproc after: 8
