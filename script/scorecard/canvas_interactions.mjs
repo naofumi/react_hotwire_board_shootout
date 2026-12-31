@@ -304,8 +304,13 @@ async function selectMany(page, count) {
   await page.evaluate((zoom) => {
     if (typeof window.setCanvasZoomForTest !== "function") throw new Error("setCanvasZoomForTest missing");
     window.setCanvasZoomForTest(zoom);
-  }, 0.15);
-  await page.waitForTimeout(50);
+  }, 0.12);
+  await page.waitForTimeout(100);
+  // Clear selection on empty chrome, then marquee the first N shapes' screen bounds.
+  const viewport = page.getByTestId("canvas-viewport");
+  const vb = await viewport.boundingBox();
+  if (!vb) throw new Error("no viewport box");
+  await page.mouse.click(vb.x + 4, vb.y + 4);
   const box = await page.evaluate((n) => {
     const els = [...document.querySelectorAll('[data-testid="shape"]')].slice(0, n);
     if (els.length < n) return null;
@@ -315,6 +320,7 @@ async function selectMany(page, count) {
     let bottom = -Infinity;
     for (const el of els) {
       const rect = el.getBoundingClientRect();
+      if (rect.width <= 0 || rect.height <= 0) return null;
       left = Math.min(left, rect.left);
       top = Math.min(top, rect.top);
       right = Math.max(right, rect.right);
@@ -323,16 +329,14 @@ async function selectMany(page, count) {
     return { left, top, right, bottom };
   }, count);
   if (!box) throw new Error(`could not bound ${count} shapes`);
-  const viewport = page.getByTestId("canvas-viewport");
-  const vb = await viewport.boundingBox();
-  if (!vb) throw new Error("no viewport box");
-  const startX = Math.max(vb.x + 2, box.left - 8);
-  const startY = Math.max(vb.y + 2, box.top - 8);
-  const endX = Math.min(vb.x + vb.width - 2, box.right + 8);
-  const endY = Math.min(vb.y + vb.height - 2, box.bottom + 8);
+  const startX = Math.max(vb.x + 2, box.left - 10);
+  const startY = Math.max(vb.y + 2, box.top - 10);
+  const endX = Math.min(vb.x + vb.width - 2, box.right + 10);
+  const endY = Math.min(vb.y + vb.height - 2, box.bottom + 10);
+  if (endX - startX < 4 || endY - startY < 4) throw new Error("marquee collapsed inside viewport");
   await page.mouse.move(startX, startY);
   await page.mouse.down();
-  await page.mouse.move(endX, endY, { steps: 20 });
+  await page.mouse.move(endX, endY, { steps: 24 });
   await page.mouse.up();
   await page.waitForFunction(
     (n) => document.querySelectorAll('[data-testid="shape"][data-selected="true"]').length >= n,
@@ -442,6 +446,18 @@ async function attempt(page, name) {
   await page.getByTestId("canvas-root").waitFor({ state: "visible", timeout: 15000 });
   const args = expectedArgs(name);
   const capture = startCapture(page);
+  const expectedSaves = mode === "html" ? (name === "undo one step" ? 2 : 1) : 0;
+  const saveWait =
+    expectedSaves > 0
+      ? (async () => {
+          let seen = 0;
+          await page.waitForResponse((response) => {
+            if (!(SAVE_URL.test(response.url()) && response.ok())) return false;
+            seen += 1;
+            return seen >= expectedSaves;
+          }, { timeout: 10000 });
+        })()
+      : null;
   await arm(page, definitions[name], args);
   const already = await page.evaluate(() => (window.__scorecardReady ? window.__scorecardReady() : false));
   if (already && mode === "latency") {
@@ -453,11 +469,15 @@ async function attempt(page, name) {
   if (mode === "latency") {
     ended = await waitForMark(page, "scorecard-end");
   } else {
-    await page.waitForTimeout(150);
-    await page.waitForLoadState("networkidle", { timeout: 5000 }).catch(() => {});
+    await saveWait;
+    await page.waitForTimeout(100);
   }
   const html = await capture.finish();
-  if (mode === "html") return { ok: true, ms: null, html };
+  if (mode === "html") {
+    const saves = html.filter((item) => SAVE_URL.test(item.url) && item.status >= 200 && item.status < 300);
+    if (saves.length === 0) return { ok: false, ms: null, html };
+    return { ok: true, ms: null, html };
+  }
   if (!ended) return { ok: false, ms: null, html };
   const sample = await readSample(page);
   if (sample == null) return { ok: false, ms: null, html };
