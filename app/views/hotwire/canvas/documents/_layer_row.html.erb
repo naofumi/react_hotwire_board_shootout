@@ -1,0 +1,10 @@
+<div
+  class="canvas-layer-row"
+  data-testid="layer-row"
+  data-canvas--selection-target="layerRow"
+  data-shape-id="<%= shape.id %>"
+  data-selected="false"
+  data-action="click->canvas--selection#layerClick">
+  <span class="canvas-layer-row__type"><%= shape.shape_type %></span>
+  <span class="canvas-layer-row__label"><%= shape.text.presence || "##{shape.id}" %></span>
+</div>

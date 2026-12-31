@@ -31,6 +31,7 @@ class ScorecardStateLinesTest < ActiveSupport::TestCase
       app/controllers/hotwire/canvas/documents_controller.rb
       app/views/hotwire/canvas/documents/show.html.erb
       app/views/hotwire/canvas/documents/_shape.html.erb
+      app/views/hotwire/canvas/documents/_layer_row.html.erb
       app/views/layouts/hotwire/canvas.html.erb
     ].each { |path| assert rule.canvas_path?(path), path }
     rule.files.each_key { |path| assert_not rule.canvas_path?(path), path }

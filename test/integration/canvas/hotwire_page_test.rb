@@ -17,10 +17,29 @@ class Canvas::HotwirePageTest < ActionDispatch::IntegrationTest
     assert_select "[data-testid=selection-box][pointer-events=none][hidden]", 1
     assert_select "[data-testid=resize-handle]", 8
     assert_select "[data-testid=shape]", 200
+    assert_select "[data-testid=layers-panel]"
+    assert_select "[data-testid=layer-row]", 200
+    assert_select "[data-testid=properties-panel]"
+    assert_select "[data-testid=prop-x]"
+    assert_select "[data-testid=prop-y]"
+    assert_select "[data-testid=prop-width]"
+    assert_select "[data-testid=prop-height]"
+    assert_select "[data-testid=prop-text]"
+    assert_select "[data-testid=tool-select]"
+    assert_select "[data-testid=tool-rectangle]"
+    assert_select "[data-testid=tool-ellipse]"
+    assert_select "[data-testid=tool-text]"
+    assert_select "[data-testid=btn-bring-forward]"
+    assert_select "[data-testid=btn-send-backward]"
+    assert_select "[data-testid=btn-duplicate]"
+    assert_select "[data-testid=btn-delete]"
 
-    assert_select %(rect[data-testid=shape][data-shape-id="1"][data-shape-type=rectangle][data-selected=false][x="100"][y="100"][width="120"][height="80"])
+    assert_select %(rect[data-testid=shape][data-shape-id="1"][data-shape-type=rectangle][data-selected=false][data-z-index="0"][x="100"][y="100"][width="120"][height="80"])
     assert_select %(ellipse[data-testid=shape][data-shape-id="2"][data-shape-type=ellipse][data-selected=false][cx="330.0"][cy="150.0"][rx="50.0"][ry="50.0"])
     assert_select %(text[data-testid=shape][data-shape-id="3"][data-shape-type=text][data-selected=false][x="100"][y="240"]), text: "Label Alpha"
+
+    assert_select "[data-testid=layers-panel] [data-testid=layer-row]:first-child[data-shape-id=?]",
+      @small.shapes.order(:z_index).last.id.to_s
   end
 
   test "GET /hotwire/canvas/:id renders the stress document" do
@@ -28,6 +47,7 @@ class Canvas::HotwirePageTest < ActionDispatch::IntegrationTest
 
     assert_response :success
     assert_select "[data-testid=shape]", 2_000
+    assert_select "[data-testid=layer-row]", 2_000
   end
 
   test "GET /hotwire/canvas/:id returns not found for a missing document" do
