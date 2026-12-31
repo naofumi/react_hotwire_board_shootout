@@ -211,6 +211,7 @@ export function applyProperty(
   if (selectedIds.size === 0) return shapes as Shape[];
 
   if (key === "text") {
+    if (raw.trim() === "") return shapes as Shape[];
     return shapes.map((shape) =>
       selectedIds.has(shape.id) && shape.type === "text" ? { ...shape, text: raw } : shape,
     );

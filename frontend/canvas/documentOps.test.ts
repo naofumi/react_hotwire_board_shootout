@@ -168,6 +168,11 @@ describe("applyProperty empty values", () => {
     expect(applyProperty([rectangle], new Set(["1"]), "x", "")).toEqual([rectangle]);
     expect(applyProperty([rectangle], new Set(["1"]), "x", "   ")).toEqual([rectangle]);
   });
+
+  it("no-ops on blank text so the shape stays hittable and upsertable", () => {
+    expect(applyProperty([text], new Set(["3"]), "text", "")).toEqual([text]);
+    expect(applyProperty([text], new Set(["3"]), "text", "   ")).toEqual([text]);
+  });
 });
 
 describe("properties", () => {

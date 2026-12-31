@@ -181,7 +181,23 @@ export function CanvasViewport({
       event.preventDefault();
       const bounds = viewport.getBoundingClientRect();
       const cursor = { x: event.clientX - bounds.left, y: event.clientY - bounds.top };
-      setCamera((current) => wheelZoom(current, cursor, event.deltaY));
+      setCamera((current) => {
+        const nextCamera = wheelZoom(current, cursor, event.deltaY);
+        const create = createRef.current;
+        if (create) {
+          const next = {
+            ...create,
+            startDoc: screenToDocument(nextCamera, create.startScreen),
+            currentDoc: screenToDocument(nextCamera, {
+              x: event.clientX - bounds.left,
+              y: event.clientY - bounds.top,
+            }),
+          };
+          createRef.current = next;
+          setCreatePreview(next);
+        }
+        return nextCamera;
+      });
     };
     viewport.addEventListener("wheel", onWheel, { passive: false });
     return () => viewport.removeEventListener("wheel", onWheel);
@@ -347,8 +363,12 @@ export function CanvasViewport({
     createRef.current = null;
     setCreatePreview(null);
     if (!pointerMoved(gesture.startScreen, endScreen)) return;
-    const endDoc = screenToDocument(cameraRef.current, endScreen);
-    const created = createBoxShape(shapesRef.current, gesture.type, gesture.startDoc, endDoc);
+    const camera = cameraRef.current;
+    // Re-project both corners with the current camera so a mid-drag zoom
+    // cannot mix pre- and post-zoom document points.
+    const startDoc = screenToDocument(camera, gesture.startScreen);
+    const endDoc = screenToDocument(camera, endScreen);
+    const created = createBoxShape(shapesRef.current, gesture.type, startDoc, endDoc);
     // Commit point: shape creation
     onShapesCommitRef.current(created.shapes);
     onSelectedIdsChangeRef.current(selectOnly(created.shape.id));
@@ -483,8 +503,12 @@ export function CanvasViewport({
     const createGesture = createRef.current;
     if (createGesture?.pointerId === event.pointerId) {
       const screen = viewportPoint(event.currentTarget, event.clientX, event.clientY);
-      const doc = screenToDocument(cameraRef.current, screen);
-      const next = { ...createGesture, currentDoc: doc };
+      const camera = cameraRef.current;
+      const next = {
+        ...createGesture,
+        startDoc: screenToDocument(camera, createGesture.startScreen),
+        currentDoc: screenToDocument(camera, screen),
+      };
       createRef.current = next;
       setCreatePreview(next);
       return;
