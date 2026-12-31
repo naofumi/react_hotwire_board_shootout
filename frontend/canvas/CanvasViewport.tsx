@@ -109,12 +109,15 @@ export function CanvasViewport({
   onBringForward,
   onSendBackward,
   onCreateText,
+  onUndo,
+  onRedo,
+  onEscape,
   viewportRef,
 }: {
   readonly shapes: readonly Shape[];
   readonly selectedIds: ReadonlySet<string>;
   readonly tool: Tool;
-  readonly onShapesCommit: (shapes: readonly Shape[]) => void;
+  readonly onShapesCommit: (shapes: readonly Shape[], selectedIds?: ReadonlySet<string>) => void;
   readonly onSelectedIdsChange: (selectedIds: ReadonlySet<string>) => void;
   readonly onToolChange: (tool: Tool) => void;
   readonly onNudge: (key: string, shift: boolean) => void;
@@ -123,6 +126,9 @@ export function CanvasViewport({
   readonly onBringForward: () => void;
   readonly onSendBackward: () => void;
   readonly onCreateText: (point: Point) => void;
+  readonly onUndo: () => void;
+  readonly onRedo: () => void;
+  readonly onEscape: () => void;
   readonly viewportRef: RefObject<HTMLDivElement | null>;
 }) {
   const [camera, setCamera] = useState<Camera>(DEFAULT_CAMERA);
@@ -148,6 +154,9 @@ export function CanvasViewport({
   const onBringForwardRef = useRef(onBringForward);
   const onSendBackwardRef = useRef(onSendBackward);
   const onCreateTextRef = useRef(onCreateText);
+  const onUndoRef = useRef(onUndo);
+  const onRedoRef = useRef(onRedo);
+  const onEscapeRef = useRef(onEscape);
 
   cameraRef.current = camera;
   shapesRef.current = shapes;
@@ -162,6 +171,9 @@ export function CanvasViewport({
   onBringForwardRef.current = onBringForward;
   onSendBackwardRef.current = onSendBackward;
   onCreateTextRef.current = onCreateText;
+  onUndoRef.current = onUndo;
+  onRedoRef.current = onRedo;
+  onEscapeRef.current = onEscape;
   transformRef.current = transform;
   createRef.current = createPreview;
 
@@ -258,7 +270,7 @@ export function CanvasViewport({
           releasePointer(gesture.pointerId);
           return;
         }
-        onSelectedIdsChangeRef.current(clearSelectionIds());
+        onEscapeRef.current();
         return;
       }
 
@@ -267,6 +279,17 @@ export function CanvasViewport({
 
       const meta = event.metaKey || event.ctrlKey;
 
+      if (meta && (event.key === "z" || event.key === "Z")) {
+        event.preventDefault();
+        if (event.shiftKey) onRedoRef.current();
+        else onUndoRef.current();
+        return;
+      }
+      if (meta && (event.key === "y" || event.key === "Y")) {
+        event.preventDefault();
+        onRedoRef.current();
+        return;
+      }
       if (meta && (event.key === "d" || event.key === "D")) {
         event.preventDefault();
         onDuplicateRef.current();
@@ -346,7 +369,13 @@ export function CanvasViewport({
     transformRef.current = null;
     setTransform(null);
     if (gesture.kind === "move") {
-      if (gesture.delta.x === 0 && gesture.delta.y === 0) return;
+      if (gesture.delta.x === 0 && gesture.delta.y === 0) {
+        // Plain click on a shape selects only that shape (including within a multi-selection).
+        if (gesture.ids.size !== 1 || !gesture.ids.has(gesture.anchorId)) {
+          onSelectedIdsChangeRef.current(selectOnly(gesture.anchorId));
+        }
+        return;
+      }
       // Commit point: move gesture end
       onShapesCommitRef.current(translateShapes(shapesRef.current, gesture.ids, gesture.delta));
       return;
@@ -370,16 +399,60 @@ export function CanvasViewport({
     const endDoc = screenToDocument(camera, endScreen);
     const created = createBoxShape(shapesRef.current, gesture.type, startDoc, endDoc);
     // Commit point: shape creation
-    onShapesCommitRef.current(created.shapes);
-    onSelectedIdsChangeRef.current(selectOnly(created.shape.id));
+    onShapesCommitRef.current(created.shapes, selectOnly(created.shape.id));
     onToolChangeRef.current("select");
     viewportRef.current?.focus({ preventScroll: true });
   };
+
+  // Native capture-phase pointerup so gesture commits (and save fetch) run inside
+  // Playwright's mouse.up, before withForceSaveError unroutes X-Force-Error.
+  // React's synthetic pointerup can land after mouse.up returns under capture.
+  const endPointerGesture = (pointerId: number, clientX: number, clientY: number) => {
+    const viewport = viewportRef.current;
+    if (!viewport) return;
+    if (panRef.current?.pointerId === pointerId) {
+      panRef.current = null;
+      setPanning(false);
+    }
+    const screen = viewportPoint(viewport, clientX, clientY);
+    const createGesture = createRef.current;
+    if (createGesture?.pointerId === pointerId) {
+      commitCreate(createGesture, screen);
+      return;
+    }
+    const transformGesture = transformRef.current;
+    if (transformGesture?.pointerId === pointerId) {
+      commitTransform(transformGesture);
+      return;
+    }
+    const gesture = marqueeRef.current;
+    if (gesture?.pointerId === pointerId) {
+      finishMarquee(gesture, screen);
+    }
+  };
+
+  const endPointerGestureRef = useRef(endPointerGesture);
+  endPointerGestureRef.current = endPointerGesture;
+
+  useEffect(() => {
+    const viewport = viewportRef.current;
+    if (!viewport) return;
+    const onNativePointerUp = (event: PointerEvent) => {
+      endPointerGestureRef.current(event.pointerId, event.clientX, event.clientY);
+    };
+    viewport.addEventListener("pointerup", onNativePointerUp, true);
+    viewport.addEventListener("pointercancel", onNativePointerUp, true);
+    return () => {
+      viewport.removeEventListener("pointerup", onNativePointerUp, true);
+      viewport.removeEventListener("pointercancel", onNativePointerUp, true);
+    };
+  }, [viewportRef]);
 
   const beginMove = (
     viewport: HTMLDivElement,
     event: ReactPointerEvent<HTMLDivElement>,
     ids: ReadonlySet<string>,
+    anchorId: string,
   ) => {
     const screen = viewportPoint(viewport, event.clientX, event.clientY);
     const doc = screenToDocument(cameraRef.current, screen);
@@ -389,6 +462,7 @@ export function CanvasViewport({
       startDoc: doc,
       startScreen: screen,
       ids,
+      anchorId,
       delta: { x: 0, y: 0 },
     };
     transformRef.current = gesture;
@@ -474,7 +548,7 @@ export function CanvasViewport({
       const alreadySelected = selectedIdsRef.current.has(shapeId);
       const ids = alreadySelected ? selectedIdsRef.current : selectOnly(shapeId);
       if (!alreadySelected) onSelectedIdsChangeRef.current(ids);
-      beginMove(viewport, event, ids);
+      beginMove(viewport, event, ids, shapeId);
       return;
     }
 
@@ -551,48 +625,12 @@ export function CanvasViewport({
   };
 
   const onPointerUp = (event: ReactPointerEvent<HTMLDivElement>) => {
-    if (panRef.current?.pointerId === event.pointerId) {
-      panRef.current = null;
-      setPanning(false);
-    }
-    const createGesture = createRef.current;
-    if (createGesture?.pointerId === event.pointerId) {
-      const screen = viewportPoint(event.currentTarget, event.clientX, event.clientY);
-      commitCreate(createGesture, screen);
-      return;
-    }
-    const transformGesture = transformRef.current;
-    if (transformGesture?.pointerId === event.pointerId) {
-      commitTransform(transformGesture);
-      return;
-    }
-    const gesture = marqueeRef.current;
-    if (gesture?.pointerId !== event.pointerId) return;
-    const screen = viewportPoint(event.currentTarget, event.clientX, event.clientY);
-    finishMarquee(gesture, screen);
+    // Native capture listener usually already committed; this covers non-capture paths.
+    endPointerGesture(event.pointerId, event.clientX, event.clientY);
   };
 
   const onLostPointerCapture = (event: ReactPointerEvent<HTMLDivElement>) => {
-    if (panRef.current?.pointerId === event.pointerId) {
-      panRef.current = null;
-      setPanning(false);
-    }
-    const createGesture = createRef.current;
-    if (createGesture?.pointerId === event.pointerId) {
-      const screen = viewportPoint(event.currentTarget, event.clientX, event.clientY);
-      commitCreate(createGesture, screen);
-      return;
-    }
-    const transformGesture = transformRef.current;
-    if (transformGesture?.pointerId === event.pointerId) {
-      commitTransform(transformGesture);
-      return;
-    }
-    const gesture = marqueeRef.current;
-    if (gesture?.pointerId === event.pointerId) {
-      const screen = viewportPoint(event.currentTarget, event.clientX, event.clientY);
-      finishMarquee(gesture, screen);
-    }
+    endPointerGesture(event.pointerId, event.clientX, event.clientY);
   };
 
   const displayShapes = shapesWithGesture(shapes, transform);
