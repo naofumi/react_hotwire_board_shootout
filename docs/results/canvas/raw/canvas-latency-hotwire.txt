@@ -1,0 +1,122 @@
+# command: bin/scorecard canvas-latency --app=hotwire --runs=20
+# cwd: /workspace/shootout-canvas-bench/repo
+# start: 2026-12-31 23:39:53 JST
+# uptime before:  23:39:53 up  4:48,  0 users,  load average: 0.95, 1.22, 1.13
+# nproc: 8
+# ---- stdout ----
+command: bin/scorecard canvas-latency --app=hotwire --runs=20
+commit: 0851652ae68a4c24cbcc7417195bc83c21e93ca0
+machine: host=grok-bot-vm-414746930 uname=Linux 6.12.115+ x86_64
+worktree: clean
+rails_env: test
+assets: bin/vite build
+nproc: 8
+uptime: 23:39:53 up  4:48,  0 users,  load average: 0.95, 1.22, 1.13
+pointer-up to saved interval: start pointerup or mouseup that ends a completed drag-move of shape 1. end the first animation frame after a successful canvas save response body is available (JSON for React, empty for Hotwire).
+drag-move one shape interval: start pointerup or mouseup that ends a completed drag-move of shape 1. end the first animation frame where prop-x equals the expected post-drag document X.
+undo one step interval: start click on btn-undo after a completed drag-move of shape 1. end the first animation frame where prop-x equals the pre-drag document X.
+commit a property edit interval: start keydown of Enter while prop-x is focused after typing a new X. end the first animation frame where the selected shape's SVG geometry reflects that X.
+cpu_throttle_rate: 1
+runs: 20
+pointer-up to saved median ms: 29.5
+pointer-up to saved p95 ms: 30.2001953125
+pointer-up to saved failures: 0
+pointer-up to saved samples: 20
+pointer-up to saved sample 1: 29.0
+pointer-up to saved sample 2: 29.2998046875
+pointer-up to saved sample 3: 30.0
+pointer-up to saved sample 4: 30.199951171875
+pointer-up to saved sample 5: 30.0
+pointer-up to saved sample 6: 29.5
+pointer-up to saved sample 7: 29.199951171875
+pointer-up to saved sample 8: 28.900146484375
+pointer-up to saved sample 9: 30.2001953125
+pointer-up to saved sample 10: 29.800048828125
+pointer-up to saved sample 11: 28.89990234375
+pointer-up to saved sample 12: 29.5
+pointer-up to saved sample 13: 29.699951171875
+pointer-up to saved sample 14: 26.7998046875
+pointer-up to saved sample 15: 29.199951171875
+pointer-up to saved sample 16: 29.699951171875
+pointer-up to saved sample 17: 30.300048828125
+pointer-up to saved sample 18: 29.300048828125
+pointer-up to saved sample 19: 28.800048828125
+pointer-up to saved sample 20: 29.800048828125
+drag-move one shape median ms: 12.9998779296875
+drag-move one shape p95 ms: 13.5
+drag-move one shape failures: 0
+drag-move one shape samples: 20
+drag-move one shape sample 1: 12.099853515625
+drag-move one shape sample 2: 13.199951171875
+drag-move one shape sample 3: 12.699951171875
+drag-move one shape sample 4: 13.300048828125
+drag-move one shape sample 5: 13.199951171875
+drag-move one shape sample 6: 12.800048828125
+drag-move one shape sample 7: 12.89990234375
+drag-move one shape sample 8: 13.400146484375
+drag-move one shape sample 9: 13.5
+drag-move one shape sample 10: 13.39990234375
+drag-move one shape sample 11: 13.599853515625
+drag-move one shape sample 12: 13.2001953125
+drag-move one shape sample 13: 12.199951171875
+drag-move one shape sample 14: 12.800048828125
+drag-move one shape sample 15: 12.300048828125
+drag-move one shape sample 16: 11.7001953125
+drag-move one shape sample 17: 13.099853515625
+drag-move one shape sample 18: 13.300048828125
+drag-move one shape sample 19: 12.800048828125
+drag-move one shape sample 20: 12.89990234375
+undo one step median ms: 61.5499267578125
+undo one step p95 ms: 75.60009765625
+undo one step failures: 0
+undo one step samples: 20
+undo one step sample 1: 60.5
+undo one step sample 2: 67.199951171875
+undo one step sample 3: 60.60009765625
+undo one step sample 4: 57.099853515625
+undo one step sample 5: 57.199951171875
+undo one step sample 6: 93.300048828125
+undo one step sample 7: 74.300048828125
+undo one step sample 8: 58.099853515625
+undo one step sample 9: 62.300048828125
+undo one step sample 10: 61.400146484375
+undo one step sample 11: 61.599853515625
+undo one step sample 12: 59.10009765625
+undo one step sample 13: 75.60009765625
+undo one step sample 14: 66.300048828125
+undo one step sample 15: 68.5
+undo one step sample 16: 61.5
+undo one step sample 17: 54.5
+undo one step sample 18: 63.39990234375
+undo one step sample 19: 57.0
+undo one step sample 20: 61.800048828125
+commit a property edit median ms: 3.300048828125
+commit a property edit p95 ms: 12.199951171875
+commit a property edit failures: 0
+commit a property edit samples: 20
+commit a property edit sample 1: 12.199951171875
+commit a property edit sample 2: 3.5
+commit a property edit sample 3: 3.0
+commit a property edit sample 4: 3.400146484375
+commit a property edit sample 5: 3.10009765625
+commit a property edit sample 6: 3.099853515625
+commit a property edit sample 7: 2.5
+commit a property edit sample 8: 3.599853515625
+commit a property edit sample 9: 3.099853515625
+commit a property edit sample 10: 3.300048828125
+commit a property edit sample 11: 3.300048828125
+commit a property edit sample 12: 14.300048828125
+commit a property edit sample 13: 3.199951171875
+commit a property edit sample 14: 3.199951171875
+commit a property edit sample 15: 3.5
+commit a property edit sample 16: 3.5
+commit a property edit sample 17: 3.5
+commit a property edit sample 18: 3.199951171875
+commit a property edit sample 19: 2.900146484375
+commit a property edit sample 20: 4.2001953125
+# ---- stderr ----
+# ---- end ----
+# end: 2026-12-31 23:41:30 JST
+# exit code: 0
+# uptime after:  23:41:30 up  4:50,  0 users,  load average: 1.06, 1.20, 1.13
+# nproc after: 8

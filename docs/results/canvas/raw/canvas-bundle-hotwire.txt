@@ -1,0 +1,51 @@
+# command: bin/scorecard canvas-bundle --app=hotwire
+# cwd: /workspace/shootout-canvas-bench/repo
+# start: 2026-12-31 23:37:11 JST
+# uptime before:  23:37:11 up  4:45,  0 users,  load average: 1.12, 1.33, 1.14
+# nproc: 8
+# ---- stdout ----
+command: bin/scorecard canvas-bundle --app=hotwire
+commit: 0851652ae68a4c24cbcc7417195bc83c21e93ca0
+machine: host=grok-bot-vm-414746930 uname=Linux 6.12.115+ x86_64
+worktree: clean
+gzip: Zlib.gzip default compression of each shipped JS and CSS file, summed
+js_css_gzip_bytes: 54411
+asset http://127.0.0.1:3971/assets/canvas-98749119.js: 219
+asset http://127.0.0.1:3971/assets/controllers/application-df50873a.js: 131
+asset http://127.0.0.1:3971/assets/controllers/canvas/camera_controller-481156b2.js: 1020
+asset http://127.0.0.1:3971/assets/controllers/canvas/document_session-ed356c53.js: 1623
+asset http://127.0.0.1:3971/assets/controllers/canvas/geometry-4af14cd6.js: 1226
+asset http://127.0.0.1:3971/assets/controllers/canvas/layers_controller-0e87ca5d.js: 809
+asset http://127.0.0.1:3971/assets/controllers/canvas/properties_controller-e2244770.js: 764
+asset http://127.0.0.1:3971/assets/controllers/canvas/selection_controller-e30205df.js: 7282
+asset http://127.0.0.1:3971/assets/controllers/canvas/tools_controller-71daf8a8.js: 334
+asset http://127.0.0.1:3971/assets/hotwire_canvas-0fb9b21f.css: 1221
+asset http://127.0.0.1:3971/assets/stimulus.min-4b1e420e.js: 11072
+asset http://127.0.0.1:3971/assets/turbo.min-9fd88cd5.js: 28710
+drag-move one shape html failures: 0
+drag-move one shape html gzip bytes: 20
+drag-move one shape html responses: 1
+drag-move one shape html http://127.0.0.1:3971/hotwire/canvas/1/shapes: 20
+drag-move fifty selected shapes html failures: 0
+drag-move fifty selected shapes html gzip bytes: 20
+drag-move fifty selected shapes html responses: 1
+drag-move fifty selected shapes html http://127.0.0.1:3971/hotwire/canvas/1/shapes: 20
+resize one shape html failures: 0
+resize one shape html gzip bytes: 20
+resize one shape html responses: 1
+resize one shape html http://127.0.0.1:3971/hotwire/canvas/1/shapes: 20
+undo one step html failures: 0
+undo one step html gzip bytes: 40
+undo one step html responses: 2
+undo one step html http://127.0.0.1:3971/hotwire/canvas/1/shapes: 20
+undo one step html http://127.0.0.1:3971/hotwire/canvas/1/shapes: 20
+commit a property edit html failures: 0
+commit a property edit html gzip bytes: 20
+commit a property edit html responses: 1
+commit a property edit html http://127.0.0.1:3971/hotwire/canvas/1/shapes: 20
+# ---- stderr ----
+# ---- end ----
+# end: 2026-12-31 23:37:29 JST
+# exit code: 0
+# uptime after:  23:37:29 up  4:46,  0 users,  load average: 0.94, 1.28, 1.13
+# nproc after: 8

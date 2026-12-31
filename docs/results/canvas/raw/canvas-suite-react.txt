@@ -1,0 +1,35 @@
+# command: bin/scorecard canvas-suite --app=react
+# cwd: /workspace/shootout-canvas-bench/repo
+# start: 2026-12-31 23:37:32 JST
+# uptime before:  23:37:32 up  4:46,  0 users,  load average: 0.94, 1.28, 1.13
+# nproc: 8
+# ---- stdout ----
+command: bin/scorecard canvas-suite --app=react
+commit: 0851652ae68a4c24cbcc7417195bc83c21e93ca0
+machine: host=grok-bot-vm-414746930 uname=Linux 6.12.115+ x86_64
+worktree: clean
+scenario 1: pass
+scenario 2: pass
+scenario 3: pass
+scenario 4: pass
+scenario 5: pass
+scenario 6: pass
+scenario 7: pass
+scenario 8: pass
+scenario 9: pass
+scenario 10: pass
+scenario 11: pass
+scenario 12a: pass
+scenario 12b: pass
+scenario 13: pass
+scenario 14: pass
+scenario 15: pass
+scenario 16: pass
+playwright_exit: 0
+pass_rule: pass when every assertion attempt status is passed, otherwise fail
+# ---- stderr ----
+# ---- end ----
+# end: 2026-12-31 23:37:53 JST
+# exit code: 0
+# uptime after:  23:37:53 up  4:46,  0 users,  load average: 0.96, 1.26, 1.12
+# nproc after: 8
