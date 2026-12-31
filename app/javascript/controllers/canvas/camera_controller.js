@@ -100,6 +100,7 @@ export default class extends Controller {
 
   applyCamera() {
     this.sceneTarget.style.transform = `translate(${this.x}px, ${this.y}px) scale(${this.zoom})`
+    this.element.dispatchEvent(new CustomEvent("canvas:camera", { bubbles: false }))
   }
 
   endPan() {

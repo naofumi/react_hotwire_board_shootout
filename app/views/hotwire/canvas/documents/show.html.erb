@@ -30,6 +30,22 @@
         y="0"
         width="0"
         height="0" />
+      <g
+        class="canvas-resize-handles"
+        data-canvas--selection-target="handles"
+        hidden>
+        <% %w[nw n ne e se s sw w].each do |handle| %>
+          <rect
+            class="canvas-resize-handle"
+            data-testid="resize-handle"
+            data-canvas--selection-target="handle"
+            data-handle="<%= handle %>"
+            x="0"
+            y="0"
+            width="8"
+            height="8" />
+        <% end %>
+      </g>
     </svg>
   </div>
 </div>
