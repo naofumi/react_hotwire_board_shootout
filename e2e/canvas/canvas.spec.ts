@@ -43,7 +43,7 @@ import {
   waitForPersistedShapeCount,
   withForceSaveError,
 } from "./helpers/network";
-import { CANVAS_NOT_BUILT, failUnless } from "./helpers/expected";
+import { failUnless } from "./helpers/expected";
 
 test.describe.configure({ mode: "serial" });
 // Fail blocked actions before the test timeout, which test.fail does not absorb.
@@ -375,8 +375,8 @@ test("10. undo/redo reverse a move; one drag is one step; nudges undo one at a t
 
 test("11. forced save error rolls back move and shows dismissible banner", async ({
   page,
-}) => {
-  test.fail(true, CANVAS_NOT_BUILT);
+}, testInfo) => {
+  failUnless(testInfo, ["react"]);
   await expect(canvasRoot(page)).toBeVisible();
 
   await selectShape(page, SEED_RECTANGLE.id);
@@ -524,8 +524,8 @@ test("15. empty selection actions are no-ops without error banner", async ({
 
 test("16. rectangle and text tools create shapes that persist and undo", async ({
   page,
-}) => {
-  test.fail(true, CANVAS_NOT_BUILT);
+}, testInfo) => {
+  failUnless(testInfo, ["react"]);
   await expect(canvasRoot(page)).toBeVisible();
   const before = await shapes(page).count();
 
