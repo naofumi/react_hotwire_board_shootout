@@ -104,18 +104,18 @@ Not a rubric row. Not counted in the scorecard winner column.
 
 The frames harness drags with Playwright `page.mouse.move(..., { steps: 40 })` in `script/scorecard/canvas_frames.mjs`. Each step waits for the page to take the input, so drag wall time is not fixed: it grows with how long the app spends per pointer move. The sum of all frame deltas in a file is the total wall time of its 20 drags. The experimenter computed the figures below from the archived full (untrimmed) files with:
 
-`grep -E "^frame sample" FILE | awk -F': ' '{s+=$2;n++} END{print s, n, s/20}'`
+`grep -E "^frame sample [0-9]+:" FILE | awk -F': ' '{s+=$2;n++} END{print s, n, s/20}'`
 
-`samples` here includes one boundary line, so it is one greater than the printed `frame samples` summary in the trimmed in-repo files. `per-drag ms` is `sum_of_deltas_ms / 20`.
+Sample counts equal the printed `frame samples` lines. `per-drag ms` is `sum_of_deltas_ms / 20`.
 
 | shapes | cpu | React sum of deltas ms | React samples | React per-drag ms | Hotwire sum of deltas ms | Hotwire samples | Hotwire per-drag ms |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | 1 | 19161.1 | 1578 | 958.055 | 20443 | 1604 | 1022.15 |
-| 1 | 4 | 34355.8 | 2291 | 1717.79 | 36541.2 | 2368 | 1827.06 |
-| 50 | 1 | 18527.3 | 1507 | 926.365 | 23279.5 | 1598 | 1163.98 |
-| 50 | 4 | 35877.4 | 2354 | 1793.87 | 48404.2 | 2458 | 2420.21 |
-| 500 | 1 | 15494.9 | 1224 | 774.745 | 30140.9 | 1925 | 1507.05 |
-| 500 | 4 | 56990.4 | 2552 | 2849.52 | 117428 | 2431 | 5871.4 |
+| 1 | 1 | 17584.1 | 1577 | 879.205 | 18840 | 1603 | 942 |
+| 1 | 4 | 32065.8 | 2290 | 1603.29 | 34174.2 | 2367 | 1708.71 |
+| 50 | 1 | 17021.3 | 1506 | 851.065 | 21682.5 | 1597 | 1084.12 |
+| 50 | 4 | 33524.4 | 2353 | 1676.22 | 45947.2 | 2457 | 2297.36 |
+| 500 | 1 | 14271.9 | 1223 | 713.595 | 28216.9 | 1924 | 1410.85 |
+| 500 | 4 | 54439.4 | 2551 | 2721.97 | 114998 | 2430 | 5749.9 |
 
 At 50 and 500 shapes Hotwire takes longer per drag, which is consistent with the frames row going to React. The frame-delta medians alone understate that because both apps draw many short and ~17 ms frames.
 
