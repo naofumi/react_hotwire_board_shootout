@@ -664,9 +664,8 @@ module Scorecard
           hotwire: exclude,
           reason: "Type declarations. They do not hold, derive, or sync state.",
           borderline: true
-        ),
+        )
       }
     end
-
   end
 end
