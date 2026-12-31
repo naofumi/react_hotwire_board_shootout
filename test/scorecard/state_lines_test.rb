@@ -39,4 +39,9 @@ class ScorecardStateLinesTest < ActiveSupport::TestCase
     ].each { |path| assert rule.canvas_path?(path), path }
     rule.files.each_key { |path| assert_not rule.canvas_path?(path), path }
   end
+
+  test "board totals stay at the locked round-one counts" do
+    assert_equal 795, Scorecard::StateLines.measure("react").value
+    assert_equal 573, Scorecard::StateLines.measure("hotwire").value
+  end
 end

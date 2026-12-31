@@ -14,6 +14,20 @@ module Scorecard
       "A line include counts only the listed code lines. " \
       "If a scanned file is missing from this rule, or a locked file's bytes changed, state_lines is not measured."
 
+    CANVAS_TEXT = "Count non-blank, non-comment source lines whose job is holding, deriving, or syncing canvas state. " \
+      "On the client, count selection, camera, gesture state (in-progress move, resize, marquee, create), pending optimistic saves, rollback, undo/redo history, and derived panel state that is not plain render markup. " \
+      "On the server, count code that computes and persists shape geometry and z-order, and code that builds the document payload the UI uses. " \
+      "Do not count render markup, CSS, tests, seeds, or route wiring. " \
+      "Both apps count the server code that builds the document state the UI shows. React counts the JSON payload builders. Hotwire counts the ERB lines that pass save sequencing into the client, not the surrounding markup. " \
+      "Lines that only paint selection attributes, resize handles, or a marquee box are not counted. " \
+      "React canvas components use line excepts for JSX render markup and paint-only geometry derived immediately before it, " \
+      "the same way Hotwire line excepts skip DOM paint inside Stimulus controllers. " \
+      "Only files with a canvas path segment are scanned. " \
+      "Each scanned source file is locked to the bytes this rule names. " \
+      "A whole-file include counts every code line in that file. " \
+      "A line include counts only the listed code lines. " \
+      "If a scanned file is missing from this rule, or a locked file's bytes changed, state_lines is not measured."
+
     SCAN_ROOTS = %w[frontend app/javascript app/models app/controllers app/views].freeze
     EXTENSIONS = %w[.rb .js .ts .tsx .css .erb].freeze
 
@@ -23,6 +37,10 @@ module Scorecard
 
     def files
       @files ||= build
+    end
+
+    def canvas_files
+      @canvas_files ||= build_canvas
     end
 
     def canvas_path?(relative)
@@ -326,6 +344,340 @@ module Scorecard
           react: exclude,
           hotwire: exclude,
           reason: "Render mount."
+        )
+      }
+    end
+    def build_canvas
+      {
+        "app/controllers/api/canvas.rb" => entry(
+          sha256: "b7ea6797b2f7a5f9fde10a095dbcb1f2ced61958d3b796ed388bcdb678b9048d",
+          react: exclude,
+          hotwire: exclude,
+          reason: "Empty namespace module."
+        ),
+        "app/controllers/api/canvas/documents_controller.rb" => entry(
+          sha256: "cb04b0bf11371e514804fbc9baad4ef34fd6f816bd72df16873cb0750464d8ba",
+          react: include_all,
+          hotwire: exclude,
+          reason: "Builds the JSON document payload React loads. Hotwire does not call it.",
+          borderline: true
+        ),
+        "app/controllers/api/canvas/shapes_controller.rb" => entry(
+          sha256: "231fefbd0c00b4d6c75bceb0ca40ba04f24814d94c8ff6cc95e85cb2ca26a6ab",
+          react: include_all,
+          hotwire: exclude,
+          reason: "Persists shape updates and returns the document payload for a React save. Hotwire does not call it.",
+          borderline: true
+        ),
+        "app/controllers/hotwire/canvas.rb" => entry(
+          sha256: "396de47c62bda4ab72becf3e411ffd679c22d7beb8037aec36621711e7a45f38",
+          react: exclude,
+          hotwire: exclude,
+          reason: "Empty namespace module."
+        ),
+        "app/controllers/hotwire/canvas/documents_controller.rb" => entry(
+          sha256: "c3e72dd4065aff0713323ce48d180c5005e5f561aeb7bf78296af4288d13fb0e",
+          react: exclude,
+          hotwire: include_all,
+          reason: "Loads the document and shapes Hotwire renders. React does not use this controller.",
+          borderline: true
+        ),
+        "app/controllers/hotwire/canvas/shapes_controller.rb" => entry(
+          sha256: "8e9747813a0b41ef754662881af88cb34fa69fcd59db447e0e4a999be44c5cce",
+          react: exclude,
+          hotwire: include_all,
+          reason: "Persists a Hotwire save and returns save headers. React does not call it.",
+          borderline: true
+        ),
+        "app/controllers/react/canvas_controller.rb" => entry(
+          sha256: "2470599a04bca23fbf4eeee04f8ddaee95dad6fd14a3d77081ad16428ccf7e79",
+          react: exclude,
+          hotwire: exclude,
+          reason: "Route target. The action does not build a payload."
+        ),
+        "app/controllers/test/canvas_controller.rb" => entry(
+          sha256: "427fd642183062f36b5c5c41bbf556b47c2d9502f3716220b8ee6ea5300d18bd",
+          react: exclude,
+          hotwire: exclude,
+          reason: "Test-only reset controller."
+        ),
+        "app/javascript/canvas.js" => entry(
+          sha256: "6c774a1f442ccd034ea028546c90c8b7a51012f4b461fd7945749488b2ecac5d",
+          react: exclude,
+          hotwire: exclude,
+          reason: "Stimulus registration boot."
+        ),
+        "app/javascript/controllers/canvas/camera_controller.js" => entry(
+          sha256: "598e903e6fd65816707919d8ddb674e28c51cfcb4cb1b660bc401705be20265c",
+          react: exclude,
+          hotwire: except(91, 97, 101, 102, 103, 104),
+          reason: "Holds Hotwire camera and pan gesture state. Excluded lines only apply the CSS transform or the panning class. React does not run it.",
+          borderline: true
+        ),
+        "app/javascript/controllers/canvas/document_session.js" => entry(
+          sha256: "55cc21901345018439cef466041cd5ee351e2460f41bcd41ae62f285a7d6c579",
+          react: exclude,
+          hotwire: include_all,
+          reason: "Holds Hotwire pending saves, undo/redo, and rollback. React does not run it."
+        ),
+        "app/javascript/controllers/canvas/document_session.test.js" => entry(
+          sha256: "8456ce49ae62b58d1665873fe636116e3e07e779d18ab96693ecfa25a5c4868a",
+          react: exclude,
+          hotwire: exclude,
+          reason: "Test."
+        ),
+        "app/javascript/controllers/canvas/geometry.js" => entry(
+          sha256: "bdc78dd59ab088bf245af1e18d34b1d57775e8018af32249eb9d88e949870bad",
+          react: exclude,
+          hotwire: include_all,
+          reason: "Derives Hotwire shape geometry, resize, and marquee hits. React does not run it."
+        ),
+        "app/javascript/controllers/canvas/layers_controller.js" => entry(
+          sha256: "8828dff8a3b5457b571d91fcfd0ad6e04b0f3eec0d75165b61384d3eb6f476b8",
+          react: exclude,
+          hotwire: except(26),
+          reason: "Syncs Hotwire layer rows with selection and document order. Excluded line only paints the selected attribute. React excludes LayersPanel markup entirely.",
+          borderline: true
+        ),
+        "app/javascript/controllers/canvas/properties_controller.js" => entry(
+          sha256: "e4489c843dbe53fd6eb38d6f0f6cac52ef09e12677e1fd459330c085d67be5de",
+          react: exclude,
+          hotwire: include_all,
+          reason: "Holds Hotwire property draft state and commits edits into the selection controller. React does not run it.",
+          borderline: true
+        ),
+        "app/javascript/controllers/canvas/selection_controller.js" => entry(
+          sha256: "e77c2f27ed220c266e22ce9d0bf01d26642c1ba628c742a772fc0685d9a15641",
+          react: exclude,
+          hotwire: except(836, 837, 838, 839, 840, 841, 842, 843, 844, 845, 846, 854, 855, 856, 857, 858, 859, 860, 861, 862, 863, 864, 865, 866, 868, 869, 870, 871, 872, 873, 874, 875, 876, 877, 878, 879, 880, 881, 882, 883, 884, 885, 887, 888, 889, 890, 891, 892, 893, 894, 895, 897, 898, 899, 900, 901, 902, 903, 904, 905, 906, 907, 908, 910, 911, 912, 913, 914, 915, 916),
+          reason: "Holds Hotwire selection, gestures, pending saves wiring, and undo. Excluded lines only paint selection attributes, handles, or the marquee box. React does not run it.",
+          borderline: true
+        ),
+        "app/javascript/controllers/canvas/tools_controller.js" => entry(
+          sha256: "d8368dd0eb0eb950f704f8fc5170184c6b0058b5af3f1d2989ac0b891d6fa989",
+          react: exclude,
+          hotwire: except(29),
+          reason: "Holds Hotwire current tool state. Excluded line only toggles the active toolbar class. React excludes Toolbar markup.",
+          borderline: true
+        ),
+        "app/models/canvas.rb" => entry(
+          sha256: "5e67ec6d0ffd8999fb52107ddc8f3542d40923a745c6984925a41016c76d352b",
+          react: exclude,
+          hotwire: exclude,
+          reason: "Empty namespace module."
+        ),
+        "app/models/canvas/document.rb" => entry(
+          sha256: "241fb61ebe35287fbcd5a8f26ee27ea18890793369e88213313d6105ee65062e",
+          react: lines(2, 4, 5, 6, 7, 8, 9, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25),
+          hotwire: lines(2, 4, 5, 6, 7, 8, 9),
+          reason: "The shapes association order is the z-order both UIs read. as_api_json builds the JSON payload React uses. Validations are excluded. Hotwire does not use as_api_json.",
+          borderline: true
+        ),
+        "app/models/canvas/seed.rb" => entry(
+          sha256: "13edcbdb021685f543183c2b8a544101d7831aa363d7c9cea9914c009982213f",
+          react: exclude,
+          hotwire: exclude,
+          reason: "Seed data."
+        ),
+        "app/models/canvas/shape.rb" => entry(
+          sha256: "d3a436db94a76fa9801e48fd299d67aa9598a90d8f626175f17e48a1bdbdc59c",
+          react: lines(16, 17, 18, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32),
+          hotwire: lines(16, 17, 18),
+          reason: "text_shape? gates geometry rules both UIs rely on. as_api_json builds the JSON shape payload React uses. Validations are excluded. Hotwire does not use as_api_json.",
+          borderline: true
+        ),
+        "app/models/canvas/update_shapes.rb" => entry(
+          sha256: "b21189da5f225fa395e85ec1ec063ca6ad9d186e35bdb74a99083c44b64e118f",
+          react: include_all,
+          hotwire: include_all,
+          reason: "Computes and persists shape geometry, deletes, and save sequencing."
+        ),
+        "app/views/hotwire/canvas/documents/_layer_row.html.erb" => entry(
+          sha256: "a55cc3cadc8b4832fd39a6b7caaf7f9b46f109c0199779d57783978f08ca9fa1",
+          react: exclude,
+          hotwire: exclude,
+          reason: "Layer row markup."
+        ),
+        "app/views/hotwire/canvas/documents/_shape.html.erb" => entry(
+          sha256: "ecb800eb9742950135d56dfb5457f9ca52e5c03af48151012add61607eb3892a",
+          react: exclude,
+          hotwire: exclude,
+          reason: "Shape markup."
+        ),
+        "app/views/hotwire/canvas/documents/show.html.erb" => entry(
+          sha256: "92192add2619d4e5fc8ab437615fe1fb4314f264843bdb63fe86bf0cf9f13b32",
+          react: exclude,
+          hotwire: lines(12, 13, 14),
+          reason: "Passes save URL, save_seq, and save_epoch into the selection controller. Surrounding markup is not counted. React does not render this view.",
+          borderline: true
+        ),
+        "app/views/layouts/hotwire/canvas.html.erb" => entry(
+          sha256: "21efa73418274797310bdc6e7cfef0ab392f090fe36c3db51a2e5bf591d60069",
+          react: exclude,
+          hotwire: exclude,
+          reason: "Layout markup and asset tags."
+        ),
+        "app/views/react/canvas/show.html.erb" => entry(
+          sha256: "4c4bc98bbbbc199ef7e7a518757ef1effa7fde48db2947e5a67dd8272d143cee",
+          react: exclude,
+          hotwire: exclude,
+          reason: "Render mount."
+        ),
+        "frontend/canvas/CanvasPage.tsx" => entry(
+          sha256: "e5d11a2a7c6ffe1b296ea7c7bfde195c36dfefdefa2f6eaf12f0bec4ae2ed6dd",
+          react: except(
+            276, 277, 278, 279, 280, 285, 286, 287, 288, 289, 290, 291, 292, 293, 294, 295, 296, 297, 298, 299,
+            300, 301, 302, 303, 304, 305, 306, 307, 308, 309, 310, 311, 312, 313, 314, 315, 316, 317, 318, 319, 320,
+            321, 322, 323, 324, 325, 326, 327, 328, 329, 330, 331, 332, 333, 334, 335
+          ),
+          hotwire: exclude,
+          reason: "Holds React load, save, tool, and selection wiring, and syncs viewport commits into save state. JSX and the load-error markup are excluded. Hotwire does not run it.",
+          borderline: true
+        ),
+        "frontend/canvas/CanvasViewport.tsx" => entry(
+          sha256: "f92174c3a8d1a4931df15d83716c6fdee0a8d8754a3c909fddde70c5c31a3932",
+          react: except(
+            634, 635, 636, 637, 638, 639, 640, 641, 642, 644, 645, 646, 647, 648, 649, 651, 652, 653, 654, 655, 656,
+            657, 658, 659, 660, 661, 662, 663, 664, 665, 666, 667, 668, 669, 670, 671, 672, 673, 674, 675, 676, 677, 678,
+            679, 680, 681, 682, 683, 684, 685, 686, 687, 688, 689, 690, 691, 692, 693, 694, 695, 696, 697, 698, 699, 700,
+            701, 702, 703, 704, 705, 706, 707
+          ),
+          hotwire: exclude,
+          reason: "Holds React camera, selection, and in-progress gesture state. Excluded lines only derive marquee, create-preview, and handle geometry for paint, or JSX render markup. ShapeNode stays exclude. Hotwire does not run it.",
+          borderline: true
+        ),
+        "frontend/canvas/LayersPanel.tsx" => entry(
+          sha256: "3ecd1a6e02b1dda9c6bf289aaedb68cdbd1f3080a8ce6c71f58d8e8555301bbb",
+          react: exclude,
+          hotwire: exclude,
+          reason: "Render markup for layer rows. Derived order lives in documentOps.",
+          borderline: true
+        ),
+        "frontend/canvas/PropertiesPanel.tsx" => entry(
+          sha256: "719f6eecb8b6c09ff97e26ab1741dfc522345b286a243898a00a68d2e7d81221",
+          react: except(
+            94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116,
+            117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127
+          ),
+          hotwire: exclude,
+          reason: "Holds React property draft and editing state and commits into document ops. JSX field markup is excluded. Hotwire does not run it.",
+          borderline: true
+        ),
+        "frontend/canvas/ResizeHandles.tsx" => entry(
+          sha256: "c0c508d62fa9b86780a3d48d5ee45225be465123b69b7913af0538ec4d5d07c1",
+          react: exclude,
+          hotwire: exclude,
+          reason: "Resize handle markup."
+        ),
+        "frontend/canvas/ShapeNode.tsx" => entry(
+          sha256: "d2a3c9c01c1253c6b047500ffdd7240d50501179972cf04a77f4685403c4fed2",
+          react: exclude,
+          hotwire: exclude,
+          reason: "Shape render markup."
+        ),
+        "frontend/canvas/Toolbar.tsx" => entry(
+          sha256: "c0d9e163840e97fe32b4568e88bedafc47022424386306920ac1251d4c47d837",
+          react: exclude,
+          hotwire: exclude,
+          reason: "Toolbar markup and click wiring."
+        ),
+        "frontend/canvas/api.test.ts" => entry(
+          sha256: "eb408e61378f6e5a5534a75ecf89f2943d6b727624f1a84eb0f437dc788b014e",
+          react: exclude,
+          hotwire: exclude,
+          reason: "Test."
+        ),
+        "frontend/canvas/api.ts" => entry(
+          sha256: "7bc2c257778c9714616cf463897676a04462ade20de7e40919e7c307e0e56c95",
+          react: include_all,
+          hotwire: exclude,
+          reason: "Parses the JSON document, fetches it, and posts shape saves. Hotwire does not run it.",
+          borderline: true
+        ),
+        "frontend/canvas/camera.test.ts" => entry(
+          sha256: "66acde34c39647d568e0bfa1d8bb435ba05e306b73cf81696f90cc55877d222f",
+          react: exclude,
+          hotwire: exclude,
+          reason: "Test."
+        ),
+        "frontend/canvas/camera.ts" => entry(
+          sha256: "969c0f9e43eb1d5e15667526041ec2477c9532725d8116341d24f9baedd5e07f",
+          react: include_all,
+          hotwire: exclude,
+          reason: "Holds and derives React camera pan and zoom. Hotwire does not run it."
+        ),
+        "frontend/canvas/canvas.css" => entry(
+          sha256: "a27ba58a7f633d9e11e8035ae6374e4f98abaf57393199de516db1c7027c2a8c",
+          react: exclude,
+          hotwire: exclude,
+          reason: "CSS."
+        ),
+        "frontend/canvas/canvas.tsx" => entry(
+          sha256: "a3d0f25339b12b4123e457f275e8df3aa04c57b37052ce828dfd3d1a57ea53b3",
+          react: exclude,
+          hotwire: exclude,
+          reason: "Render mount."
+        ),
+        "frontend/canvas/documentOps.test.ts" => entry(
+          sha256: "a996871ac218c6c92fe7ff5d6cdb37c3c9bd628d796af40d720555b528552649",
+          react: exclude,
+          hotwire: exclude,
+          reason: "Test."
+        ),
+        "frontend/canvas/documentOps.ts" => entry(
+          sha256: "cacb835c48025e09670ca3cf12446b6b900a396b7aa18489828466b4e39ca472",
+          react: include_all,
+          hotwire: exclude,
+          reason: "Derives z-order, duplicate, delete, create, and property edits. Hotwire does not run it."
+        ),
+        "frontend/canvas/geometry.test.ts" => entry(
+          sha256: "3442639ff34ebb7f09203158aa93e163335aaf1429cf196581696097797fc384",
+          react: exclude,
+          hotwire: exclude,
+          reason: "Test."
+        ),
+        "frontend/canvas/geometry.ts" => entry(
+          sha256: "e98180901c35ebc96dfdb3fcb7e3230d1a85a1c37e57aa8dd370bed027949d1b",
+          react: include_all,
+          hotwire: exclude,
+          reason: "Derives move, resize, and nudge geometry and in-progress gesture overlays. Hotwire does not run it."
+        ),
+        "frontend/canvas/render.test.ts" => entry(
+          sha256: "4104ba857e16401a70b1bbb9208d2882fc54f071b0a7d77f3a9ab388fa6d7b42",
+          react: exclude,
+          hotwire: exclude,
+          reason: "Test."
+        ),
+        "frontend/canvas/saveState.test.ts" => entry(
+          sha256: "a1cf915c348d4dda23f19de2cec92996201510e84365f96678bbf7f681c4b5f8",
+          react: exclude,
+          hotwire: exclude,
+          reason: "Test."
+        ),
+        "frontend/canvas/saveState.ts" => entry(
+          sha256: "d43c035ed842de038e6cf1411df818b121b3a4eda6aaf29ddd16761702164991",
+          react: include_all,
+          hotwire: exclude,
+          reason: "Holds React pending saves, undo/redo, rollback, and visible document derivation. Hotwire does not run it."
+        ),
+        "frontend/canvas/selection.test.ts" => entry(
+          sha256: "39a088f940eb8cd672550c2148b317108c0372d689014eaa74fde917880d1a11",
+          react: exclude,
+          hotwire: exclude,
+          reason: "Test."
+        ),
+        "frontend/canvas/selection.ts" => entry(
+          sha256: "4b1b7ac56376683595815dbbdd82fc800a0bfcfd1251d98ef95f3b6018acc572",
+          react: include_all,
+          hotwire: exclude,
+          reason: "Holds and derives React selection and marquee hits. Hotwire does not run it."
+        ),
+        "frontend/canvas/types.ts" => entry(
+          sha256: "37ed6eddd06211edd9ffc32f0010304cde428f4d57dcc56b9ad76e0cef3a4f24",
+          react: exclude,
+          hotwire: exclude,
+          reason: "Type declarations. They do not hold, derive, or sync state.",
+          borderline: true
         )
       }
     end
