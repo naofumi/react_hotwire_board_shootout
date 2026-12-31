@@ -19,7 +19,7 @@ module Scorecard
           "npx", "playwright", "test", SPEC, "--project=#{app}", "--reporter=json"
         )
         payload = Suite.parse_json(stdout, stderr)
-        found = Suite.scenarios(payload, app, file_filter: /e2e\/canvas\//)
+        found = Suite.scenarios(payload, app, file_filter: /(^|\/)canvas\/canvas\.spec\.ts\z/)
         Suite.scenario_rows(found, ids: expected_ids) + [
           Report::Row.new(key: "playwright_exit", value: status.exitstatus, measured: true),
           Report::Row.new(key: "pass_rule", value: PASS_RULE, measured: false)

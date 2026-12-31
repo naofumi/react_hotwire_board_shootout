@@ -93,7 +93,7 @@ class ScorecardSuiteTest < ActiveSupport::TestCase
     payload = {
       "suites" => [
         {
-          "file" => "e2e/board.spec.ts",
+          "file" => "board.spec.ts",
           "specs" => [
             {
               "title" => "5. keyboard-move one card to the next column and keep focus",
@@ -107,7 +107,7 @@ class ScorecardSuiteTest < ActiveSupport::TestCase
           ]
         },
         {
-          "file" => "e2e/canvas/canvas.spec.ts",
+          "file" => "canvas/canvas.spec.ts",
           "specs" => [
             {
               "title" => "5. drag one shape and many shapes; relative offsets and persistence",
@@ -123,8 +123,8 @@ class ScorecardSuiteTest < ActiveSupport::TestCase
       ]
     }
 
-    board = Scorecard::Suite.scenarios(payload, "react", file_filter: /e2e\/board\.spec\.ts\z/)
-    canvas = Scorecard::Suite.scenarios(payload, "react", file_filter: /e2e\/canvas\//)
+    board = Scorecard::Suite.scenarios(payload, "react", file_filter: /(^|\/)board\.spec\.ts\z/)
+    canvas = Scorecard::Suite.scenarios(payload, "react", file_filter: /(^|\/)canvas\//)
 
     assert_equal "pass", board["5"]
     assert_equal "fail", canvas["5"]

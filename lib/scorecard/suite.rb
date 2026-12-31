@@ -17,7 +17,7 @@ module Scorecard
           "npx", "playwright", "test", "e2e/board.spec.ts", "--project=#{app}", "--reporter=json"
         )
         payload = parse_json(stdout, stderr)
-        found = scenarios(payload, app, file_filter: /e2e\/board\.spec\.ts\z/)
+        found = scenarios(payload, app, file_filter: /(^|\/)board\.spec\.ts\z/)
         scenario_rows(found) + [
           Report::Row.new(key: "playwright_exit", value: status.exitstatus, measured: true),
           Report::Row.new(key: "pass_rule", value: PASS_RULE, measured: false)
