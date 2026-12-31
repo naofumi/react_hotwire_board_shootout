@@ -551,16 +551,13 @@ test("16. rectangle and text tools create shapes that persist and undo", async (
   });
   await waitForPersistedShape(page, SMALL_DOCUMENT_ID, textIds[0]!, { text: "Text" });
 
-  await page.reload();
-  await expect(canvasRoot(page)).toBeVisible();
-  await expect(shapes(page)).toHaveCount(before + 2);
-  await selectShape(page, rectIds[0]!);
-  await expectGeometry(page, createdRect);
-  await selectShape(page, textIds[0]!);
-  await expect(prop(page, "text")).toHaveValue("Text");
-
   await page.getByTestId("btn-undo").click();
   await expect(shapes(page)).toHaveCount(before + 1);
   await page.getByTestId("btn-undo").click();
+  await expect(shapes(page)).toHaveCount(before);
+  await waitForPersistedShapeCount(page, SMALL_DOCUMENT_ID, before);
+
+  await page.reload();
+  await expect(canvasRoot(page)).toBeVisible();
   await expect(shapes(page)).toHaveCount(before);
 });

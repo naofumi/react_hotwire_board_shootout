@@ -100,9 +100,20 @@ function isMutating(request: Request): boolean {
   return method !== "GET" && method !== "HEAD" && method !== "OPTIONS";
 }
 
+const FORCE_SAVE_ERROR_TIMEOUT_MS = 5_000;
+
+export type ForceSaveErrorHandle = {
+  whenForced: Promise<void>;
+  disarm: () => Promise<void>;
+};
+
 // Inject X-Force-Error: save on the next mutating request.
-export async function forceNextSaveError(page: Page): Promise<() => Promise<void>> {
+export async function forceNextSaveError(page: Page): Promise<ForceSaveErrorHandle> {
   let pending = true;
+  let resolveForced!: () => void;
+  const whenForced = new Promise<void>((resolve) => {
+    resolveForced = resolve;
+  });
 
   const handler = async (route: Route) => {
     const request = route.request();
@@ -113,6 +124,7 @@ export async function forceNextSaveError(page: Page): Promise<() => Promise<void
         "x-force-error": "save",
       };
       await route.continue({ headers });
+      resolveForced();
       return;
     }
     await route.continue();
@@ -120,8 +132,11 @@ export async function forceNextSaveError(page: Page): Promise<() => Promise<void
 
   await page.route("**/*", handler);
 
-  return async () => {
-    await page.unroute("**/*", handler);
+  return {
+    whenForced,
+    disarm: async () => {
+      await page.unroute("**/*", handler);
+    },
   };
 }
 
@@ -129,10 +144,24 @@ export async function withForceSaveError(
   page: Page,
   action: () => Promise<void>,
 ): Promise<void> {
-  const disarm = await forceNextSaveError(page);
+  const { disarm, whenForced } = await forceNextSaveError(page);
+  let timer: ReturnType<typeof setTimeout> | undefined;
   try {
     await action();
+    await Promise.race([
+      whenForced,
+      new Promise<never>((_, reject) => {
+        timer = setTimeout(() => {
+          reject(
+            new Error(
+              `withForceSaveError: no mutating request received within ${FORCE_SAVE_ERROR_TIMEOUT_MS}ms`,
+            ),
+          );
+        }, FORCE_SAVE_ERROR_TIMEOUT_MS);
+      }),
+    ]);
   } finally {
+    if (timer !== undefined) clearTimeout(timer);
     await disarm();
   }
 }
