@@ -1,6 +1,5 @@
 <%
   attrs = {
-    "data-testid" => "shape",
     "data-shape-id" => shape.id.to_s,
     "data-shape-type" => shape.shape_type,
     "data-selected" => "false",
@@ -8,6 +7,7 @@
     "data-y" => shape.y,
     "data-z-index" => shape.z_index
   }
+  attrs["data-testid"] = "shape" unless local_assigns[:template]
   attrs["data-width"] = shape.width unless shape.width.nil?
   attrs["data-height"] = shape.height unless shape.height.nil?
   attrs["data-text"] = shape.text unless shape.text.nil?

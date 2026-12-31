@@ -11,14 +11,19 @@ class Canvas::HotwirePageTest < ActionDispatch::IntegrationTest
     get "/hotwire/canvas/#{@small.id}"
 
     assert_response :success
-    assert_select "[data-testid=canvas-root][data-controller=?]", "canvas--camera canvas--selection"
+    assert_select "[data-testid=canvas-root][data-controller=?]",
+      "canvas--camera canvas--selection canvas--tools canvas--layers canvas--properties"
+    assert_select "svg.canvas-templates [data-shape-type=rectangle]", 1
+    assert_select "svg.canvas-templates [data-shape-type=ellipse]", 1
+    assert_select "svg.canvas-templates [data-shape-type=text]", 1
+    assert_select "template [data-testid=layer-row]", 1
     assert_select "[data-testid=canvas-viewport]"
     assert_select "[data-testid=canvas-scene]", 1
     assert_select "[data-testid=selection-box][pointer-events=none][hidden]", 1
     assert_select "[data-testid=resize-handle]", 8
-    assert_select "[data-testid=shape]", 200
+    assert_select "[data-testid=canvas-scene] [data-testid=shape]", 200
     assert_select "[data-testid=layers-panel]"
-    assert_select "[data-testid=layer-row]", 200
+    assert_select "[data-testid=layers-panel] [data-testid=layer-row]", 200
     assert_select "[data-testid=properties-panel]"
     assert_select "[data-testid=prop-x]"
     assert_select "[data-testid=prop-y]"
@@ -46,8 +51,8 @@ class Canvas::HotwirePageTest < ActionDispatch::IntegrationTest
     get "/hotwire/canvas/#{@stress.id}"
 
     assert_response :success
-    assert_select "[data-testid=shape]", 2_000
-    assert_select "[data-testid=layer-row]", 2_000
+    assert_select "[data-testid=canvas-scene] [data-testid=shape]", 2_000
+    assert_select "[data-testid=layers-panel] [data-testid=layer-row]", 2_000
   end
 
   test "GET /hotwire/canvas/:id returns not found for a missing document" do
@@ -65,6 +70,9 @@ class Canvas::HotwirePageTest < ActionDispatch::IntegrationTest
     assert_includes modulepreloads(response.body), matching_asset(response.body, "canvas")
     assert_includes modulepreloads(response.body), matching_asset(response.body, "controllers/canvas/camera_controller")
     assert_includes modulepreloads(response.body), matching_asset(response.body, "controllers/canvas/selection_controller")
+    assert_includes modulepreloads(response.body), matching_asset(response.body, "controllers/canvas/tools_controller")
+    assert_includes modulepreloads(response.body), matching_asset(response.body, "controllers/canvas/layers_controller")
+    assert_includes modulepreloads(response.body), matching_asset(response.body, "controllers/canvas/properties_controller")
     assert_includes modulepreloads(response.body), matching_asset(response.body, "controllers/canvas/geometry")
     assert_not_includes modulepreloads(response.body), matching_asset(response.body, "controllers/board_controller")
     assert_no_match %r{href="/assets/hotwire[^_]}, response.body
@@ -82,6 +90,9 @@ class Canvas::HotwirePageTest < ActionDispatch::IntegrationTest
     assert_not_includes modulepreloads(response.body), matching_asset(response.body, "canvas")
     assert_not_includes modulepreloads(response.body), matching_asset(response.body, "controllers/canvas/camera_controller")
     assert_not_includes modulepreloads(response.body), matching_asset(response.body, "controllers/canvas/selection_controller")
+    assert_not_includes modulepreloads(response.body), matching_asset(response.body, "controllers/canvas/tools_controller")
+    assert_not_includes modulepreloads(response.body), matching_asset(response.body, "controllers/canvas/layers_controller")
+    assert_not_includes modulepreloads(response.body), matching_asset(response.body, "controllers/canvas/properties_controller")
     assert_not_includes modulepreloads(response.body), matching_asset(response.body, "controllers/canvas/geometry")
     assert_select "main[data-controller=?]", "board"
   end

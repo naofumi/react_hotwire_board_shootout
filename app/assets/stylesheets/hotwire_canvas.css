@@ -248,3 +248,11 @@ body {
 .canvas-resize-handle[data-handle="sw"] {
   cursor: nesw-resize;
 }
+
+.canvas-templates {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}

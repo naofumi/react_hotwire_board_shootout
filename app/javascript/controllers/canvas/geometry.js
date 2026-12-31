@@ -119,6 +119,46 @@ export function handleSize(zoom) {
   return HANDLE_SCREEN_PX / Math.max(zoom, 0.0001)
 }
 
+export function normalizeRect(x1, y1, x2, y2) {
+  const x = Math.min(x1, x2)
+  const y = Math.min(y1, y2)
+  return {
+    x,
+    y,
+    width: Math.abs(x2 - x1),
+    height: Math.abs(y2 - y1)
+  }
+}
+
+export function rectsIntersect(a, b) {
+  return (
+    a.x < b.x + b.width &&
+    a.x + a.width > b.x &&
+    a.y < b.y + b.height &&
+    a.y + a.height > b.y
+  )
+}
+
+export function shapeBounds(el) {
+  try {
+    const box = el.getBBox()
+    if (!Number.isFinite(box.width) || !Number.isFinite(box.height)) return null
+    if (box.width <= 0 && box.height <= 0) return null
+    return { x: box.x, y: box.y, width: box.width, height: box.height }
+  } catch (_) {
+    return null
+  }
+}
+
+export function commonValue(values) {
+  if (values.length === 0) return ""
+  const first = values[0]
+  for (let i = 1; i < values.length; i += 1) {
+    if (values[i] !== first) return ""
+  }
+  return String(first)
+}
+
 export function handlePosition(bounds, handle, size) {
   const midX = bounds.x + bounds.width / 2
   const midY = bounds.y + bounds.height / 2

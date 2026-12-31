@@ -5,7 +5,10 @@ import {
   geometryAfterResize,
   handlePosition,
   handleSize,
+  normalizeRect,
   readShapeGeometry,
+  rectsIntersect,
+  shapeBounds,
   translateGeometry
 } from "controllers/canvas/geometry"
 
@@ -22,36 +25,25 @@ export default class extends Controller {
     "selectionBox",
     "handles",
     "handle",
-    "layersPanel",
-    "layersList",
-    "layerRow",
-    "propertiesPanel",
-    "propX",
-    "propY",
-    "propWidth",
-    "propHeight",
-    "propText",
-    "tool"
+    "rectangleShapeTemplate",
+    "ellipseShapeTemplate",
+    "textShapeTemplate"
   ]
 
-  static values = { tool: { type: String, default: "select" } }
+  static outlets = ["canvas--tools", "canvas--layers", "canvas--properties"]
 
   connect() {
     this.selectedIds = new Set()
     this.gesture = null
     this.raf = null
     this.handleBounds = null
-    this.propDraft = null
     this.nextShapeId = null
-    this.layerRowMap = new Map()
 
     this.onKeyDown = (event) => this.keyDown(event)
     this.onCamera = () => this.paintHandles()
     window.addEventListener("keydown", this.onKeyDown)
     this.element.addEventListener("canvas:camera", this.onCamera)
     this.hideSelectionBox()
-    this.indexLayerRows()
-    this.syncToolButtons()
     this.paint()
   }
 
@@ -62,23 +54,31 @@ export default class extends Controller {
     this.endGesture()
   }
 
-  selectTool(event) {
-    const button = event.currentTarget
-    const tool = button.dataset.tool
-    if (!tool) return
-    this.setTool(tool)
+  currentTool() {
+    if (this.hasCanvasToolsOutlet) return this.canvasToolsOutlet.tool
+    return "select"
   }
 
   setTool(tool) {
-    this.toolValue = tool
-    this.syncToolButtons()
+    if (this.hasCanvasToolsOutlet) this.canvasToolsOutlet.setTool(tool)
   }
 
-  syncToolButtons() {
-    if (!this.hasToolTarget) return
-    for (const button of this.toolTargets) {
-      button.classList.toggle("is-active", button.dataset.tool === this.toolValue)
+  selectedElements() {
+    return [...this.selectedIds].map((id) => this.shapeElement(id)).filter(Boolean)
+  }
+
+  focusViewport() {
+    this.viewportTarget.focus()
+  }
+
+  selectFromLayer(shapeId, shift) {
+    if (shift) {
+      if (this.selectedIds.has(shapeId)) this.selectedIds.delete(shapeId)
+      else this.selectedIds.add(shapeId)
+    } else {
+      this.selectedIds = new Set([shapeId])
     }
+    this.paint()
   }
 
   pointerDown(event) {
@@ -87,17 +87,18 @@ export default class extends Controller {
 
     const handle = this.handleFromEvent(event)
     const point = { x: event.clientX, y: event.clientY }
+    const tool = this.currentTool()
 
-    if (this.toolValue === "text") {
+    if (tool === "text") {
       if (handle) return
       event.preventDefault()
       this.createTextAt(point)
       return
     }
 
-    if (this.toolValue === "rectangle" || this.toolValue === "ellipse") {
+    if (tool === "rectangle" || tool === "ellipse") {
       if (handle) return
-      this.beginCreate(this.toolValue, event.pointerId, point)
+      this.beginCreate(tool, event.pointerId, point)
       this.viewportTarget.setPointerCapture(event.pointerId)
       return
     }
@@ -132,7 +133,6 @@ export default class extends Controller {
 
   pointerMove(event) {
     if (!this.gesture || this.gesture.pointerId !== event.pointerId) return
-
     this.gesture.currentX = event.clientX
     this.gesture.currentY = event.clientY
     this.scheduleFlush()
@@ -152,26 +152,20 @@ export default class extends Controller {
       this.commitCreate(gesture)
       return
     }
-
     if (gesture.kind === "marquee") {
       this.commitMarquee(gesture)
       return
     }
-
     if (gesture.kind === "shape" || gesture.kind === "move") {
       if (!gesture.moved) this.commitShapeClick(gesture)
       else this.commitTransform(gesture)
       return
     }
-
-    if (gesture.kind === "resize") {
-      if (gesture.moved) this.commitTransform(gesture)
-    }
+    if (gesture.kind === "resize" && gesture.moved) this.commitTransform(gesture)
   }
 
   keyDown(event) {
-    if (this.propDraft && this.isPropField(event.target)) return
-
+    if (this.isPropField(event.target)) return
     if (this.handleShortcut(event)) return
     if (this.nudgeFromKey(event)) return
     if (event.key !== "Escape") return
@@ -224,32 +218,28 @@ export default class extends Controller {
       this.duplicate()
       return true
     }
-
     if (meta && event.key === "]") {
       event.preventDefault()
       this.bringForward()
       return true
     }
-
     if (meta && event.key === "[") {
       event.preventDefault()
       this.sendBackward()
       return true
     }
-
     if (event.key === "Delete" || event.key === "Backspace") {
       event.preventDefault()
       this.deleteSelection()
       return true
     }
-
     return false
   }
 
   beginCreate(type, pointerId, point) {
     const doc = this.screenToDoc(point.x, point.y)
     const start = { x: Math.round(doc.x), y: Math.round(doc.y) }
-    const el = this.buildShapeElement({
+    const el = this.cloneShapeElement({
       id: this.allocateShapeId(),
       type,
       x: start.x,
@@ -274,7 +264,7 @@ export default class extends Controller {
 
   createTextAt(point) {
     const doc = this.screenToDoc(point.x, point.y)
-    const el = this.buildShapeElement({
+    const el = this.cloneShapeElement({
       id: this.allocateShapeId(),
       type: "text",
       x: Math.round(doc.x),
@@ -286,8 +276,9 @@ export default class extends Controller {
     this.setTool("select")
     this.paint()
     this.commitDocumentChange("create")
-    // Viewport click steals focus after pointerdown; focus prop-text after the click settles.
-    setTimeout(() => this.focusPropText(), 0)
+    setTimeout(() => {
+      if (this.hasCanvasPropertiesOutlet) this.canvasPropertiesOutlet.focusText()
+    }, 0)
   }
 
   beginShapePointer(shape, pointerId, point, shift) {
@@ -298,7 +289,6 @@ export default class extends Controller {
       this.paint()
     }
 
-    const targets = this.snapshotSelection()
     this.gesture = {
       kind: "shape",
       pointerId,
@@ -309,17 +299,15 @@ export default class extends Controller {
       currentY: point.y,
       shift,
       moved: false,
-      targets
+      targets: this.snapshotSelection()
     }
   }
 
   beginResize(handleEl, pointerId, point) {
     if (this.selectedIds.size !== 1) return
-
     const shapeId = [...this.selectedIds][0]
     const el = this.shapeElement(shapeId)
     if (!el) return
-
     const origin = readShapeGeometry(el)
     this.gesture = {
       kind: "resize",
@@ -357,23 +345,19 @@ export default class extends Controller {
       this.applyCreate(gesture)
       return
     }
-
     if (gesture.kind === "marquee") {
       this.showSelectionBox(gesture.startX, gesture.startY, gesture.currentX, gesture.currentY)
       return
     }
-
     if (gesture.kind === "shape" || gesture.kind === "move") {
       const dist = Math.hypot(gesture.currentX - gesture.startX, gesture.currentY - gesture.startY)
       if (!gesture.moved && dist < MOVE_THRESHOLD_PX) return
       if (gesture.shift && !this.selectedIds.has(gesture.shapeId)) return
-
       gesture.moved = true
       gesture.kind = "move"
       this.applyMove(gesture)
       return
     }
-
     if (gesture.kind === "resize") {
       const dist = Math.hypot(gesture.currentX - gesture.startX, gesture.currentY - gesture.startY)
       if (!gesture.moved && dist < MOVE_THRESHOLD_PX) return
@@ -385,29 +369,28 @@ export default class extends Controller {
   applyCreate(gesture) {
     const a = this.screenToDoc(gesture.startX, gesture.startY)
     const b = this.screenToDoc(gesture.currentX, gesture.currentY)
-    const x = Math.round(Math.min(a.x, b.x))
-    const y = Math.round(Math.min(a.y, b.y))
-    const width = Math.max(MIN_SIZE, Math.round(Math.abs(b.x - a.x)))
-    const height = Math.max(MIN_SIZE, Math.round(Math.abs(b.y - a.y)))
-    applyShapeGeometry(gesture.el, { type: gesture.type, x, y, width, height })
+    applyShapeGeometry(gesture.el, {
+      type: gesture.type,
+      x: Math.round(Math.min(a.x, b.x)),
+      y: Math.round(Math.min(a.y, b.y)),
+      width: Math.max(MIN_SIZE, Math.round(Math.abs(b.x - a.x))),
+      height: Math.max(MIN_SIZE, Math.round(Math.abs(b.y - a.y)))
+    })
   }
 
   applyMove(gesture) {
     const zoom = this.camera().zoom
     const dx = (gesture.currentX - gesture.startX) / zoom
     const dy = (gesture.currentY - gesture.startY) / zoom
-
     for (const target of gesture.targets) {
       applyShapeGeometry(target.el, translateGeometry(target.origin, dx, dy))
     }
-
     this.syncHandlesAfterTransform()
   }
 
   applyResize(gesture) {
     const target = gesture.targets[0]
     if (!target) return
-
     const doc = this.screenToDoc(gesture.currentX, gesture.currentY)
     const result = geometryAfterResize(target.origin, gesture.handle, doc.x, doc.y)
     applyShapeGeometry(target.el, result.geometry)
@@ -465,7 +448,7 @@ export default class extends Controller {
   commitTransform(_gesture) {
     this.roundSelectionGeometry()
     this.paintHandles()
-    this.syncPropertiesFromSelection()
+    this.syncProperties()
     this.commitDocumentChange("transform")
   }
 
@@ -474,11 +457,8 @@ export default class extends Controller {
     if (drag > CLICK_THRESHOLD_PX * 4) return
 
     if (gesture.shift) {
-      if (this.selectedIds.has(gesture.shapeId)) {
-        this.selectedIds.delete(gesture.shapeId)
-      } else {
-        this.selectedIds.add(gesture.shapeId)
-      }
+      if (this.selectedIds.has(gesture.shapeId)) this.selectedIds.delete(gesture.shapeId)
+      else this.selectedIds.add(gesture.shapeId)
     } else {
       this.selectedIds = new Set([gesture.shapeId])
     }
@@ -487,7 +467,6 @@ export default class extends Controller {
 
   commitMarquee(gesture) {
     const drag = Math.hypot(gesture.currentX - gesture.startX, gesture.currentY - gesture.startY)
-
     if (drag < CLICK_THRESHOLD_PX) {
       if (!gesture.shift) this.selectedIds = new Set()
       this.paint()
@@ -530,23 +509,9 @@ export default class extends Controller {
       applyShapeGeometry(el, translateGeometry(readShapeGeometry(el), dx, dy))
     }
     this.syncHandlesAfterTransform()
-    this.syncPropertiesFromSelection()
+    this.syncProperties()
     this.commitDocumentChange("nudge")
     return true
-  }
-
-  layerClick(event) {
-    const row = event.currentTarget
-    const shapeId = row.dataset.shapeId
-    if (!shapeId) return
-
-    if (event.shiftKey) {
-      if (this.selectedIds.has(shapeId)) this.selectedIds.delete(shapeId)
-      else this.selectedIds.add(shapeId)
-    } else {
-      this.selectedIds = new Set([shapeId])
-    }
-    this.paint()
   }
 
   bringForward() {
@@ -565,14 +530,15 @@ export default class extends Controller {
 
   duplicate() {
     if (this.selectedIds.size === 0) return
-
-    const originals = this.orderedShapeElements().filter((el) => this.selectedIds.has(el.dataset.shapeId))
+    const originals = this.orderedShapeElements().filter((el) =>
+      this.selectedIds.has(el.dataset.shapeId)
+    )
     if (originals.length === 0) return
 
     const copies = []
     for (const source of originals) {
       const geometry = readShapeGeometry(source)
-      const copy = this.buildShapeElement({
+      const copy = this.cloneShapeElement({
         id: this.allocateShapeId(),
         type: geometry.type,
         x: Math.round(geometry.x + DUPLICATE_OFFSET),
@@ -592,7 +558,6 @@ export default class extends Controller {
 
   deleteSelection() {
     if (this.selectedIds.size === 0) return
-
     for (const id of [...this.selectedIds]) {
       const el = this.shapeElement(id)
       if (el) this.removeShapeElement(el)
@@ -602,62 +567,36 @@ export default class extends Controller {
     this.commitDocumentChange("delete")
   }
 
-  propFocus(event) {
-    const input = event.currentTarget
-    this.propDraft = {
-      name: input.dataset.prop,
-      value: input.value
-    }
-  }
-
-  propKeyDown(event) {
-    if (event.key === "Enter") {
-      event.preventDefault()
-      this.commitProp(event.currentTarget)
-      return
-    }
-    if (event.key === "Escape") {
-      event.preventDefault()
-      this.cancelProp(event.currentTarget)
-    }
-  }
-
-  commitProp(input) {
-    const name = input.dataset.prop
+  applyProperty(name, raw, before) {
     if (!name) return
 
-    const raw = input.value
-    const before = this.propDraft?.name === name ? this.propDraft.value : null
-    this.propDraft = null
-
     if (name === "text") {
-      const next = raw
       let changed = false
       for (const id of this.selectedIds) {
         const el = this.shapeElement(id)
         if (!el || el.dataset.shapeType !== "text") continue
-        if ((el.dataset.text || el.textContent || "") === next) continue
-        el.dataset.text = next
-        el.textContent = next
+        if ((el.dataset.text || el.textContent || "") === raw) continue
+        el.dataset.text = raw
+        el.textContent = raw
         changed = true
       }
-      this.syncPropertiesFromSelection()
+      this.syncProperties()
       this.paintHandles()
       if (changed) this.commitDocumentChange("property")
-      this.viewportTarget.focus()
+      this.focusViewport()
       return
     }
 
     if (raw.trim() === "") {
-      this.syncPropertiesFromSelection()
-      this.viewportTarget.focus()
+      this.syncProperties()
+      this.focusViewport()
       return
     }
 
     const value = Number(raw)
     if (!Number.isFinite(value) || !Number.isInteger(value)) {
-      this.syncPropertiesFromSelection()
-      this.viewportTarget.focus()
+      this.syncProperties()
+      this.focusViewport()
       return
     }
 
@@ -679,20 +618,10 @@ export default class extends Controller {
       changed = true
     }
 
-    this.syncPropertiesFromSelection()
+    this.syncProperties()
     this.paintHandles()
     if (changed && raw !== before) this.commitDocumentChange("property")
-    this.viewportTarget.focus()
-  }
-
-  cancelProp(input) {
-    if (this.propDraft && this.propDraft.name === input.dataset.prop) {
-      input.value = this.propDraft.value
-    } else {
-      this.syncPropertiesFromSelection()
-    }
-    this.propDraft = null
-    this.viewportTarget.focus()
+    this.focusViewport()
   }
 
   reorderSelection({ direction }) {
@@ -733,11 +662,8 @@ export default class extends Controller {
       this.sceneTarget.insertBefore(el, handles || box || null)
     }
 
-    if (this.hasLayersListTarget) {
-      for (let i = ordered.length - 1; i >= 0; i -= 1) {
-        const row = this.layerRowMap.get(ordered[i].dataset.shapeId)
-        if (row) this.layersListTarget.appendChild(row)
-      }
+    if (this.hasCanvasLayersOutlet) {
+      this.canvasLayersOutlet.reorder([...ordered].reverse().map((el) => el.dataset.shapeId))
     }
   }
 
@@ -761,22 +687,21 @@ export default class extends Controller {
     return String(id)
   }
 
-  buildShapeElement({ id, type, x, y, width, height, text }) {
-    const ns = "http://www.w3.org/2000/svg"
-    let el
-    if (type === "rectangle") el = document.createElementNS(ns, "rect")
-    else if (type === "ellipse") el = document.createElementNS(ns, "ellipse")
-    else el = document.createElementNS(ns, "text")
-
-    el.dataset.testid = "shape"
+  cloneShapeElement({ id, type, x, y, width, height, text }) {
+    const templateHost =
+      type === "rectangle"
+        ? this.rectangleShapeTemplateTarget
+        : type === "ellipse"
+          ? this.ellipseShapeTemplateTarget
+          : this.textShapeTemplateTarget
+    const source = templateHost.querySelector("[data-shape-type]")
+    const el = source.cloneNode(true)
     el.setAttribute("data-testid", "shape")
     el.dataset.shapeId = String(id)
-    el.dataset.shapeType = type
     el.dataset.selected = "false"
     el.dataset.zIndex = "0"
 
     if (type === "text") {
-      el.setAttribute("dominant-baseline", "text-before-edge")
       el.dataset.text = text ?? DEFAULT_TEXT
       el.textContent = text ?? DEFAULT_TEXT
       applyShapeGeometry(el, { type, x, y, width: 0, height: 0 })
@@ -787,64 +712,17 @@ export default class extends Controller {
   }
 
   insertShapeElement(el) {
-    const ordered = this.orderedShapeElements()
-    const z = ordered.length
-    el.dataset.zIndex = String(z)
-
+    el.dataset.zIndex = String(this.orderedShapeElements().length)
     const handles = this.hasHandlesTarget ? this.handlesTarget : null
     const box = this.hasSelectionBoxTarget ? this.selectionBoxTarget : null
     this.sceneTarget.insertBefore(el, handles || box || null)
-
-    if (this.hasLayersListTarget) {
-      const row = this.buildLayerRow(el)
-      this.layersListTarget.insertBefore(row, this.layersListTarget.firstChild)
-      this.layerRowMap.set(el.dataset.shapeId, row)
-    }
+    if (this.hasCanvasLayersOutlet) this.canvasLayersOutlet.prependForShape(el)
   }
 
   removeShapeElement(el) {
     const id = el.dataset.shapeId
     el.remove()
-    const row = this.layerRowMap.get(id)
-    if (row) {
-      row.remove()
-      this.layerRowMap.delete(id)
-    }
-  }
-
-  buildLayerRow(shapeEl) {
-    const row = document.createElement("div")
-    row.className = "canvas-layer-row"
-    row.dataset.testid = "layer-row"
-    row.setAttribute("data-testid", "layer-row")
-    row.dataset.canvasSelectionTarget = "layerRow"
-    row.setAttribute("data-canvas--selection-target", "layerRow")
-    row.dataset.shapeId = shapeEl.dataset.shapeId
-    row.dataset.selected = "false"
-    row.dataset.action = "click->canvas--selection#layerClick"
-    row.setAttribute("data-action", "click->canvas--selection#layerClick")
-
-    const type = document.createElement("span")
-    type.className = "canvas-layer-row__type"
-    type.textContent = shapeEl.dataset.shapeType
-
-    const label = document.createElement("span")
-    label.className = "canvas-layer-row__label"
-    label.textContent =
-      shapeEl.dataset.shapeType === "text"
-        ? shapeEl.dataset.text || shapeEl.textContent || `#${shapeEl.dataset.shapeId}`
-        : `#${shapeEl.dataset.shapeId}`
-
-    row.append(type, label)
-    return row
-  }
-
-  indexLayerRows() {
-    this.layerRowMap = new Map()
-    if (!this.hasLayerRowTarget) return
-    for (const row of this.layerRowTargets) {
-      this.layerRowMap.set(row.dataset.shapeId, row)
-    }
+    if (this.hasCanvasLayersOutlet) this.canvasLayersOutlet.remove(id)
   }
 
   shapesIntersectingMarquee(gesture) {
@@ -852,7 +730,6 @@ export default class extends Controller {
     const docEnd = this.screenToDoc(gesture.currentX, gesture.currentY)
     const marquee = normalizeRect(docStart.x, docStart.y, docEnd.x, docEnd.y)
     const hits = []
-
     for (const el of this.sceneTarget.querySelectorAll('[data-testid="shape"]')) {
       const bounds = shapeBounds(el)
       if (!bounds) continue
@@ -896,80 +773,42 @@ export default class extends Controller {
 
   paint() {
     for (const el of this.sceneTarget.querySelectorAll('[data-testid="shape"]')) {
-      const selected = this.selectedIds.has(el.dataset.shapeId)
-      el.setAttribute("data-selected", selected ? "true" : "false")
+      el.setAttribute(
+        "data-selected",
+        this.selectedIds.has(el.dataset.shapeId) ? "true" : "false"
+      )
     }
-    this.syncLayerSelection()
-    this.syncPropertiesFromSelection()
+    if (this.hasCanvasLayersOutlet) this.canvasLayersOutlet.syncSelection(this.selectedIds)
+    this.syncProperties()
     this.paintHandles()
   }
 
-  syncLayerSelection() {
-    for (const [id, row] of this.layerRowMap) {
-      row.setAttribute("data-selected", this.selectedIds.has(id) ? "true" : "false")
+  syncProperties() {
+    if (this.hasCanvasPropertiesOutlet) {
+      this.canvasPropertiesOutlet.sync(this.selectedElements())
     }
-  }
-
-  syncPropertiesFromSelection() {
-    if (!this.hasPropXTarget) return
-
-    const selected = [...this.selectedIds]
-      .map((id) => this.shapeElement(id))
-      .filter(Boolean)
-
-    if (selected.length === 0) {
-      this.propXTarget.value = ""
-      this.propYTarget.value = ""
-      this.propWidthTarget.value = ""
-      this.propHeightTarget.value = ""
-      this.propTextTarget.value = ""
-      return
-    }
-
-    const geometries = selected.map((el) => readShapeGeometry(el))
-    this.propXTarget.value = commonValue(geometries.map((g) => g.x))
-    this.propYTarget.value = commonValue(geometries.map((g) => g.y))
-    this.propWidthTarget.value = commonValue(geometries.map((g) => g.width))
-    this.propHeightTarget.value = commonValue(geometries.map((g) => g.height))
-
-    const texts = selected
-      .filter((el) => el.dataset.shapeType === "text")
-      .map((el) => el.dataset.text || el.textContent || "")
-    this.propTextTarget.value = texts.length === selected.length ? commonValue(texts) : ""
-  }
-
-  focusPropText() {
-    if (!this.hasPropTextTarget) return
-    this.propTextTarget.focus()
-    this.propTextTarget.select()
-    this.propDraft = { name: "text", value: this.propTextTarget.value }
   }
 
   paintHandles() {
     if (!this.hasHandlesTarget) return
-
     if (this.selectedIds.size !== 1) {
       this.hideHandles()
       return
     }
-
     const el = this.shapeElement([...this.selectedIds][0])
     if (!el) {
       this.hideHandles()
       return
     }
-
     this.layoutHandles(readShapeGeometry(el))
   }
 
   layoutHandles(bounds) {
     if (!this.hasHandlesTarget) return
-
     const size = handleSize(this.camera().zoom)
     this.handleBounds = bounds
     this.handlesTarget.removeAttribute("hidden")
     this.handlesTarget.style.display = ""
-
     for (const handleEl of this.handleTargets) {
       const handle = handleEl.dataset.handle
       if (!HANDLES.includes(handle)) continue
@@ -994,13 +833,10 @@ export default class extends Controller {
     const b = this.screenToDoc(x2, y2)
     const rect = normalizeRect(a.x, a.y, b.x, b.y)
     const min = 1 / this.camera().zoom
-    const width = Math.max(rect.width, min)
-    const height = Math.max(rect.height, min)
-
     this.selectionBoxTarget.setAttribute("x", rect.x)
     this.selectionBoxTarget.setAttribute("y", rect.y)
-    this.selectionBoxTarget.setAttribute("width", width)
-    this.selectionBoxTarget.setAttribute("height", height)
+    this.selectionBoxTarget.setAttribute("width", Math.max(rect.width, min))
+    this.selectionBoxTarget.setAttribute("height", Math.max(rect.height, min))
     this.selectionBoxTarget.removeAttribute("hidden")
     this.selectionBoxTarget.style.display = ""
   }
@@ -1026,7 +862,6 @@ export default class extends Controller {
     this.hideSelectionBox()
   }
 
-  // Hook for step 13: one save + one undo entry per completed document change.
   commitDocumentChange(_kind) {}
 
   handleFromEvent(event) {
@@ -1050,7 +885,9 @@ export default class extends Controller {
   }
 
   shapeElement(shapeId) {
-    return this.sceneTarget.querySelector(`[data-testid="shape"][data-shape-id="${CSS.escape(shapeId)}"]`)
+    return this.sceneTarget.querySelector(
+      `[data-testid="shape"][data-shape-id="${CSS.escape(shapeId)}"]`
+    )
   }
 
   screenToDoc(clientX, clientY) {
@@ -1091,47 +928,6 @@ export default class extends Controller {
   focusOnCanvas(event) {
     const target = event.target
     if (!(target instanceof Element)) return true
-    // Hotkeys are live anywhere on the page except editable fields (props panel).
     return !target.closest("input, textarea, select, [contenteditable='true']")
-  }
-}
-
-function commonValue(values) {
-  if (values.length === 0) return ""
-  const first = values[0]
-  for (let i = 1; i < values.length; i += 1) {
-    if (values[i] !== first) return ""
-  }
-  return String(first)
-}
-
-function normalizeRect(x1, y1, x2, y2) {
-  const x = Math.min(x1, x2)
-  const y = Math.min(y1, y2)
-  return {
-    x,
-    y,
-    width: Math.abs(x2 - x1),
-    height: Math.abs(y2 - y1)
-  }
-}
-
-function rectsIntersect(a, b) {
-  return (
-    a.x < b.x + b.width &&
-    a.x + a.width > b.x &&
-    a.y < b.y + b.height &&
-    a.y + a.height > b.y
-  )
-}
-
-function shapeBounds(el) {
-  try {
-    const box = el.getBBox()
-    if (!Number.isFinite(box.width) || !Number.isFinite(box.height)) return null
-    if (box.width <= 0 && box.height <= 0) return null
-    return { x: box.x, y: box.y, width: box.width, height: box.height }
-  } catch (_) {
-    return null
   }
 }

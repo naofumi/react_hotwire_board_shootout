@@ -3,15 +3,20 @@
 <div
   class="canvas-root"
   data-testid="canvas-root"
-  data-controller="canvas--camera canvas--selection"
-  data-canvas--selection-tool-value="select">
+  data-controller="canvas--camera canvas--selection canvas--tools canvas--layers canvas--properties"
+  data-canvas--selection-canvas-tools-outlet="[data-controller~=canvas--tools]"
+  data-canvas--selection-canvas-layers-outlet="[data-controller~=canvas--layers]"
+  data-canvas--selection-canvas-properties-outlet="[data-controller~=canvas--properties]"
+  data-canvas--layers-canvas-selection-outlet="[data-controller~=canvas--selection]"
+  data-canvas--properties-canvas-selection-outlet="[data-controller~=canvas--selection]"
+  data-canvas--tools-current-value="select">
   <div class="canvas-chrome">
     <div class="canvas-toolbar" role="toolbar" aria-label="Canvas tools">
       <div class="canvas-toolbar__group">
-        <button type="button" class="canvas-tool is-active" data-testid="tool-select" data-tool="select" data-canvas--selection-target="tool" data-action="click->canvas--selection#selectTool">Select</button>
-        <button type="button" class="canvas-tool" data-testid="tool-rectangle" data-tool="rectangle" data-canvas--selection-target="tool" data-action="click->canvas--selection#selectTool">Rectangle</button>
-        <button type="button" class="canvas-tool" data-testid="tool-ellipse" data-tool="ellipse" data-canvas--selection-target="tool" data-action="click->canvas--selection#selectTool">Ellipse</button>
-        <button type="button" class="canvas-tool" data-testid="tool-text" data-tool="text" data-canvas--selection-target="tool" data-action="click->canvas--selection#selectTool">Text</button>
+        <button type="button" class="canvas-tool is-active" data-testid="tool-select" data-tool="select" data-canvas--tools-target="button" data-action="click->canvas--tools#select">Select</button>
+        <button type="button" class="canvas-tool" data-testid="tool-rectangle" data-tool="rectangle" data-canvas--tools-target="button" data-action="click->canvas--tools#select">Rectangle</button>
+        <button type="button" class="canvas-tool" data-testid="tool-ellipse" data-tool="ellipse" data-canvas--tools-target="button" data-action="click->canvas--tools#select">Ellipse</button>
+        <button type="button" class="canvas-tool" data-testid="tool-text" data-tool="text" data-canvas--tools-target="button" data-action="click->canvas--tools#select">Text</button>
       </div>
       <div class="canvas-toolbar__group">
         <button type="button" class="canvas-action" data-testid="btn-bring-forward" data-action="click->canvas--selection#bringForward">Bring forward</button>
@@ -71,9 +76,9 @@
         <div
           class="canvas-layers-panel"
           data-testid="layers-panel"
-          data-canvas--selection-target="layersPanel">
+          data-canvas--layers-target="panel">
           <div class="canvas-panel__title">Layers</div>
-          <div class="canvas-layers-list" data-canvas--selection-target="layersList">
+          <div class="canvas-layers-list" data-canvas--layers-target="list">
             <% @document.shapes.reverse_each do |shape| %>
               <%= render "hotwire/canvas/documents/layer_row", shape: shape %>
             <% end %>
@@ -82,31 +87,46 @@
 
         <div
           class="canvas-properties-panel"
-          data-testid="properties-panel"
-          data-canvas--selection-target="propertiesPanel">
+          data-testid="properties-panel">
           <div class="canvas-panel__title">Properties</div>
           <label class="canvas-prop">
             <span>X</span>
-            <input type="text" data-testid="prop-x" data-canvas--selection-target="propX" data-prop="x" data-action="keydown->canvas--selection#propKeyDown focus->canvas--selection#propFocus" />
+            <input type="text" data-testid="prop-x" data-canvas--properties-target="x" data-prop="x" data-action="keydown->canvas--properties#keyDown focus->canvas--properties#focus" />
           </label>
           <label class="canvas-prop">
             <span>Y</span>
-            <input type="text" data-testid="prop-y" data-canvas--selection-target="propY" data-prop="y" data-action="keydown->canvas--selection#propKeyDown focus->canvas--selection#propFocus" />
+            <input type="text" data-testid="prop-y" data-canvas--properties-target="y" data-prop="y" data-action="keydown->canvas--properties#keyDown focus->canvas--properties#focus" />
           </label>
           <label class="canvas-prop">
             <span>W</span>
-            <input type="text" data-testid="prop-width" data-canvas--selection-target="propWidth" data-prop="width" data-action="keydown->canvas--selection#propKeyDown focus->canvas--selection#propFocus" />
+            <input type="text" data-testid="prop-width" data-canvas--properties-target="width" data-prop="width" data-action="keydown->canvas--properties#keyDown focus->canvas--properties#focus" />
           </label>
           <label class="canvas-prop">
             <span>H</span>
-            <input type="text" data-testid="prop-height" data-canvas--selection-target="propHeight" data-prop="height" data-action="keydown->canvas--selection#propKeyDown focus->canvas--selection#propFocus" />
+            <input type="text" data-testid="prop-height" data-canvas--properties-target="height" data-prop="height" data-action="keydown->canvas--properties#keyDown focus->canvas--properties#focus" />
           </label>
           <label class="canvas-prop">
             <span>Text</span>
-            <input type="text" data-testid="prop-text" data-canvas--selection-target="propText" data-prop="text" data-action="keydown->canvas--selection#propKeyDown focus->canvas--selection#propFocus" />
+            <input type="text" data-testid="prop-text" data-canvas--properties-target="text" data-prop="text" data-action="keydown->canvas--properties#keyDown focus->canvas--properties#focus" />
           </label>
         </div>
       </aside>
     </div>
   </div>
+
+  <svg class="canvas-templates" hidden aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <g data-canvas--selection-target="rectangleShapeTemplate">
+      <%= render "hotwire/canvas/documents/shape", shape: canvas_template_shape("rectangle"), template: true %>
+    </g>
+    <g data-canvas--selection-target="ellipseShapeTemplate">
+      <%= render "hotwire/canvas/documents/shape", shape: canvas_template_shape("ellipse"), template: true %>
+    </g>
+    <g data-canvas--selection-target="textShapeTemplate">
+      <%= render "hotwire/canvas/documents/shape", shape: canvas_template_shape("text"), template: true %>
+    </g>
+  </svg>
+
+  <template data-canvas--layers-target="rowTemplate">
+    <%= render "hotwire/canvas/documents/layer_row", shape: canvas_template_shape("rectangle") %>
+  </template>
 </div>
