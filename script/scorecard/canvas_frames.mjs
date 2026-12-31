@@ -138,7 +138,12 @@ async function attempt(page) {
   return { ok: deltas.length > 0, deltas };
 }
 
-const browser = await chromium.launch({ headless: true });
+// Without these flags headless Chromium often vsync-caps rAF near 16.7 ms and
+// hides main-thread cost when work finishes inside one refresh.
+const browser = await chromium.launch({
+  headless: true,
+  args: ["--disable-frame-rate-limit", "--disable-gpu-vsync"],
+});
 try {
   const context = await browser.newContext({ baseURL });
   await installFrameProbe(context);
@@ -170,7 +175,7 @@ try {
   const payload = {
     definitions: {
       "frame deltas":
-        "requestAnimationFrame timestamps collected in page script for the duration of the drag; each sample is the delta between consecutive frames; median and p95 pool every delta from every completed run",
+        "requestAnimationFrame timestamps collected in page script for the duration of the drag; each sample is the delta between consecutive frames; median, p95, and max pool every delta from every completed run; Chromium launched with --disable-frame-rate-limit and --disable-gpu-vsync so deltas are not pinned to display refresh; slow frames are deltas > 20 ms",
     },
     shapes,
     cpu_throttle_rate: cpu,

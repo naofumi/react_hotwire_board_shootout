@@ -108,8 +108,11 @@ module Scorecard
       failures = Integer(result.fetch("failures"))
       samples = Array(result["samples_ms"]).map { |sample| BigDecimal(sample) }
       complete = failures.zero? && result["ok"] == true && samples.length.positive?
+      slow = complete ? samples.count { |sample| sample > BigDecimal("20") } : nil
       rows << Report::Row.new(key: "frame median ms", value: complete ? Stats.median(samples) : nil, measured: true)
       rows << Report::Row.new(key: "frame p95 ms", value: complete ? Stats.p95(samples) : nil, measured: true)
+      rows << Report::Row.new(key: "frame max ms", value: complete ? samples.max : nil, measured: true)
+      rows << Report::Row.new(key: "frame slow (>20ms) count", value: slow, measured: true)
       rows << Report::Row.new(key: "frame failures", value: failures, measured: true)
       rows << Report::Row.new(key: "frame samples", value: complete ? samples.length : nil, measured: true)
       rows << Report::Row.new(key: "frame runs completed", value: complete ? Integer(result.fetch("runs_completed")) : nil, measured: true)

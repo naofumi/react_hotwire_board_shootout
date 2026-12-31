@@ -52,7 +52,29 @@ class ScorecardCanvasInteractionsTest < ActiveSupport::TestCase
 
     assert_equal BigDecimal("10.5"), by_key["frame median ms"]
     assert_equal BigDecimal("19"), by_key["frame p95 ms"]
+    assert_equal BigDecimal("20"), by_key["frame max ms"]
+    assert_equal 0, by_key["frame slow (>20ms) count"]
     assert_equal 20, by_key["frame samples"]
+  end
+
+  test "frame rows count deltas above 20ms as slow" do
+    payload = {
+      "definitions" => { "frame deltas" => "raf deltas" },
+      "shapes" => 1,
+      "cpu_throttle_rate" => 1,
+      "interactions" => {
+        "frame deltas" => {
+          "ok" => true,
+          "failures" => 0,
+          "runs_completed" => 1,
+          "samples_ms" => %w[8 16 21 40]
+        }
+      }
+    }
+
+    by_key = Scorecard::CanvasInteractions.frames_rows(payload, 1).to_h { |row| [ row.key, row.value ] }
+    assert_equal BigDecimal("40"), by_key["frame max ms"]
+    assert_equal 2, by_key["frame slow (>20ms) count"]
   end
 
   test "html rows sum gzip sizes for ok interactions only" do

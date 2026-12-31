@@ -367,14 +367,41 @@ async function arm(page, definition, args) {
   );
 }
 
-async function act(page, name, expected) {
+// Setup that must finish before arming the start listener. Round one prepares
+// before arm so a setup click cannot steal the pointerup start mark.
+async function prepare(page, name) {
   if (name === "drag-move one shape" || name === "pointer-up to saved") {
     await selectShape(page, "1");
-    await dragBy(page, "1", { x: 40, y: 0 });
     return;
   }
   if (name === "drag-move fifty selected shapes") {
     await selectMany(page, 50);
+    return;
+  }
+  if (name === "resize one shape") {
+    await selectShape(page, "1");
+    return;
+  }
+  if (name === "undo one step") {
+    await selectShape(page, "1");
+    await dragBy(page, "1", { x: 40, y: 0 });
+    await page.waitForFunction(() => {
+      const input = document.querySelector('[data-testid="prop-x"]');
+      return input && input.value !== "100";
+    });
+    return;
+  }
+  if (name === "commit a property edit") {
+    await selectShape(page, "1");
+  }
+}
+
+async function act(page, name, expected) {
+  if (name === "drag-move one shape" || name === "pointer-up to saved") {
+    await dragBy(page, "1", { x: 40, y: 0 });
+    return;
+  }
+  if (name === "drag-move fifty selected shapes") {
     const first = await page.evaluate(
       () => document.querySelector('[data-testid="shape"][data-selected="true"]')?.getAttribute("data-shape-id"),
     );
@@ -382,7 +409,6 @@ async function act(page, name, expected) {
     return;
   }
   if (name === "resize one shape") {
-    await selectShape(page, "1");
     const handle = page.locator('[data-testid="resize-handle"][data-handle="se"]');
     const box = await handle.boundingBox();
     if (!box) throw new Error("no se handle");
@@ -393,17 +419,10 @@ async function act(page, name, expected) {
     return;
   }
   if (name === "undo one step") {
-    await selectShape(page, "1");
-    await dragBy(page, "1", { x: 40, y: 0 });
-    await page.waitForFunction(() => {
-      const input = document.querySelector('[data-testid="prop-x"]');
-      return input && input.value !== "100";
-    });
     await page.getByTestId("btn-undo").click();
     return;
   }
   if (name === "commit a property edit") {
-    await selectShape(page, "1");
     const field = page.getByTestId("prop-x");
     await field.click();
     await field.fill(String(expected.x));
@@ -465,6 +484,7 @@ async function attempt(page, name) {
           }, { timeout: 10000 });
         })()
       : null;
+  await prepare(page, name);
   await arm(page, definitions[name], args);
   const already = await page.evaluate(() => (window.__scorecardReady ? window.__scorecardReady() : false));
   if (already && mode === "latency") {
