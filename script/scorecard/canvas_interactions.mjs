@@ -29,7 +29,7 @@ const definitions = {
   },
   "drag-move one shape": {
     start: "pointerup or mouseup that ends a completed drag-move of shape 1",
-    end: "the first DOM mutation or animation frame where prop-x equals the expected post-drag document X",
+    end: "the first animation frame where prop-x equals the expected post-drag document X",
     check: "propX",
     startEvent: "pointerup",
     act: "dragOne",
@@ -50,14 +50,14 @@ const definitions = {
   },
   "undo one step": {
     start: "click on btn-undo after a completed drag-move of shape 1",
-    end: "the first DOM mutation or animation frame where prop-x equals the pre-drag document X",
+    end: "the first animation frame where prop-x equals the pre-drag document X",
     check: "propX",
     startEvent: "undo-click",
     act: "undoOne",
   },
   "commit a property edit": {
     start: "keydown of Enter while prop-x is focused after typing a new X",
-    end: "the first DOM mutation or animation frame where the selected shape's SVG geometry reflects that X",
+    end: "the first animation frame where the selected shape's SVG geometry reflects that X",
     check: "shapeX",
     startEvent: "prop-enter",
     act: "propertyEdit",
@@ -149,19 +149,26 @@ async function installWatcher(context) {
       };
     }
 
-    const tick = () => {
+    // Prop/shape optimistic ends stamp only from the rAF loop. MutationObserver
+    // can see React re-renders in the same turn; Hotwire often sets input.value
+    // with no mutation. Ending only on animation frames keeps that clock shared.
+    const stampIfReady = (fromRaf) => {
       const start = sessionStorage.getItem("scorecard-start");
       if (!start) return;
       const existing = sessionStorage.getItem("scorecard-end");
       if (existing && Number(existing) >= Number(start)) return;
-      if (ready()) sessionStorage.setItem("scorecard-end", String(absoluteNow()));
+      if (!ready()) return;
+      const check = sessionStorage.getItem("scorecard-check");
+      if (check === "saveApplied" || fromRaf) {
+        sessionStorage.setItem("scorecard-end", String(absoluteNow()));
+      }
     };
 
     const markStart = () => {
       sessionStorage.setItem("scorecard-start", String(absoluteNow()));
       sessionStorage.removeItem("scorecard-end");
       sessionStorage.removeItem("scorecard-save-applied");
-      tick();
+      stampIfReady(false);
     };
 
     const mark = (event) => {
@@ -191,7 +198,7 @@ async function installWatcher(context) {
     const observe = () => {
       if (!document.documentElement || window.__scorecardObserving) return;
       window.__scorecardObserving = true;
-      new MutationObserver(tick).observe(document.documentElement, {
+      new MutationObserver(() => stampIfReady(false)).observe(document.documentElement, {
         childList: true,
         subtree: true,
         attributes: true,
@@ -201,10 +208,10 @@ async function installWatcher(context) {
     observe();
     document.addEventListener("DOMContentLoaded", () => {
       observe();
-      tick();
+      stampIfReady(false);
     });
     const loop = () => {
-      if (sessionStorage.getItem("scorecard-active") === "1") tick();
+      if (sessionStorage.getItem("scorecard-active") === "1") stampIfReady(true);
       requestAnimationFrame(loop);
     };
     requestAnimationFrame(loop);

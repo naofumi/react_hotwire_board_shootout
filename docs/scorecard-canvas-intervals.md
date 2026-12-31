@@ -13,17 +13,17 @@ Command: `bin/scorecard canvas-latency --app=react|hotwire --runs=N`
 ## Drag-move one shape (optimistic paint)
 
 - **Start:** same pointer-up as above.
-- **End:** first DOM mutation or animation frame where `prop-x` for the single selection equals the expected post-drag document X. During the drag both apps update SVG geometry live but leave `prop-x` at the pre-drag value until local commit; so this end marks optimistic commit paint, not in-drag preview.
+- **End:** first animation frame where `prop-x` for the single selection equals the expected post-drag document X. During the drag both apps update SVG geometry live but leave `prop-x` at the pre-drag value until local commit; so this end marks optimistic commit paint, not in-drag preview. The harness stamps only from its page `requestAnimationFrame` loop (not from MutationObserver callbacks), so React re-renders and Hotwire `input.value` writes share the same clock.
 
 ## Undo one step (optimistic paint)
 
 - **Start:** `click` on `btn-undo` (or the keydown that triggers undo when the harness uses the button).
-- **End:** first mutation or animation frame where `prop-x` shows the pre-move geometry again.
+- **End:** first animation frame where `prop-x` shows the pre-move geometry again (same rAF-only stamp as drag-move).
 
 ## Commit a property edit
 
 - **Start:** `keydown` of Enter while `prop-x` is focused after the harness typed a new value.
-- **End:** first mutation or animation frame where the selected shape's SVG geometry attributes reflect that new X (rectangle/text `x`, or ellipse derived from `cx`/`rx`). The input already holds the typed value before Enter, so the end watches the scene, not the input.
+- **End:** first animation frame where the selected shape's SVG geometry attributes reflect that new X (rectangle/text `x`, or ellipse derived from `cx`/`rx`). The input already holds the typed value before Enter, so the end watches the scene, not the input. Same rAF-only stamp as the other optimistic ends.
 
 ## Frame timing during drag
 
