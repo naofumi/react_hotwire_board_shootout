@@ -26,11 +26,15 @@ class ScorecardStateLinesTest < ActiveSupport::TestCase
       app/javascript/canvas.js
       app/javascript/controllers/canvas/camera_controller.js
       app/javascript/controllers/canvas/selection_controller.js
+      app/javascript/controllers/canvas/tools_controller.js
+      app/javascript/controllers/canvas/layers_controller.js
+      app/javascript/controllers/canvas/properties_controller.js
       app/javascript/controllers/canvas/geometry.js
       app/controllers/hotwire/canvas.rb
       app/controllers/hotwire/canvas/documents_controller.rb
       app/views/hotwire/canvas/documents/show.html.erb
       app/views/hotwire/canvas/documents/_shape.html.erb
+      app/views/hotwire/canvas/documents/_layer_row.html.erb
       app/views/layouts/hotwire/canvas.html.erb
     ].each { |path| assert rule.canvas_path?(path), path }
     rule.files.each_key { |path| assert_not rule.canvas_path?(path), path }

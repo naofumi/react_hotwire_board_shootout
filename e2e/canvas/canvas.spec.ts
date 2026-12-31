@@ -57,14 +57,14 @@ test.beforeEach(async ({ page }, testInfo) => {
 test("1. small seed renders 200 shapes with known rectangle, ellipse, and text", async ({
   page,
 }, testInfo) => {
-  failUnless(testInfo, ["react"]);
+  failUnless(testInfo, ["react", "hotwire"]);
   await expectSeedSmallDocument(page);
 });
 
 test("2. pan then zoom leaves document coordinates; reload resets camera", async ({
   page,
 }, testInfo) => {
-  failUnless(testInfo, ["react"]);
+  failUnless(testInfo, ["react", "hotwire"]);
   await expect(canvasRoot(page)).toBeVisible();
   await selectShape(page, SEED_RECTANGLE.id);
   const before = await readGeometry(page);
@@ -96,7 +96,7 @@ test("2. pan then zoom leaves document coordinates; reload resets camera", async
 test("3. click select, shift-click add, empty click clears; panels match", async ({
   page,
 }, testInfo) => {
-  failUnless(testInfo, ["react"]);
+  failUnless(testInfo, ["react", "hotwire"]);
   await expect(canvasRoot(page)).toBeVisible();
 
   await selectShape(page, SEED_RECTANGLE.id);
@@ -306,7 +306,7 @@ test("8. layers click selects; prop-x commits; prop-text focus blocks delete hot
 });
 
 test("9. z-order, duplicate offset 10,10, and delete", async ({ page }, testInfo) => {
-  failUnless(testInfo, ["react"]);
+  failUnless(testInfo, ["react", "hotwire"]);
   await expect(canvasRoot(page)).toBeVisible();
 
   const beforeOrder = await layerOrderIds(page);
@@ -506,7 +506,7 @@ test("14. rapid repeated drags on stress document keep final geometry", async ({
 test("15. empty selection actions are no-ops without error banner", async ({
   page,
 }, testInfo) => {
-  failUnless(testInfo, ["react"]);
+  failUnless(testInfo, ["react", "hotwire"]);
   await expect(canvasRoot(page)).toBeVisible();
 
   await clearSelection(page);
