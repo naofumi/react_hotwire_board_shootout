@@ -11,9 +11,10 @@ class Canvas::HotwirePageTest < ActionDispatch::IntegrationTest
     get "/hotwire/canvas/#{@small.id}"
 
     assert_response :success
-    assert_select "[data-testid=canvas-root][data-controller=?]", "canvas--camera"
+    assert_select "[data-testid=canvas-root][data-controller=?]", "canvas--camera canvas--selection"
     assert_select "[data-testid=canvas-viewport]"
     assert_select "[data-testid=canvas-scene]", 1
+    assert_select "[data-testid=selection-box][pointer-events=none][hidden]", 1
     assert_select "[data-testid=shape]", 200
 
     assert_select %(rect[data-testid=shape][data-shape-id="1"][data-shape-type=rectangle][data-selected=false][x="100"][y="100"][width="120"][height="80"])
@@ -42,6 +43,7 @@ class Canvas::HotwirePageTest < ActionDispatch::IntegrationTest
     assert_match %r{import "canvas"}, response.body
     assert_includes modulepreloads(response.body), matching_asset(response.body, "canvas")
     assert_includes modulepreloads(response.body), matching_asset(response.body, "controllers/canvas/camera_controller")
+    assert_includes modulepreloads(response.body), matching_asset(response.body, "controllers/canvas/selection_controller")
     assert_not_includes modulepreloads(response.body), matching_asset(response.body, "controllers/board_controller")
     assert_no_match %r{href="/assets/hotwire[^_]}, response.body
     assert_no_match %r{import "application"}, response.body
@@ -57,6 +59,7 @@ class Canvas::HotwirePageTest < ActionDispatch::IntegrationTest
     assert_includes modulepreloads(response.body), matching_asset(response.body, "controllers/board_controller")
     assert_not_includes modulepreloads(response.body), matching_asset(response.body, "canvas")
     assert_not_includes modulepreloads(response.body), matching_asset(response.body, "controllers/canvas/camera_controller")
+    assert_not_includes modulepreloads(response.body), matching_asset(response.body, "controllers/canvas/selection_controller")
     assert_select "main[data-controller=?]", "board"
   end
 

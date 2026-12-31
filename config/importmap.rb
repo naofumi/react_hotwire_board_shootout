@@ -7,3 +7,4 @@ pin "controllers/board_controller", to: "controllers/board_controller.js", prelo
 pin "controllers/card_detail_controller", to: "controllers/card_detail_controller.js", preload: "application"
 pin "controllers", to: "controllers/index.js", preload: "application"
 pin "controllers/canvas/camera_controller", to: "controllers/canvas/camera_controller.js", preload: "canvas"
+pin "controllers/canvas/selection_controller", to: "controllers/canvas/selection_controller.js", preload: "canvas"

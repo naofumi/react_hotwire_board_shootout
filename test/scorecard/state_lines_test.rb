@@ -25,6 +25,7 @@ class ScorecardStateLinesTest < ActiveSupport::TestCase
       app/views/react/canvas/show.html.erb
       app/javascript/canvas.js
       app/javascript/controllers/canvas/camera_controller.js
+      app/javascript/controllers/canvas/selection_controller.js
       app/controllers/hotwire/canvas.rb
       app/controllers/hotwire/canvas/documents_controller.rb
       app/views/hotwire/canvas/documents/show.html.erb

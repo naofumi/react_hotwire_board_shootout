@@ -124,7 +124,7 @@ test("3. click select, shift-click add, empty click clears; panels match", async
 test("4. marquee select intersects; shift-marquee unions; empty marquee keeps selection", async ({
   page,
 }, testInfo) => {
-  failUnless(testInfo, ["react"]);
+  failUnless(testInfo, ["react", "hotwire"]);
   await expect(canvasRoot(page)).toBeVisible();
 
   await marqueeSelect(page, { x: 90, y: 90 }, { x: 220, y: 200 });

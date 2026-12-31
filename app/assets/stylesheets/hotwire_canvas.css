@@ -59,3 +59,22 @@ body {
   font-family: system-ui, sans-serif;
   user-select: none;
 }
+
+.canvas-scene [data-testid="shape"][data-selected="true"] {
+  stroke: #1d4ed8;
+  stroke-width: 2;
+}
+
+.canvas-scene text[data-testid="shape"][data-selected="true"] {
+  fill: #1d4ed8;
+  stroke: none;
+}
+
+.canvas-selection-box {
+  fill: rgb(37 99 235 / 12%);
+  stroke: #2563eb;
+  stroke-width: 1;
+  stroke-dasharray: 4 3;
+  vector-effect: non-scaling-stroke;
+  pointer-events: none;
+}
