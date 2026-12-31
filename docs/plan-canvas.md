@@ -246,17 +246,17 @@ Backend logic gets Rails model tests and Rails integration tests. Canvas documen
 
 Each UI slice uses that stack's usual unit tests. React uses vitest under `frontend/canvas/`. Hotwire uses Rails system tests or Rails controller tests under the canvas namespace.
 
-## 8. Open questions
+## 8. Decisions taken during the build
 
-These need Naofumi's call. The plan does not decide them silently.
+These were resolved by what both apps actually shipped, and approved by Naofumi on 2027-01-01.
 
-1. **Shape creation in scope.** This draft includes rectangle, ellipse, and text tools because duplicate alone is a weak create path. Confirm creation tools stay in, or cut them and rely on seed plus duplicate.
-2. **Text bounds.** Single-line text needs a hit target. Should the contract fix a font (family, size) so both apps share identical text bounds, or keep text metrics implementation-defined with suite fixtures that avoid brittle box assertions?
-3. **Marquee rule.** This draft uses intersection. Prefer containment instead?
-4. **Multi-select resize.** This draft disables resize handles for multi-selection. Prefer a shared bounding-box resize?
-5. **Undo after successful save.** This draft enqueues the inverse as a normal save. Prefer undo-local-only until the next gesture, or a dedicated undo endpoint?
-6. **Camera persistence.** This draft resets camera on reload and keeps camera out of undo. Prefer persisting camera per document?
-7. **Wheel zoom modifier.** This draft zooms on plain wheel. Prefer ControlOrMeta+wheel so trackpads can pan with two-finger scroll?
-8. **Stress-document scenario count.** Scenario 14 uses the stress document inside the contract suite. Prefer keeping all contract scenarios on the small document and leaving the stress document for the harness only?
-9. **Scorecard binary naming.** This draft prefixes commands with `canvas-` so round one's `bin/scorecard bundle` stays untouched. Prefer subcommands like `bin/scorecard bundle --round=canvas` instead?
-10. **Default document URL.** Pages take `:document_id`. Should `/react/canvas` and `/hotwire/canvas` without an id redirect to the small seed document, or is a bare id-less route out of scope?
+1. **Shape creation in scope.** Resolved: Rectangle, ellipse, and text tools stayed in both apps (`frontend/canvas/Toolbar.tsx`, `app/views/hotwire/canvas/documents/show.html.erb`; suite scenario 16 in `e2e/canvas/canvas.spec.ts`).
+2. **Text bounds.** Resolved: Text metrics stay implementation-defined. The apps differ: React approximates hit bounds at 16px / 8.8px per character (`frontend/canvas/selection.ts`, `frontend/canvas/canvas.css`); Hotwire uses SVG `getBBox()` with 14px system-ui (`app/javascript/controllers/canvas/geometry.js`, `app/assets/stylesheets/hotwire_canvas.css`).
+3. **Marquee rule.** Resolved: Both use intersection, not containment (`frontend/canvas/selection.ts` `rectsIntersect` / `shapesIntersectingMarquee`; `app/javascript/controllers/canvas/selection_controller.js` `shapesIntersectingMarquee`). An empty marquee keeps the current selection (`frontend/canvas/selection.ts` `applyMarqueeSelection`; Hotwire `commitMarquee` in `selection_controller.js`; suite scenario 4 in `e2e/canvas/canvas.spec.ts`).
+4. **Multi-select resize.** Resolved: Both show resize handles only when exactly one shape is selected (`frontend/canvas/CanvasViewport.tsx`; `app/javascript/controllers/canvas/selection_controller.js`; suite scenario 6 in `e2e/canvas/canvas.spec.ts`).
+5. **Undo after successful save.** Resolved: Both enqueue the inverse as a normal save (`frontend/canvas/saveState.ts` `undoChange`; `app/javascript/controllers/canvas/document_session.js` `undo`). Undo history is session-local (suite scenario 16 undoes before reload in `e2e/canvas/canvas.spec.ts`).
+6. **Camera persistence.** Resolved: Camera resets on reload and stays off the undo stack (suite scenario 2 in `e2e/canvas/canvas.spec.ts`; `frontend/canvas/camera.ts` `DEFAULT_CAMERA`; `app/javascript/controllers/canvas/camera_controller.js`).
+7. **Wheel zoom modifier.** Resolved: Plain wheel zooms toward the cursor; no ControlOrMeta modifier (`frontend/canvas/CanvasViewport.tsx` wheel listener; `app/javascript/controllers/canvas/camera_controller.js` `wheel`).
+8. **Stress-document scenario count.** Resolved: Scenario 14 stays in the contract suite and loads the stress document (`e2e/canvas/canvas.spec.ts`).
+9. **Scorecard binary naming.** Resolved: Canvas commands use the `canvas-` prefix (`lib/scorecard/cli.rb`).
+10. **Default document URL.** Resolved: Bare `/react/canvas` and `/hotwire/canvas` are out of scope; routes require `:document_id` (`config/routes.rb`).
