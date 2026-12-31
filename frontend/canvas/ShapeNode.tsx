@@ -1,12 +1,18 @@
 import { memo } from "react";
 import type { Shape } from "./types";
 
-export const ShapeNode = memo(function ShapeNode({ shape }: { readonly shape: Shape }) {
+export const ShapeNode = memo(function ShapeNode({
+  shape,
+  selected,
+}: {
+  readonly shape: Shape;
+  readonly selected: boolean;
+}) {
   const attributes = {
     "data-testid": "shape",
     "data-shape-id": shape.id,
     "data-shape-type": shape.type,
-    "data-selected": "false",
+    "data-selected": selected ? "true" : "false",
   };
 
   switch (shape.type) {
@@ -35,8 +41,12 @@ export const ShapeNode = memo(function ShapeNode({ shape }: { readonly shape: Sh
 
 export const ShapeLayer = memo(function ShapeLayer({
   shapes,
+  selectedIds,
 }: {
   readonly shapes: readonly Shape[];
+  readonly selectedIds: ReadonlySet<string>;
 }) {
-  return shapes.map((shape) => <ShapeNode key={shape.id} shape={shape} />);
+  return shapes.map((shape) => (
+    <ShapeNode key={shape.id} shape={shape} selected={selectedIds.has(shape.id)} />
+  ));
 });

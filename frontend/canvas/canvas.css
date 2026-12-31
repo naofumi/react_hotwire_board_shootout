@@ -43,6 +43,26 @@ body {
   font-size: 16px;
 }
 
+.canvas-scene [data-testid="shape"][data-selected="true"] {
+  fill: #fde68a;
+  stroke: #b45309;
+  stroke-width: 2;
+}
+
+.canvas-scene text[data-selected="true"] {
+  fill: #b45309;
+  stroke: none;
+}
+
+.canvas-scene .selection-box {
+  fill: rgb(37 99 235 / 12%);
+  stroke: #2563eb;
+  stroke-width: 1;
+  stroke-dasharray: 4 3;
+  vector-effect: non-scaling-stroke;
+  pointer-events: none;
+}
+
 .canvas-load-error {
   margin: 16px;
   padding: 8px 12px;

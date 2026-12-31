@@ -43,8 +43,7 @@ import {
   waitForPersistedShapeCount,
   withForceSaveError,
 } from "./helpers/network";
-
-const CANVAS_NOT_BUILT = "Canvas backend and UIs are not built";
+import { CANVAS_NOT_BUILT, failUnless } from "./helpers/expected";
 
 test.describe.configure({ mode: "serial" });
 // Fail blocked actions before the test timeout, which test.fail does not absorb.
@@ -124,8 +123,8 @@ test("3. click select, shift-click add, empty click clears; panels match", async
 
 test("4. marquee select intersects; shift-marquee unions; empty marquee keeps selection", async ({
   page,
-}) => {
-  test.fail(true, CANVAS_NOT_BUILT);
+}, testInfo) => {
+  failUnless(testInfo, ["react"]);
   await expect(canvasRoot(page)).toBeVisible();
 
   await marqueeSelect(page, { x: 90, y: 90 }, { x: 220, y: 200 });

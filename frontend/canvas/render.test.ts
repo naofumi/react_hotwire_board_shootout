@@ -3,6 +3,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { CanvasPage } from "./CanvasPage";
 import { CanvasViewport } from "./CanvasViewport";
+import { ShapeLayer } from "./ShapeNode";
 import type { Shape } from "./types";
 
 const shapes: Shape[] = [
@@ -11,8 +12,8 @@ const shapes: Shape[] = [
   { id: "3", type: "text", x: 100, y: 240, text: "Label Alpha", zIndex: 2 },
 ];
 
-function shapeAttributes(shape: Shape): string {
-  return `data-testid="shape" data-shape-id="${shape.id}" data-shape-type="${shape.type}" data-selected="false"`;
+function shapeAttributes(shape: Shape, selected = false): string {
+  return `data-testid="shape" data-shape-id="${shape.id}" data-shape-type="${shape.type}" data-selected="${selected ? "true" : "false"}"`;
 }
 
 describe("canvas rendering", () => {
@@ -40,6 +41,14 @@ describe("canvas rendering", () => {
   it("keeps z-order in the DOM", () => {
     const ids = [...html.matchAll(/data-shape-id="(\d+)"/g)].map((match) => match[1]);
     expect(ids).toEqual(["1", "2", "3"]);
+  });
+
+  it("marks selected shapes through data-selected", () => {
+    const selected = renderToStaticMarkup(
+      createElement(ShapeLayer, { shapes, selectedIds: new Set(["2"]) }),
+    );
+    expect(selected).toContain(shapeAttributes(shapes[1]!, true));
+    expect(selected).toContain(shapeAttributes(shapes[0]!, false));
   });
 
   it("withholds canvas-root until the document loads", () => {
