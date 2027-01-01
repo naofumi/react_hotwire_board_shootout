@@ -1,6 +1,11 @@
 import { beforeEach, describe, expect, it } from "vitest";
 import { __resetStoreForTests, type Shape } from "shared/properties/store";
-import { deriveAppearanceView, deriveGeometryView } from "./selectionView";
+import {
+  deriveAppearanceView,
+  deriveConstraintsView,
+  deriveGeometryView,
+  deriveTextView,
+} from "./selectionView";
 
 function shape(overrides: Partial<Shape> & Pick<Shape, "id" | "type">): Shape {
   return {
@@ -166,5 +171,69 @@ describe("deriveAppearanceView", () => {
     });
     expect(view.fill.value).toBe("Mixed");
     expect(view.opacity.value).toBe("1");
+  });
+});
+
+describe("deriveConstraintsView", () => {
+  it("disables when selection is empty or types mix", () => {
+    expect(
+      deriveConstraintsView({
+        shapes: [shape({ id: "1", type: "rectangle" })],
+        selectedIds: [],
+      }).left.disabled,
+    ).toBe(true);
+
+    const mixed = deriveConstraintsView({
+      shapes: [
+        shape({ id: "1", type: "rectangle", constraintLeft: true }),
+        shape({ id: "2", type: "ellipse", constraintLeft: false }),
+      ],
+      selectedIds: ["1", "2"],
+    });
+    expect(mixed.enabled).toBe(false);
+    expect(mixed.left.disabled).toBe(true);
+  });
+
+  it("marks disagreeing same-type constraints as mixed", () => {
+    const view = deriveConstraintsView({
+      shapes: [
+        shape({ id: "1", type: "rectangle", constraintLeft: true }),
+        shape({ id: "2", type: "rectangle", constraintLeft: false }),
+      ],
+      selectedIds: ["1", "2"],
+    });
+    expect(view.enabled).toBe(true);
+    expect(view.left).toEqual({
+      checked: false,
+      mixed: true,
+      disabled: false,
+    });
+  });
+});
+
+describe("deriveTextView", () => {
+  it("shows text controls only for text-only selection", () => {
+    const textShape = shape({
+      id: "1",
+      type: "text",
+      text: "Hello",
+      fontSize: 18,
+      fontWeight: 700,
+      textAlign: "left",
+    });
+    const visible = deriveTextView({
+      shapes: [textShape],
+      selectedIds: ["1"],
+    });
+    expect(visible.visible).toBe(true);
+    expect(visible.text.value).toBe("Hello");
+    expect(visible.fontWeight.value).toBe("700");
+
+    expect(
+      deriveTextView({
+        shapes: [textShape, shape({ id: "2", type: "rectangle" })],
+        selectedIds: ["1", "2"],
+      }).visible,
+    ).toBe(false);
   });
 });

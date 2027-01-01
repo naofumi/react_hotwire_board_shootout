@@ -50,10 +50,21 @@ declare module "shared/properties/store" {
     height: number;
   };
 
+  export type AlignEdge =
+    | "left"
+    | "center"
+    | "right"
+    | "top"
+    | "middle"
+    | "bottom";
+  export type DistributeAxis = "horizontal" | "vertical";
+
   export function getState(): PropertiesState;
   export function subscribe(listener: () => void): () => void;
   export function selectionBounds(state: PropertiesState): Bounds | null;
   export function setProperty(key: string, value: unknown): void;
+  export function align(edge: AlignEdge): void;
+  export function distribute(axis: DistributeAxis): void;
   export function shapeOwnsKey(shape: Shape, key: string): boolean;
   export function hydrate(shapes: readonly Shape[]): void;
   export function select(ids: readonly string[]): void;
