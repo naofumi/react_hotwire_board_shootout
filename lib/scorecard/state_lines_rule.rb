@@ -29,7 +29,28 @@ module Scorecard
       "A line include counts only the listed code lines. " \
       "If a scanned file is missing from this rule, or a locked file's bytes changed, state_lines is not measured."
 
+    PROPERTIES_TEXT = "Count non-blank, non-comment source lines in the compared panel code whose job is " \
+      "subscribing to the store, deriving mixed/enable/visibility display state, holding field drafts, " \
+      "or writing store actions from control events. " \
+      "Scan only panel trees, symmetrically: React frontend/properties/** excluding tests; " \
+      "Hotwire app/javascript/controllers/properties/** excluding tests, " \
+      "app/views/hotwire/properties/**, and app/helpers/hotwire/properties_helper.rb. " \
+      "Do not count the shared store module, the shared canvas renderer, Rails seed/boot, CSS, tests, or route wiring. " \
+      "Do not count markup that only places data-testid hooks without conditional logic. " \
+      "Exclude frontend/shared/properties/ entirely. " \
+      "React panel components use line excepts for JSX render markup, matching Hotwire excludes of pure ERB markup. " \
+      "Each scanned source file is locked to the bytes this rule names. " \
+      "A whole-file include counts every code line in that file. " \
+      "A line include counts only the listed code lines. " \
+      "A line except skips listed paint/markup lines. " \
+      "If a scanned file is missing from this rule, or a locked file's bytes changed, state_lines is not measured."
+
     SCAN_ROOTS = %w[frontend app/javascript app/models app/controllers app/views].freeze
+    PROPERTIES_SCAN_ROOTS = %w[
+      frontend/properties
+      app/javascript/controllers/properties
+      app/views/hotwire/properties
+    ].freeze
     EXTENSIONS = %w[.rb .js .ts .tsx .css .erb].freeze
 
     CANVAS_PATH = %r{(?:\A|/)canvas(?:_controller)?(?:[./]|\z)}
@@ -45,12 +66,23 @@ module Scorecard
       @canvas_files ||= build_canvas
     end
 
+    def properties_files
+      @properties_files ||= build_properties
+    end
+
     def canvas_path?(relative)
       CANVAS_PATH.match?(relative)
     end
 
     def properties_path?(relative)
       PROPERTIES_PATH.match?(relative)
+    end
+
+    def properties_panel_path?(relative)
+      relative.start_with?("frontend/properties/") ||
+        relative.start_with?("app/javascript/controllers/properties/") ||
+        relative.start_with?("app/views/hotwire/properties/") ||
+        relative == "app/helpers/hotwire/properties_helper.rb"
     end
 
     def include_all
@@ -683,6 +715,133 @@ module Scorecard
           react: exclude,
           hotwire: exclude,
           reason: "Type declarations. They do not hold, derive, or sync state.",
+          borderline: true
+        )
+      }
+    end
+
+    def build_properties
+      {
+        "frontend/properties/ConstraintToggle.tsx" => entry(
+          sha256: "f514b1e66d32bdae9d2c8fd468319176d5c98b9edac208554d9221477ca0a4da",
+          react: include_all,
+          hotwire: exclude,
+          reason: "Holds React constraint mixed/indeterminate display sync and writes setProperty from the control. Hotwire does not run it."
+        ),
+        "frontend/properties/FontWeightField.tsx" => entry(
+          sha256: "81bd4af3984d7514f6b5559ca1b32da21c5224d6f5d13df23bc03d70e7e5ad96",
+          react: include_all,
+          hotwire: exclude,
+          reason: "Holds React font-weight commit and focus return. Hotwire does not run it."
+        ),
+        "frontend/properties/PropertiesPanel.tsx" => entry(
+          sha256: "8a208e1166d8dd01fd7cd8267fa75e5f99aff9036b5a8308c5ac8af47608626a",
+          react: except(
+            54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80,
+            81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105,
+            106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126,
+            127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147,
+            148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168,
+            169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189,
+            190, 191, 192, 193, 194, 195, 196, 197, 198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210,
+            211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225
+          ),
+          hotwire: exclude,
+          reason: "Holds React store subscription wiring, derived view calls, and align/distribute action constants. JSX render markup is excepted. Hotwire does not run it.",
+          borderline: true
+        ),
+        "frontend/properties/PropertyField.tsx" => entry(
+          sha256: "3e861e8d1ea26a59bfe1db461b2cd41765a9438b722b0dd98c441a4f69c31e26",
+          react: include_all,
+          hotwire: exclude,
+          reason: "Holds React field drafts and commits setProperty on Enter/blur. Hotwire does not run it."
+        ),
+        "frontend/properties/mount.tsx" => entry(
+          sha256: "cf2aa2b54bc9dfba9b84ef86cffcedc13b622d6d1d717667a80d8d146f6d3f24",
+          react: exclude,
+          hotwire: exclude,
+          reason: "Boots the shared canvas and mounts the React root. Route and host wiring, not panel state logic.",
+          borderline: true
+        ),
+        "frontend/properties/panel.css" => entry(
+          sha256: "13438b29124743bf1688f4f8fcb298dd0f9cd81fea37437d875bb23ad96af1b3",
+          react: exclude,
+          hotwire: exclude,
+          reason: "CSS."
+        ),
+        "frontend/properties/react.ts" => entry(
+          sha256: "6473d4d783d975d4b2a8c937a2e726d41d6aa21e7b23664dae97c61677bc37af",
+          react: exclude,
+          hotwire: exclude,
+          reason: "Vite entry re-export."
+        ),
+        "frontend/properties/selectionView.test.ts" => entry(
+          sha256: "0bc3e7d4afd5d63ba5e5d6189fc38164235362638e827235bd18c820676930cf",
+          react: exclude,
+          hotwire: exclude,
+          reason: "Test."
+        ),
+        "frontend/properties/selectionView.ts" => entry(
+          sha256: "1090356395745def71f47f17e811d32a041dafa2e8af22481b6143d4de7a8ad5",
+          react: include_all,
+          hotwire: exclude,
+          reason: "Derives React mixed/enable/visibility display state from the store. Hotwire does not run it."
+        ),
+        "frontend/properties/shared-properties.d.ts" => entry(
+          sha256: "290989191c6be9629c561deb8cf92eff36b5273b9d25c715786865e0d8ed3527",
+          react: exclude,
+          hotwire: exclude,
+          reason: "Type declarations."
+        ),
+        "frontend/properties/usePropertiesStore.ts" => entry(
+          sha256: "f9040d228c857bb3b9a7a20ad4633b649b0f0f1fc09c89fc122d51f2017c5561",
+          react: include_all,
+          hotwire: exclude,
+          reason: "Subscribes React to the shared store via useSyncExternalStore. Hotwire does not run it."
+        ),
+        "app/javascript/controllers/properties/display.js" => entry(
+          sha256: "21a15a675b51cea8b6c31dafc4e65fcef478bf818f3146edf0c8d4cb05e56a26",
+          react: exclude,
+          hotwire: include_all,
+          reason: "Derives Hotwire mixed/enable/visibility display state from the store. React does not run it."
+        ),
+        "app/javascript/controllers/properties/display.test.js" => entry(
+          sha256: "3cdc1964c07e4c6d4c7790961a293175d8cb76e54705f7e498847dfd80407179",
+          react: exclude,
+          hotwire: exclude,
+          reason: "Test."
+        ),
+        "app/javascript/controllers/properties/fields_controller.js" => entry(
+          sha256: "b718f4cffdce94479ccad316435640ad844db1b747aad00b1e20c3f49d891055",
+          react: exclude,
+          hotwire: include_all,
+          reason: "Subscribes Hotwire to the store, holds field drafts, and writes store actions from control events. React does not run it."
+        ),
+        "app/javascript/controllers/properties/mount_controller.js" => entry(
+          sha256: "8f16d9751d714d35183628ba83d1e8221d84eeae0735483ef01de721612a68b1",
+          react: exclude,
+          hotwire: exclude,
+          reason: "Boots the shared canvas host. Shared plumbing wiring, not panel state logic.",
+          borderline: true
+        ),
+        "app/views/hotwire/properties/_panel.html.erb" => entry(
+          sha256: "96578e316111aabb770733653bfb6ce4c6689cf0b1f398d0ff851e4a5adf676f",
+          react: exclude,
+          hotwire: exclude,
+          reason: "Markup that places data-testid hooks without panel state/update logic.",
+          borderline: true
+        ),
+        "app/views/hotwire/properties/documents/show.html.erb" => entry(
+          sha256: "7541bc40f0d70fa9cdbe294e404adbc634123a41201e0b9de281b74358254c10",
+          react: exclude,
+          hotwire: exclude,
+          reason: "Page shell and hydrate JSON. Route wiring."
+        ),
+        "app/helpers/hotwire/properties_helper.rb" => entry(
+          sha256: "5e9a474bfb302f490fa8ee00b4da3bb5a5c99af8a69c2816bda6d48b3e2253a2",
+          react: exclude,
+          hotwire: exclude,
+          reason: "Button and field constants that only feed markup loops. Not subscribe/derive/draft/write logic.",
           borderline: true
         )
       }
