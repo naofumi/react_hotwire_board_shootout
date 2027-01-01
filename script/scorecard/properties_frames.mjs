@@ -14,7 +14,8 @@ const cpu = Number(options.cpu);
 const panel = options.panel;
 const baseURL = options["base-url"];
 const STRESS_DOCUMENT_ID = "2";
-const pagePath = `/${app}/properties/${STRESS_DOCUMENT_ID}`;
+const routeSegment = app === "hotwire-actions" ? "hotwire_actions" : app;
+const pagePath = `/${routeSegment}/properties/${STRESS_DOCUMENT_ID}`;
 
 async function installFrameProbe(context) {
   await context.addInitScript(() => {
@@ -37,7 +38,10 @@ async function installUnmountedRewrites(page) {
     const request = route.request();
     const url = request.url();
 
-    if (request.resourceType() === "document" && url.includes("/hotwire/properties/")) {
+    if (
+      request.resourceType() === "document" &&
+      (url.includes("/hotwire/properties/") || url.includes("/hotwire_actions/properties/"))
+    ) {
       const response = await route.fetch();
       const html = await response.text();
       const stripped = html.replace(

@@ -15,7 +15,8 @@ const baseURL = options["base-url"];
 const cpu = Number(options.cpu || "1");
 const shapes = options.shapes ? Number(options.shapes) : null;
 const STRESS_DOCUMENT_ID = "2";
-const pagePath = `/${app}/properties/${STRESS_DOCUMENT_ID}`;
+const routeSegment = app === "hotwire-actions" ? "hotwire_actions" : app;
+const pagePath = `/${routeSegment}/properties/${STRESS_DOCUMENT_ID}`;
 
 const definitions = {
   "drag-fanout": {

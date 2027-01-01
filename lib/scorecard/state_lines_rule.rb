@@ -34,7 +34,9 @@ module Scorecard
       "or writing store actions from control events. " \
       "Scan only panel trees, symmetrically: React frontend/properties/** excluding tests; " \
       "Hotwire app/javascript/controllers/properties/** excluding tests, " \
-      "app/views/hotwire/properties/**, and app/helpers/hotwire/properties_helper.rb. " \
+      "app/views/hotwire/properties/**, and app/helpers/hotwire/properties_helper.rb; " \
+      "Hotwire actions (hotwire-actions) app/javascript/controllers/properties_actions/** excluding tests, " \
+      "app/views/hotwire/actions/properties/**, and app/helpers/hotwire/actions/properties_helper.rb when present. " \
       "Do not count the shared store module, the shared canvas renderer, Rails seed/boot, CSS, tests, or route wiring. " \
       "Do not count markup that only places data-testid hooks without conditional logic. " \
       "Exclude frontend/shared/properties/ entirely. " \
@@ -52,11 +54,27 @@ module Scorecard
       "If a scanned file is missing from this rule, or a locked file's bytes changed, state_lines is not measured."
 
     SCAN_ROOTS = %w[frontend app/javascript app/models app/controllers app/views].freeze
-    PROPERTIES_SCAN_ROOTS = %w[
+    PROPERTIES_SCAN_ROOTS_REACT_HOTWIRE = %w[
       frontend/properties
       app/javascript/controllers/properties
       app/views/hotwire/properties
     ].freeze
+    PROPERTIES_SCAN_ROOTS_ACTIONS = %w[
+      app/javascript/controllers/properties_actions
+      app/views/hotwire/actions/properties
+    ].freeze
+    PROPERTIES_SCAN_ROOTS = (
+      PROPERTIES_SCAN_ROOTS_REACT_HOTWIRE + PROPERTIES_SCAN_ROOTS_ACTIONS
+    ).freeze
+    PROPERTIES_HELPERS_REACT_HOTWIRE = %w[
+      app/helpers/hotwire/properties_helper.rb
+    ].freeze
+    PROPERTIES_HELPERS_ACTIONS = %w[
+      app/helpers/hotwire/actions/properties_helper.rb
+    ].freeze
+    PROPERTIES_HELPERS = (
+      PROPERTIES_HELPERS_REACT_HOTWIRE + PROPERTIES_HELPERS_ACTIONS
+    ).freeze
     EXTENSIONS = %w[.rb .js .ts .tsx .css .erb].freeze
 
     CANVAS_PATH = %r{(?:\A|/)canvas(?:_controller)?(?:[./]|\z)}
@@ -81,14 +99,18 @@ module Scorecard
     end
 
     def properties_path?(relative)
-      PROPERTIES_PATH.match?(relative)
+      PROPERTIES_PATH.match?(relative) ||
+        relative == "app/controllers/hotwire/actions.rb" ||
+        relative.start_with?("app/controllers/hotwire/actions/")
     end
 
     def properties_panel_path?(relative)
       relative.start_with?("frontend/properties/") ||
         relative.start_with?("app/javascript/controllers/properties/") ||
+        relative.start_with?("app/javascript/controllers/properties_actions/") ||
         relative.start_with?("app/views/hotwire/properties/") ||
-        relative == "app/helpers/hotwire/properties_helper.rb"
+        relative.start_with?("app/views/hotwire/actions/properties/") ||
+        PROPERTIES_HELPERS.include?(relative)
     end
 
     def include_all
@@ -107,11 +129,12 @@ module Scorecard
       { mode: :except, lines: numbers.freeze }
     end
 
-    def entry(sha256:, react:, hotwire:, reason:, borderline: false)
+    def entry(sha256:, react:, hotwire:, reason:, borderline: false, hotwire_actions: nil)
       {
         sha256: sha256,
         react: react,
         hotwire: hotwire,
+        hotwire_actions: hotwire_actions.nil? ? exclude : hotwire_actions,
         reason: reason,
         borderline: borderline
       }
@@ -854,6 +877,29 @@ module Scorecard
           hotwire: exclude,
           reason: "Control-list constants that only feed markup loops (align/distribute/constraint/text-align). Same class as React ALIGN_DISTRIBUTE_ACTIONS/TEXT_ALIGN_ACTIONS/CONSTRAINT_FIELDS; excluded on both sides.",
           borderline: true
+        ),
+        "app/javascript/controllers/properties_actions/mount_controller.js" => entry(
+          sha256: "8f16d9751d714d35183628ba83d1e8221d84eeae0735483ef01de721612a68b1",
+          react: exclude,
+          hotwire: exclude,
+          hotwire_actions: exclude,
+          reason: "Boots the shared canvas host for the actions variant. Shared plumbing wiring, not panel state logic.",
+          borderline: true
+        ),
+        "app/views/hotwire/actions/properties/_panel.html.erb" => entry(
+          sha256: "f4f34cfb30bca5d7dff34ef019915450cc2c611362cf1cc1bbf965096f96fa21",
+          react: exclude,
+          hotwire: exclude,
+          hotwire_actions: exclude,
+          reason: "Placeholder panel root with data-testid hooks and no panel state/update logic.",
+          borderline: true
+        ),
+        "app/views/hotwire/actions/properties/documents/show.html.erb" => entry(
+          sha256: "32e560db124abc7bde42b57db8943e0322499ebe303aa5c422f857f3faf31579",
+          react: exclude,
+          hotwire: exclude,
+          hotwire_actions: exclude,
+          reason: "Page shell and hydrate JSON for the actions variant. Route wiring."
         )
       }
     end

@@ -2,6 +2,7 @@
 
 require "digest"
 require_relative "lines"
+require_relative "properties_app"
 require_relative "report"
 require_relative "state_lines"
 require_relative "state_lines_rule"
@@ -22,8 +23,9 @@ module Scorecard
       counted = []
       borderline = []
       total = 0
+      decision_key = PropertiesApp.decision_key(app)
 
-      scan(root).each do |path|
+      scan(root, app: app).each do |path|
         relative = path.delete_prefix("#{root}/")
         entry = StateLinesRule.properties_files[relative]
         if entry.nil?
@@ -37,7 +39,7 @@ module Scorecard
           next
         end
 
-        decision = entry[app.to_sym]
+        decision = entry[decision_key]
         language = relative.end_with?(".rb", ".erb") ? :ruby : :js
         count = StateLines.count_decision(source, language, decision, relative, invalid_lines)
         next if count.nil?
@@ -64,17 +66,31 @@ module Scorecard
       )
     end
 
-    def self.scan(root)
-      paths = StateLinesRule::PROPERTIES_SCAN_ROOTS.flat_map do |relative_root|
+    def self.scan(root, app: nil)
+      roots, helpers = scan_targets(app)
+      paths = roots.flat_map do |relative_root|
         Dir[File.join(root, relative_root, "**", "*")]
       end
-      helper = File.join(root, "app/helpers/hotwire/properties_helper.rb")
-      paths << helper if File.file?(helper)
+      helpers.each do |relative|
+        helper = File.join(root, relative)
+        paths << helper if File.file?(helper)
+      end
       paths.select do |path|
         File.file?(path) &&
           StateLinesRule::EXTENSIONS.include?(File.extname(path)) &&
           StateLinesRule.properties_panel_path?(path.delete_prefix("#{root}/"))
       end.sort
+    end
+
+    def self.scan_targets(app)
+      case app.to_s
+      when "react", "hotwire"
+        [ StateLinesRule::PROPERTIES_SCAN_ROOTS_REACT_HOTWIRE, StateLinesRule::PROPERTIES_HELPERS_REACT_HOTWIRE ]
+      when "hotwire-actions"
+        [ StateLinesRule::PROPERTIES_SCAN_ROOTS_ACTIONS, StateLinesRule::PROPERTIES_HELPERS_ACTIONS ]
+      else
+        [ StateLinesRule::PROPERTIES_SCAN_ROOTS, StateLinesRule::PROPERTIES_HELPERS ]
+      end
     end
 
     # Judgment-free: every non-blank, non-comment line in the panel trees.
@@ -88,7 +104,8 @@ module Scorecard
     end
 
     def self.panel_code_paths(app, root: Dir.pwd)
-      if app.to_s == "react"
+      case app.to_s
+      when "react"
         Dir[File.join(root, "frontend/properties", "**", "*")].select do |path|
           next false unless File.file?(path)
 
@@ -99,23 +116,43 @@ module Scorecard
 
           true
         end.sort
+      when "hotwire-actions"
+        hotwire_panel_code_paths(
+          root: root,
+          controllers: "app/javascript/controllers/properties_actions",
+          views: "app/views/hotwire/actions/properties",
+          helper: "app/helpers/hotwire/actions/properties_helper.rb",
+          show: "app/views/hotwire/actions/properties/documents/show.html.erb",
+          mount: "app/javascript/controllers/properties_actions/mount_controller.js"
+        )
       else
-        paths = Dir[File.join(root, "app/javascript/controllers/properties", "**", "*")]
-        paths += Dir[File.join(root, "app/views/hotwire/properties", "**", "*")]
-        helper = File.join(root, "app/helpers/hotwire/properties_helper.rb")
-        paths << helper if File.file?(helper)
-        paths.select do |path|
-          next false unless File.file?(path)
-
-          relative = path.delete_prefix("#{root}/")
-          next false if relative.match?(/\.test\./)
-          next false if relative.end_with?("/mount_controller.js") || relative == "app/javascript/controllers/properties/mount_controller.js"
-          next false if relative == "app/views/hotwire/properties/documents/show.html.erb"
-          next false unless StateLinesRule::EXTENSIONS.include?(File.extname(path))
-
-          true
-        end.sort
+        hotwire_panel_code_paths(
+          root: root,
+          controllers: "app/javascript/controllers/properties",
+          views: "app/views/hotwire/properties",
+          helper: "app/helpers/hotwire/properties_helper.rb",
+          show: "app/views/hotwire/properties/documents/show.html.erb",
+          mount: "app/javascript/controllers/properties/mount_controller.js"
+        )
       end
+    end
+
+    def self.hotwire_panel_code_paths(root:, controllers:, views:, helper:, show:, mount:)
+      paths = Dir[File.join(root, controllers, "**", "*")]
+      paths += Dir[File.join(root, views, "**", "*")]
+      helper_path = File.join(root, helper)
+      paths << helper_path if File.file?(helper_path)
+      paths.select do |path|
+        next false unless File.file?(path)
+
+        relative = path.delete_prefix("#{root}/")
+        next false if relative.match?(/\.test\./)
+        next false if relative == mount || relative.end_with?("/mount_controller.js")
+        next false if relative == show
+        next false unless StateLinesRule::EXTENSIONS.include?(File.extname(path))
+
+        true
+      end.sort
     end
 
     def self.rows(app, root: Dir.pwd)
