@@ -1,0 +1,49 @@
+properties-suite-react exit=0 start=2027-01-01 21:36:33 JST end=2027-01-01 21:36:45 JST notes=none
+properties-suite-hotwire exit=0 start=2027-01-01 21:36:45 JST end=2027-01-01 21:36:56 JST notes=none
+properties-latency-drag-fanout-s1-cpu1-react exit=0 start=2027-01-01 21:36:56 JST end=2027-01-01 21:37:25 JST notes=none
+properties-latency-drag-fanout-s1-cpu1-hotwire exit=0 start=2027-01-01 21:37:25 JST end=2027-01-01 21:37:52 JST notes=none
+properties-latency-drag-fanout-s1-cpu4-react exit=0 start=2027-01-01 21:37:52 JST end=2027-01-01 21:38:27 JST notes=none
+properties-latency-drag-fanout-s1-cpu4-hotwire exit=0 start=2027-01-01 21:38:42 JST end=2027-01-01 21:39:17 JST notes=waited 15 s for 1-min load to drop to <=1.5 (load at entry: 21:38:27 up 13:04,  0 users,  load average: 1.69, 0.75, 0.36). 
+properties-latency-drag-fanout-s50-cpu1-react exit=0 start=2027-01-01 21:39:17 JST end=2027-01-01 21:39:45 JST notes=none
+properties-latency-drag-fanout-s50-cpu1-hotwire exit=0 start=2027-01-01 21:39:45 JST end=2027-01-01 21:40:12 JST notes=none
+properties-latency-drag-fanout-s50-cpu4-react exit=0 start=2027-01-01 21:40:12 JST end=2027-01-01 21:40:52 JST notes=none
+properties-latency-drag-fanout-s50-cpu4-hotwire exit=0 start=2027-01-01 21:40:52 JST end=2027-01-01 21:41:30 JST notes=none
+properties-latency-drag-fanout-s500-cpu1-react exit=0 start=2027-01-01 21:41:30 JST end=2027-01-01 21:41:56 JST notes=none
+properties-latency-drag-fanout-s500-cpu1-hotwire exit=0 start=2027-01-01 21:41:56 JST end=2027-01-01 21:42:25 JST notes=none
+properties-latency-drag-fanout-s500-cpu4-react exit=0 start=2027-01-01 21:42:25 JST end=2027-01-01 21:43:17 JST notes=none
+properties-latency-drag-fanout-s500-cpu4-hotwire exit=0 start=2027-01-01 21:43:17 JST end=2027-01-01 21:44:17 JST notes=none
+properties-latency-select-all-cpu1-react exit=0 start=2027-01-01 21:44:17 JST end=2027-01-01 21:44:34 JST notes=none
+properties-latency-select-all-cpu1-hotwire exit=0 start=2027-01-01 21:44:34 JST end=2027-01-01 21:44:53 JST notes=none
+properties-latency-select-all-cpu4-react exit=0 start=2027-01-01 21:44:53 JST end=2027-01-01 21:45:14 JST notes=none
+properties-latency-select-all-cpu4-hotwire exit=0 start=2027-01-01 21:45:14 JST end=2027-01-01 21:45:36 JST notes=none
+properties-latency-field-edit-s1-cpu1-react exit=0 start=2027-01-01 21:45:36 JST end=2027-01-01 21:45:54 JST notes=none
+properties-latency-field-edit-s1-cpu1-hotwire exit=0 start=2027-01-01 21:45:54 JST end=2027-01-01 21:46:13 JST notes=none
+properties-latency-field-edit-s50-cpu1-react exit=0 start=2027-01-01 21:46:13 JST end=2027-01-01 21:46:32 JST notes=none
+properties-latency-field-edit-s50-cpu1-hotwire exit=0 start=2027-01-01 21:46:32 JST end=2027-01-01 21:46:51 JST notes=none
+properties-latency-field-edit-s500-cpu1-react exit=0 start=2027-01-01 21:47:06 JST end=2027-01-01 21:47:24 JST notes=waited 15 s for 1-min load to drop to <=1.5 (load at entry: 21:46:51 up 13:12,  0 users,  load average: 1.51, 1.12, 0.68). 
+properties-latency-field-edit-s500-cpu1-hotwire exit=0 start=2027-01-01 21:47:54 JST end=2027-01-01 21:48:14 JST notes=waited 30 s for 1-min load to drop to <=1.5 (load at entry: 21:47:24 up 13:13,  0 users,  load average: 1.84, 1.24, 0.74). 
+properties-frames-s1-cpu1-mounted-react exit=0 start=2027-01-01 21:48:14 JST end=2027-01-01 21:48:47 JST notes=none
+properties-frames-s1-cpu1-mounted-hotwire exit=0 start=2027-01-01 21:48:47 JST end=2027-01-01 21:49:20 JST notes=none
+properties-frames-s1-cpu1-unmounted-react exit=0 start=2027-01-01 21:49:20 JST end=2027-01-01 21:49:53 JST notes=none
+properties-frames-s1-cpu1-unmounted-hotwire exit=0 start=2027-01-01 21:49:53 JST end=2027-01-01 21:50:26 JST notes=none
+properties-frames-s1-cpu4-mounted-react exit=0 start=2027-01-01 21:50:26 JST end=2027-01-01 21:51:10 JST notes=none
+properties-frames-s1-cpu4-mounted-hotwire exit=0 start=2027-01-01 21:51:10 JST end=2027-01-01 21:51:53 JST notes=none
+properties-frames-s1-cpu4-unmounted-react exit=0 start=2027-01-01 21:51:53 JST end=2027-01-01 21:52:34 JST notes=none
+properties-frames-s1-cpu4-unmounted-hotwire exit=0 start=2027-01-01 21:52:34 JST end=2027-01-01 21:53:16 JST notes=none
+properties-frames-s50-cpu1-mounted-react exit=0 start=2027-01-01 21:53:16 JST end=2027-01-01 21:53:49 JST notes=none
+properties-frames-s50-cpu1-mounted-hotwire exit=0 start=2027-01-01 21:53:49 JST end=2027-01-01 21:54:22 JST notes=none
+properties-frames-s50-cpu1-unmounted-react exit=0 start=2027-01-01 21:54:22 JST end=2027-01-01 21:54:53 JST notes=none
+properties-frames-s50-cpu1-unmounted-hotwire exit=0 start=2027-01-01 21:54:53 JST end=2027-01-01 21:55:25 JST notes=none
+properties-frames-s50-cpu4-mounted-react exit=0 start=2027-01-01 21:55:25 JST end=2027-01-01 21:56:13 JST notes=none
+properties-frames-s50-cpu4-mounted-hotwire exit=0 start=2027-01-01 21:56:13 JST end=2027-01-01 21:57:01 JST notes=none
+properties-frames-s50-cpu4-unmounted-react exit=0 start=2027-01-01 21:57:01 JST end=2027-01-01 21:57:45 JST notes=none
+properties-frames-s50-cpu4-unmounted-hotwire exit=0 start=2027-01-01 21:57:45 JST end=2027-01-01 21:58:30 JST notes=none
+properties-frames-s500-cpu1-mounted-react exit=0 start=2027-01-01 21:58:30 JST end=2027-01-01 21:58:57 JST notes=none
+properties-frames-s500-cpu1-mounted-hotwire exit=0 start=2027-01-01 21:58:57 JST end=2027-01-01 21:59:29 JST notes=none
+properties-frames-s500-cpu1-unmounted-react exit=0 start=2027-01-01 21:59:29 JST end=2027-01-01 21:59:55 JST notes=none
+properties-frames-s500-cpu1-unmounted-hotwire exit=0 start=2027-01-01 21:59:55 JST end=2027-01-01 22:00:25 JST notes=none
+properties-frames-s500-cpu4-mounted-react exit=0 start=2027-01-01 22:00:25 JST end=2027-01-01 22:01:32 JST notes=none
+properties-frames-s500-cpu4-mounted-hotwire exit=0 start=2027-01-01 22:01:32 JST end=2027-01-01 22:02:54 JST notes=none
+properties-frames-s500-cpu4-unmounted-react exit=0 start=2027-01-01 22:02:54 JST end=2027-01-01 22:03:52 JST notes=none
+properties-frames-s500-cpu4-unmounted-hotwire exit=0 start=2027-01-01 22:03:52 JST end=2027-01-01 22:05:06 JST notes=none
+ALLDONE

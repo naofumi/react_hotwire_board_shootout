@@ -1,0 +1,54 @@
+# command: bin/scorecard properties-latency --app=hotwire --interval=field-edit --shapes=1 --cpu=1 --runs=20
+# cwd: /workspace/shootout-canvas-bench/repo
+# commit: 272de89c8b9b3ca94114d6483cdb43957517d7ec
+# start: 2027-01-01 21:45:54 JST
+# uptime before:  21:45:54 up 13:11,  0 users,  load average: 1.49, 1.05, 0.63
+# nproc: 8
+# ---- stdout ----
+command: bin/scorecard properties-latency --app=hotwire --interval=field-edit --shapes=1 --cpu=1 --runs=20
+commit: 272de89c8b9b3ca94114d6483cdb43957517d7ec
+machine: host=grok-bot-vm-414746930 uname=Linux 6.12.115+ x86_64
+worktree: clean
+rails_env: test
+assets: bin/vite build
+nproc: 8
+uptime: 21:45:55 up 13:11,  0 users,  load average: 1.49, 1.05, 0.63
+node: v22.24.0
+ruby: ruby 3.3.14 (2026-11-19 revision f4c37f481b) [x86_64-linux]
+playwright: Version 1.65.2
+browser: chromium 159.0.8154.6
+field-edit interval: start keydown of Enter on prop-x after typing a new X with N selected shapes. end first animation frame where store, canvas shape attributes, and panel prop-x (bounds x when N>1) show the committed landing value.
+cpu_throttle_rate: 1
+runs: 20
+shapes: 1
+field-edit median ms: 2.7999267578125
+field-edit p95 ms: 14.900146484375
+field-edit failures: 0
+field-edit samples: 20
+field-edit sample 1: 14.900146484375
+field-edit sample 2: 3.5
+field-edit sample 3: 2.599853515625
+field-edit sample 4: 5.300048828125
+field-edit sample 5: 2.5
+field-edit sample 6: 2.400146484375
+field-edit sample 7: 2.39990234375
+field-edit sample 8: 3.0
+field-edit sample 9: 3.2001953125
+field-edit sample 10: 5.300048828125
+field-edit sample 11: 1.800048828125
+field-edit sample 12: 2.0
+field-edit sample 13: 14.0
+field-edit sample 14: 1.900146484375
+field-edit sample 15: 2.199951171875
+field-edit sample 16: 3.699951171875
+field-edit sample 17: 16.89990234375
+field-edit sample 18: 2.199951171875
+field-edit sample 19: 4.5
+field-edit sample 20: 1.89990234375
+# ---- stderr ----
+# ---- end ----
+# end: 2027-01-01 21:46:13 JST
+# exit code: 0
+# uptime after:  21:46:13 up 13:12,  0 users,  load average: 1.42, 1.07, 0.65
+# notes: none
+# worktree after: 

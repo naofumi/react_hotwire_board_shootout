@@ -1,0 +1,38 @@
+# diagnostic: diag-mo-disconnected-unmounted-hotwire
+# command: node tmp/diag-frames-mutation-observers-disconnected.mjs --app=hotwire --runs=20 --shapes=500 --cpu=4 --panel=unmounted --base-url=http://127.0.0.1:3971
+# commit: 272de89c8b9b3ca94114d6483cdb43957517d7ec
+# start: 2027-01-01 22:23:45 JST
+# uptime before:  22:23:45 up 13:49,  0 users,  load average: 1.83, 1.36, 1.17
+shapes: 500
+cpu_throttle_rate: 4
+panel: unmounted
+frame median ms: 17.0
+frame p95 ms: 34.79999999999973
+frame max ms: 68.20000000000005
+frame slow (>20ms) count: 431
+frame failures: 0
+frame samples: 2450
+frame runs completed: 20
+# stderr:
+diagnostic: disconnected 5 mutation observers
+diagnostic: disconnected 5 mutation observers
+diagnostic: disconnected 5 mutation observers
+diagnostic: disconnected 5 mutation observers
+diagnostic: disconnected 5 mutation observers
+diagnostic: disconnected 5 mutation observers
+diagnostic: disconnected 5 mutation observers
+diagnostic: disconnected 5 mutation observers
+diagnostic: disconnected 5 mutation observers
+diagnostic: disconnected 5 mutation observers
+diagnostic: disconnected 5 mutation observers
+diagnostic: disconnected 5 mutation observers
+diagnostic: disconnected 5 mutation observers
+diagnostic: disconnected 5 mutation observers
+diagnostic: disconnected 5 mutation observers
+diagnostic: disconnected 5 mutation observers
+diagnostic: disconnected 5 mutation observers
+diagnostic: disconnected 5 mutation observers
+diagnostic: disconnected 5 mutation observers
+diagnostic: disconnected 5 mutation observers
+# exit code: 0
+# end: 2027-01-01 22:24:45 JST

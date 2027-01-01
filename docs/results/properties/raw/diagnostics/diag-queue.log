@@ -1,0 +1,7 @@
+diag-baseline-repeat-unmounted-react exit=0
+diag-baseline-repeat-unmounted-hotwire exit=0
+diag-stimulus-stopped-unmounted-hotwire exit=0
+diag-stimulus-stopped-unmounted-react exit=0
+diag-equal-viewport-unmounted-hotwire exit=1
+diag-stimulus-stopped-mounted-hotwire exit=0
+DIAGDONE

@@ -1,0 +1,18 @@
+# diagnostic: diag-equal-viewport-unmounted-hotwire-retry2
+# command: node tmp/diag-frames-hotwire-equal-viewport.mjs --app=hotwire --runs=20 --shapes=500 --cpu=4 --panel=unmounted --base-url=http://127.0.0.1:3971
+# commit: 272de89c8b9b3ca94114d6483cdb43957517d7ec
+# start: 2027-01-01 22:29:06 JST
+# uptime before:  22:29:06 up 13:55,  0 users,  load average: 0.55, 1.13, 1.14
+shapes: 500
+cpu_throttle_rate: 4
+panel: unmounted
+frame median ms: 17.300000000000182
+frame p95 ms: 68.5
+frame max ms: 102.70000000000027
+frame slow (>20ms) count: 780
+frame failures: 0
+frame samples: 2459
+frame runs completed: 20
+# stderr:
+# exit code: 0
+# end: 2027-01-01 22:30:25 JST

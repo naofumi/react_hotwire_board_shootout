@@ -1,0 +1,53 @@
+# command: bin/scorecard properties-latency --app=react --interval=select-all --cpu=4 --runs=20
+# cwd: /workspace/shootout-canvas-bench/repo
+# commit: 272de89c8b9b3ca94114d6483cdb43957517d7ec
+# start: 2027-01-01 21:44:53 JST
+# uptime before:  21:44:53 up 13:10,  0 users,  load average: 0.93, 0.89, 0.56
+# nproc: 8
+# ---- stdout ----
+command: bin/scorecard properties-latency --app=react --interval=select-all --cpu=4 --runs=20
+commit: 272de89c8b9b3ca94114d6483cdb43957517d7ec
+machine: host=grok-bot-vm-414746930 uname=Linux 6.12.115+ x86_64
+worktree: clean
+rails_env: test
+assets: bin/vite build
+nproc: 8
+uptime: 21:44:53 up 13:10,  0 users,  load average: 0.93, 0.89, 0.56
+node: v22.24.0
+ruby: ruby 3.3.14 (2026-11-19 revision f4c37f481b) [x86_64-linux]
+playwright: Version 1.65.2
+browser: chromium 159.0.8154.6
+select-all interval: start setPropertiesSelectionForTest selecting all stress shapes. end first animation frame where panel bounds/mixed/concrete values and enable/visibility match the store.
+cpu_throttle_rate: 4
+runs: 20
+select-all median ms: 20.3499755859375
+select-all p95 ms: 25.89990234375
+select-all failures: 0
+select-all samples: 20
+select-all sample 1: 32.2001953125
+select-all sample 2: 22.10009765625
+select-all sample 3: 19.89990234375
+select-all sample 4: 19.89990234375
+select-all sample 5: 21.2001953125
+select-all sample 6: 20.0
+select-all sample 7: 22.39990234375
+select-all sample 8: 20.199951171875
+select-all sample 9: 20.5
+select-all sample 10: 23.300048828125
+select-all sample 11: 25.89990234375
+select-all sample 12: 20.10009765625
+select-all sample 13: 18.7998046875
+select-all sample 14: 21.5
+select-all sample 15: 19.900146484375
+select-all sample 16: 18.699951171875
+select-all sample 17: 19.300048828125
+select-all sample 18: 22.5
+select-all sample 19: 20.699951171875
+select-all sample 20: 18.0
+# ---- stderr ----
+# ---- end ----
+# end: 2027-01-01 21:45:14 JST
+# exit code: 0
+# uptime after:  21:45:14 up 13:11,  0 users,  load average: 1.08, 0.93, 0.58
+# notes: none
+# worktree after: 

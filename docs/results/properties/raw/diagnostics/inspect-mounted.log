@@ -1,0 +1,220 @@
+{
+  "react": {
+    "info": {
+      "viewport": {
+        "w": 1280,
+        "h": 720,
+        "dpr": 1
+      },
+      "root": {
+        "w": 1280,
+        "h": 720,
+        "x": 0,
+        "y": 0
+      },
+      "canvasHost": {
+        "w": 1000,
+        "h": 720,
+        "x": 0,
+        "y": 0
+      },
+      "svg": {
+        "rect": {
+          "w": 1000,
+          "h": 720,
+          "x": 0,
+          "y": 0
+        },
+        "viewBox": null,
+        "width": "100%",
+        "height": "100%",
+        "preserveAspectRatio": null
+      },
+      "panelAside": {
+        "rect": {
+          "w": 280,
+          "h": 720,
+          "x": 1000,
+          "y": 0
+        },
+        "children": 1,
+        "innerHTMLLen": 3973,
+        "controllers": null
+      },
+      "shapeCount": 500,
+      "shapesIntersectingHost": 100,
+      "domNodes": 592,
+      "bodyClass": "properties-page",
+      "stylesheets": [
+        "http://127.0.0.1:3971/vite-test/assets/react-gbA3Khcg.css"
+      ],
+      "scripts": [
+        "http://127.0.0.1:3971/vite-test/assets/react-CLNqG8rO.js",
+        "(inline)"
+      ],
+      "rootController": null,
+      "stimulusControllers": null
+    },
+    "sel": {
+      "selected": 500,
+      "selectedAttr": 500
+    },
+    "resources": [
+      {
+        "url": "http://127.0.0.1:3971/react/properties/2",
+        "type": "document",
+        "bytes": 214658
+      },
+      {
+        "url": "http://127.0.0.1:3971/vite-test/assets/react-gbA3Khcg.css",
+        "type": "stylesheet",
+        "bytes": 4495
+      },
+      {
+        "url": "http://127.0.0.1:3971/vite-test/assets/react-CLNqG8rO.js",
+        "type": "script",
+        "bytes": 22315
+      },
+      {
+        "url": "http://127.0.0.1:3971/vite-test/assets/jsx-runtime-BMfH_xPB.js",
+        "type": "script",
+        "bytes": 218755
+      }
+    ],
+    "rewrites": []
+  },
+  "hotwire": {
+    "info": {
+      "viewport": {
+        "w": 1280,
+        "h": 720,
+        "dpr": 1
+      },
+      "root": {
+        "w": 1280,
+        "h": 720,
+        "x": 0,
+        "y": 0
+      },
+      "canvasHost": {
+        "w": 1000,
+        "h": 720,
+        "x": 0,
+        "y": 0
+      },
+      "svg": {
+        "rect": {
+          "w": 1000,
+          "h": 720,
+          "x": 0,
+          "y": 0
+        },
+        "viewBox": null,
+        "width": "100%",
+        "height": "100%",
+        "preserveAspectRatio": null
+      },
+      "panelAside": {
+        "rect": {
+          "w": 280,
+          "h": 720,
+          "x": 1000,
+          "y": 0
+        },
+        "children": 1,
+        "innerHTMLLen": 7476,
+        "controllers": "properties--fields"
+      },
+      "shapeCount": 500,
+      "shapesIntersectingHost": 100,
+      "domNodes": 626,
+      "bodyClass": "",
+      "stylesheets": [
+        null,
+        "http://127.0.0.1:3971/assets/properties-647187ef.css"
+      ],
+      "scripts": [
+        "(inline)",
+        "(inline)",
+        "(inline)"
+      ],
+      "rootController": "properties--mount",
+      "stimulusControllers": [
+        "properties--mount",
+        "properties--fields"
+      ]
+    },
+    "sel": {
+      "selected": 500,
+      "selectedAttr": 500
+    },
+    "resources": [
+      {
+        "url": "http://127.0.0.1:3971/assets/properties-647187ef.css",
+        "type": "stylesheet",
+        "bytes": 3250
+      },
+      {
+        "url": "http://127.0.0.1:3971/assets/properties-ccb95b4e.js",
+        "type": "script",
+        "bytes": 348
+      },
+      {
+        "url": "http://127.0.0.1:3971/hotwire/properties/2",
+        "type": "document",
+        "bytes": 226184
+      },
+      {
+        "url": "http://127.0.0.1:3971/assets/controllers/properties/mount_controller-2af2da77.js",
+        "type": "script",
+        "bytes": 363
+      },
+      {
+        "url": "http://127.0.0.1:3971/assets/stimulus.min-4b1e420e.js",
+        "type": "script",
+        "bytes": 45657
+      },
+      {
+        "url": "http://127.0.0.1:3971/assets/controllers/application-df50873a.js",
+        "type": "script",
+        "bytes": 173
+      },
+      {
+        "url": "http://127.0.0.1:3971/assets/controllers/properties/display-40202a9d.js",
+        "type": "script",
+        "bytes": 6563
+      },
+      {
+        "url": "http://127.0.0.1:3971/assets/controllers/properties/fields_controller-ac1fcdc2.js",
+        "type": "script",
+        "bytes": 9304
+      },
+      {
+        "url": "http://127.0.0.1:3971/assets/shared/properties/boot-e59aaab1.js",
+        "type": "script",
+        "bytes": 1152
+      },
+      {
+        "url": "http://127.0.0.1:3971/assets/shared/properties/geometry-5d073d13.js",
+        "type": "script",
+        "bytes": 3661
+      },
+      {
+        "url": "http://127.0.0.1:3971/assets/turbo.min-9fd88cd5.js",
+        "type": "script",
+        "bytes": 105579
+      },
+      {
+        "url": "http://127.0.0.1:3971/assets/shared/properties/renderer-d2c16121.js",
+        "type": "script",
+        "bytes": 14954
+      },
+      {
+        "url": "http://127.0.0.1:3971/assets/shared/properties/store-ae85da57.js",
+        "type": "script",
+        "bytes": 11997
+      }
+    ],
+    "rewrites": []
+  }
+}

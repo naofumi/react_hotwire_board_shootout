@@ -1,0 +1,13 @@
+start_jst	command	exit_code	output_file
+2027-01-01 22:17:55 JST	node script/scorecard/properties_frames.mjs --app=react --runs=20 --shapes=500 --cpu=4 --panel=unmounted --base-url=http://127.0.0.1:3971	0	diag-baseline-repeat-unmounted-react.txt
+2027-01-01 22:18:55 JST	node script/scorecard/properties_frames.mjs --app=hotwire --runs=20 --shapes=500 --cpu=4 --panel=unmounted --base-url=http://127.0.0.1:3971	0	diag-baseline-repeat-unmounted-hotwire.txt
+2027-01-01 22:20:15 JST	node tmp/diag-frames-stimulus-stopped.mjs --app=hotwire --runs=20 --shapes=500 --cpu=4 --panel=unmounted --base-url=http://127.0.0.1:3971	0	diag-stimulus-stopped-unmounted-hotwire.txt
+2027-01-01 22:21:28 JST	node tmp/diag-frames-stimulus-stopped.mjs --app=react --runs=20 --shapes=500 --cpu=4 --panel=unmounted --base-url=http://127.0.0.1:3971	0	diag-stimulus-stopped-unmounted-react.txt
+2027-01-01 22:22:26 JST	node tmp/diag-frames-hotwire-equal-viewport.mjs --app=hotwire --runs=20 --shapes=500 --cpu=4 --panel=unmounted --base-url=http://127.0.0.1:3971	1	diag-equal-viewport-unmounted-hotwire.txt
+2027-01-01 22:22:27 JST	node tmp/diag-frames-stimulus-stopped.mjs --app=hotwire --runs=20 --shapes=500 --cpu=4 --panel=mounted --base-url=http://127.0.0.1:3971	0	diag-stimulus-stopped-mounted-hotwire.txt
+2027-01-01 22:23:45 JST	node tmp/diag-frames-hotwire-equal-viewport.mjs --app=hotwire --runs=20 --shapes=500 --cpu=4 --panel=unmounted --base-url=http://127.0.0.1:3971	1	diag-equal-viewport-unmounted-hotwire-retry.txt
+2027-01-01 22:23:45 JST	node tmp/diag-frames-mutation-observers-disconnected.mjs --app=hotwire --runs=20 --shapes=500 --cpu=4 --panel=unmounted --base-url=http://127.0.0.1:3971	0	diag-mo-disconnected-unmounted-hotwire.txt
+2027-01-01 22:24:45 JST	node tmp/diag-frames-mutation-observers-disconnected.mjs --app=react --runs=20 --shapes=500 --cpu=4 --panel=unmounted --base-url=http://127.0.0.1:3971	0	diag-mo-disconnected-unmounted-react.txt
+2027-01-01 22:25:45 JST	node tmp/diag-frames-mutation-observers-disconnected.mjs --app=hotwire --runs=20 --shapes=500 --cpu=4 --panel=mounted --base-url=http://127.0.0.1:3971	0	diag-mo-disconnected-mounted-hotwire.txt
+2027-01-01 22:26:50 JST	node tmp/diag-frames-mutation-observers-disconnected.mjs --app=react --runs=20 --shapes=500 --cpu=4 --panel=mounted --base-url=http://127.0.0.1:3971	0	diag-mo-disconnected-mounted-react.txt
+2027-01-01 22:29:06 JST	node tmp/diag-frames-hotwire-equal-viewport.mjs --app=hotwire --runs=20 --shapes=500 --cpu=4 --panel=unmounted --base-url=http://127.0.0.1:3971	0	diag-equal-viewport-unmounted-hotwire-retry2.txt
