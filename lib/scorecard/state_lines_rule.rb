@@ -38,7 +38,13 @@ module Scorecard
       "Do not count the shared store module, the shared canvas renderer, Rails seed/boot, CSS, tests, or route wiring. " \
       "Do not count markup that only places data-testid hooks without conditional logic. " \
       "Exclude frontend/shared/properties/ entirely. " \
-      "React panel components use line excepts for JSX render markup, matching Hotwire excludes of pure ERB markup. " \
+      "Control-list constants that only describe which controls to render " \
+      "(align/distribute/constraint/text-align lists of test ids, labels, and option values) " \
+      "are excluded on both sides; they describe markup, not state. " \
+      "Key maps that translate field names to store keys (STORE_KEYS, CONSTRAINT_STORE_KEYS, and the like) still count as state wiring. " \
+      "React panel components use line excepts for JSX render markup and attribute bindings; " \
+      "Hotwire uses line excepts for the direct-equivalent DOM paint lines that set " \
+      "input.value/disabled/checked/indeterminate/hidden or aria-pressed from already-derived display state. " \
       "Each scanned source file is locked to the bytes this rule names. " \
       "A whole-file include counts every code line in that file. " \
       "A line include counts only the listed code lines. " \
@@ -737,6 +743,8 @@ module Scorecard
         "frontend/properties/PropertiesPanel.tsx" => entry(
           sha256: "8a208e1166d8dd01fd7cd8267fa75e5f99aff9036b5a8308c5ac8af47608626a",
           react: except(
+            17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34,
+            36, 37, 38, 39, 40, 41, 42, 43, 44,
             54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80,
             81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105,
             106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126,
@@ -747,7 +755,7 @@ module Scorecard
             211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225
           ),
           hotwire: exclude,
-          reason: "Holds React store subscription wiring, derived view calls, and align/distribute action constants. JSX render markup is excepted. Hotwire does not run it.",
+          reason: "Holds React store subscription wiring and derived view calls. ALIGN_DISTRIBUTE_ACTIONS/TEXT_ALIGN_ACTIONS control-list constants and JSX render markup/attribute bindings are excepted (markup, not state). Hotwire excludes the same class of lists and DOM paint. Hotwire does not run it.",
           borderline: true
         ),
         "frontend/properties/PropertyField.tsx" => entry(
@@ -783,9 +791,12 @@ module Scorecard
         ),
         "frontend/properties/selectionView.ts" => entry(
           sha256: "1090356395745def71f47f17e811d32a041dafa2e8af22481b6143d4de7a8ad5",
-          react: include_all,
+          react: except(
+            60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80,
+            81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102
+          ),
           hotwire: exclude,
-          reason: "Derives React mixed/enable/visibility display state from the store. Hotwire does not run it."
+          reason: "Derives React mixed/enable/visibility display state from the store. CONSTRAINT_FIELDS control-list constants are excepted (markup descriptors; Hotwire excludes the same class of lists). Hotwire does not run it."
         ),
         "frontend/properties/shared-properties.d.ts" => entry(
           sha256: "290989191c6be9629c561deb8cf92eff36b5273b9d25c715786865e0d8ed3527",
@@ -802,8 +813,8 @@ module Scorecard
         "app/javascript/controllers/properties/display.js" => entry(
           sha256: "21a15a675b51cea8b6c31dafc4e65fcef478bf818f3146edf0c8d4cb05e56a26",
           react: exclude,
-          hotwire: include_all,
-          reason: "Derives Hotwire mixed/enable/visibility display state from the store. React does not run it."
+          hotwire: except(30, 32, 33, 34, 35, 37),
+          reason: "Derives Hotwire mixed/enable/visibility display state from the store. ALIGN_EDGES/DISTRIBUTE_AXES/TEXT_ALIGNS control-list constants are excepted (markup, not state); STORE_KEYS maps still count. React does not run it."
         ),
         "app/javascript/controllers/properties/display.test.js" => entry(
           sha256: "3cdc1964c07e4c6d4c7790961a293175d8cb76e54705f7e498847dfd80407179",
@@ -814,8 +825,8 @@ module Scorecard
         "app/javascript/controllers/properties/fields_controller.js" => entry(
           sha256: "b718f4cffdce94479ccad316435640ad844db1b747aad00b1e20c3f49d891055",
           react: exclude,
-          hotwire: include_all,
-          reason: "Subscribes Hotwire to the store, holds field drafts, and writes store actions from control events. React does not run it."
+          hotwire: except(275, 276, 278, 279, 282, 288, 289, 290, 291, 292, 296, 299, 303, 307, 308, 309),
+          reason: "Subscribes Hotwire to the store, holds field drafts, and writes store actions from control events. DOM paint lines that set input.value/disabled/checked/indeterminate/hidden or aria-pressed from derived display (direct equivalent of React JSX attribute bindings) are excepted. React does not run it."
         ),
         "app/javascript/controllers/properties/mount_controller.js" => entry(
           sha256: "8f16d9751d714d35183628ba83d1e8221d84eeae0735483ef01de721612a68b1",
@@ -841,7 +852,7 @@ module Scorecard
           sha256: "5e9a474bfb302f490fa8ee00b4da3bb5a5c99af8a69c2816bda6d48b3e2253a2",
           react: exclude,
           hotwire: exclude,
-          reason: "Button and field constants that only feed markup loops. Not subscribe/derive/draft/write logic.",
+          reason: "Control-list constants that only feed markup loops (align/distribute/constraint/text-align). Same class as React ALIGN_DISTRIBUTE_ACTIONS/TEXT_ALIGN_ACTIONS/CONSTRAINT_FIELDS; excluded on both sides.",
           borderline: true
         )
       }

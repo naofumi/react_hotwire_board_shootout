@@ -15,7 +15,18 @@ Scan only panel trees, symmetrically:
 
 Do not count the shared store module, the shared canvas renderer, Rails seed/boot, CSS, tests, or route wiring. Do not count markup that only places `data-testid` hooks without conditional logic. Exclude `frontend/shared/properties/` entirely.
 
+Control-list constants that only describe which controls to render (align / distribute / constraint / text-align lists of test ids, labels, and option values) are excluded on both sides — they describe markup, not state. Key maps that translate field names to store keys (`STORE_KEYS`, `CONSTRAINT_STORE_KEYS`, and the like) still count as state wiring.
+
+React panel components use line excepts for JSX render markup and attribute bindings. Hotwire uses line excepts for the direct-equivalent DOM paint lines that set `input.value` / `disabled` / `checked` / `indeterminate` / `hidden` or `aria-pressed` from already-derived display state.
+
 Each scanned source file is locked to the bytes this rule names. A whole-file include counts every code line in that file. A line include counts only the listed code lines. A line except skips listed paint/markup lines. If a scanned file is missing from this rule, or a locked file's bytes changed, `state_lines` is not measured. List every counted file and every borderline include/exclude decision in the raw output.
+
+The same command also prints `panel_code_lines`: every non-blank, non-comment line in the panel trees with no per-line classification.
+
+- React tree: `frontend/properties/**` minus tests, CSS, `react.ts`, and `mount.tsx`
+- Hotwire tree: `app/javascript/controllers/properties/**` minus tests and `mount_controller.js`, `app/views/hotwire/properties/**` minus `documents/show.html.erb`, plus `app/helpers/hotwire/properties_helper.rb`
+
+`panel_code_lines` sits next to `state_lines` so readers can see the classified number is not hiding volume.
 
 ## Drag panel fan-out
 
@@ -59,9 +70,10 @@ While a drag of `N` selected shapes runs on the stress document, page script rec
 
 Command: `bin/scorecard properties-bundle --app=react|hotwire`
 
-Production build. Report two gzip totals per app:
+Production build. Report three gzip totals per app (no panel/shared CSS split — React's `panel.css` and Hotwire's rules in shared `properties.css` would otherwise land in different buckets for the same styles):
 
-1. **panel** JS/CSS — React: `frontend/properties/**` attributed from the Vite entry source map / CSS split; Hotwire: properties controllers and panel Stimulus wiring (`properties` entry + `controllers/properties/**`).
-2. **shared** JS/CSS — `frontend/shared/properties/**` plus shared canvas host boot, and the shared `properties` stylesheet. Does not decide the panel row.
+1. **panel JS** — React: `frontend/properties/**` attributed from the Vite entry source map; Hotwire: properties controllers and panel Stimulus wiring (`properties` entry + `controllers/properties/**`).
+2. **shared JS** — `frontend/shared/properties/**` plus shared canvas host boot. Does not decide the panel row.
+3. **page CSS** — all CSS shipped to that properties page, as one total.
 
 Vendor frameworks (React runtime, Stimulus, Turbo) are listed separately and do not decide the row.

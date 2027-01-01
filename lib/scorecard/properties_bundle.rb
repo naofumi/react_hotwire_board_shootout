@@ -14,6 +14,7 @@ module Scorecard
     SMALL_DOCUMENT_ID = 1
     PANEL = "panel"
     SHARED = "shared"
+    CSS = "css"
     VENDOR = "vendor"
     OTHER = "other"
 
@@ -21,7 +22,9 @@ module Scorecard
       rows = Versions.rows
       rows << Report::Row.new(
         key: "gzip",
-        value: "Zlib.gzip default compression of each shipped JS and CSS file; panel vs shared split uses Vite source maps for React entry chunks and URL path rules for Hotwire",
+        value: "Zlib.gzip default compression of each shipped JS and CSS file; " \
+          "panel vs shared splits JS only (Vite source maps for React entry chunks, URL path rules for Hotwire); " \
+          "all page CSS is one total (no panel/shared CSS split)",
         measured: false
       )
       AppServer.with_server("production") do |url|
@@ -40,10 +43,11 @@ module Scorecard
           end
         end
 
-        rows << Report::Row.new(key: "panel_js_css_gzip_bytes", value: buckets[PANEL], measured: true)
-        rows << Report::Row.new(key: "shared_js_css_gzip_bytes", value: buckets[SHARED], measured: true)
-        rows << Report::Row.new(key: "vendor_js_css_gzip_bytes", value: buckets[VENDOR], measured: true)
-        rows << Report::Row.new(key: "other_js_css_gzip_bytes", value: buckets[OTHER], measured: true)
+        rows << Report::Row.new(key: "panel_js_gzip_bytes", value: buckets[PANEL], measured: true)
+        rows << Report::Row.new(key: "shared_js_gzip_bytes", value: buckets[SHARED], measured: true)
+        rows << Report::Row.new(key: "page_css_gzip_bytes", value: buckets[CSS], measured: true)
+        rows << Report::Row.new(key: "vendor_js_gzip_bytes", value: buckets[VENDOR], measured: true)
+        rows << Report::Row.new(key: "other_js_gzip_bytes", value: buckets[OTHER], measured: true)
         detail.sort_by { |bucket, asset_url, _| [ bucket, asset_url ] }.each do |bucket, asset_url, bytes|
           rows << Report::Row.new(key: "#{bucket} asset #{asset_url}", value: bytes, measured: true)
         end
@@ -53,6 +57,9 @@ module Scorecard
 
     def self.classify(app, asset_url, body, gzip_size)
       path = URI(asset_url).path.to_s
+      if path.end_with?(".css")
+        return { CSS => gzip_size }
+      end
       if app == "react"
         return classify_react(path, body, gzip_size)
       end
@@ -70,9 +77,6 @@ module Scorecard
       if path.match?(%r{/shared/properties/}i)
         return { SHARED => gzip_size }
       end
-      if path.match?(%r{/properties-[a-f0-9]+\.css\z}i) || path.end_with?("/properties.css")
-        return { SHARED => gzip_size }
-      end
       if path.match?(%r{(stimulus|turbo|rails-ujs)}i)
         return { VENDOR => gzip_size }
       end
@@ -87,10 +91,6 @@ module Scorecard
 
       if path.match?(%r{/react-[^/]+\.js\z}i)
         return split_react_js(path, gzip_size)
-      end
-
-      if path.match?(%r{/react-[^/]+\.css\z}i)
-        return split_react_css(gzip_size)
       end
 
       { OTHER => gzip_size }
@@ -120,18 +120,6 @@ module Scorecard
         PANEL => ((gzip_size * panel) / total.to_f).round,
         SHARED => ((gzip_size * shared) / total.to_f).round,
         OTHER => ((gzip_size * other) / total.to_f).round
-      }.reject { |_, bytes| bytes.zero? }
-    end
-
-    def self.split_react_css(gzip_size)
-      panel = File.exist?("frontend/properties/panel.css") ? File.size("frontend/properties/panel.css") : 0
-      shared = File.exist?("app/assets/stylesheets/properties.css") ? File.size("app/assets/stylesheets/properties.css") : 0
-      total = panel + shared
-      return { OTHER => gzip_size } if total.zero?
-
-      {
-        PANEL => ((gzip_size * panel) / total.to_f).round,
-        SHARED => ((gzip_size * shared) / total.to_f).round
       }.reject { |_, bytes| bytes.zero? }
     end
 

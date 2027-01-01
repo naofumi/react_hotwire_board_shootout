@@ -9,6 +9,12 @@ require_relative "versions"
 
 module Scorecard
   class PropertiesStateLines
+    REACT_PANEL_CODE_SKIP = %w[
+      frontend/properties/panel.css
+      frontend/properties/react.ts
+      frontend/properties/mount.tsx
+    ].freeze
+
     def self.measure(app, root: Dir.pwd)
       unclassified = []
       mismatched = []
@@ -71,10 +77,52 @@ module Scorecard
       end.sort
     end
 
+    # Judgment-free: every non-blank, non-comment line in the panel trees.
+    # No per-line classification. Sits next to state_lines so readers can see
+    # the classified number is not hiding volume.
+    def self.panel_code_lines(app, root: Dir.pwd)
+      panel_code_paths(app, root: root).sum do |path|
+        language = path.end_with?(".rb", ".erb") ? :ruby : :js
+        Lines.count(File.read(path), language)
+      end
+    end
+
+    def self.panel_code_paths(app, root: Dir.pwd)
+      if app.to_s == "react"
+        Dir[File.join(root, "frontend/properties", "**", "*")].select do |path|
+          next false unless File.file?(path)
+
+          relative = path.delete_prefix("#{root}/")
+          next false if relative.match?(/\.test\./)
+          next false if REACT_PANEL_CODE_SKIP.include?(relative)
+          next false unless StateLinesRule::EXTENSIONS.include?(File.extname(path))
+
+          true
+        end.sort
+      else
+        paths = Dir[File.join(root, "app/javascript/controllers/properties", "**", "*")]
+        paths += Dir[File.join(root, "app/views/hotwire/properties", "**", "*")]
+        helper = File.join(root, "app/helpers/hotwire/properties_helper.rb")
+        paths << helper if File.file?(helper)
+        paths.select do |path|
+          next false unless File.file?(path)
+
+          relative = path.delete_prefix("#{root}/")
+          next false if relative.match?(/\.test\./)
+          next false if relative.end_with?("/mount_controller.js") || relative == "app/javascript/controllers/properties/mount_controller.js"
+          next false if relative == "app/views/hotwire/properties/documents/show.html.erb"
+          next false unless StateLinesRule::EXTENSIONS.include?(File.extname(path))
+
+          true
+        end.sort
+      end
+    end
+
     def self.rows(app, root: Dir.pwd)
       result = measure(app, root: root)
       rows = Versions.rows
       rows << Report::Row.new(key: "rule", value: StateLinesRule::PROPERTIES_TEXT, measured: false)
+      rows << Report::Row.new(key: "panel_code_lines", value: panel_code_lines(app, root: root), measured: true)
       if result.value.nil?
         rows << Report::Row.new(key: "state_lines", value: nil, measured: true)
         result.unclassified.each do |path|

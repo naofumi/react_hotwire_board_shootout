@@ -14,6 +14,7 @@ class ScorecardPropertiesStateLinesTest < ActiveSupport::TestCase
       assert_empty result.invalid_lines, result.invalid_lines.inspect
       assert_kind_of Integer, result.value
       assert_operator result.value, :>, 0
+      assert_operator Scorecard::PropertiesStateLines.panel_code_lines(app), :>, result.value
     end
   end
 
@@ -33,6 +34,19 @@ class ScorecardPropertiesStateLinesTest < ActiveSupport::TestCase
     assert_includes properties_hotwire.counted.map(&:first), "app/javascript/controllers/properties/fields_controller.js"
     refute_includes properties_react.counted.map(&:first), "frontend/shared/properties/store.js"
     refute_includes properties_hotwire.counted.map(&:first), "frontend/shared/properties/store.js"
+  end
+
+  test "panel_code_lines trees omit mounts tests css and page shell" do
+    react_paths = Scorecard::PropertiesStateLines.panel_code_paths("react").map { |path| path.delete_prefix("#{Dir.pwd}/") }
+    hotwire_paths = Scorecard::PropertiesStateLines.panel_code_paths("hotwire").map { |path| path.delete_prefix("#{Dir.pwd}/") }
+
+    refute_includes react_paths, "frontend/properties/mount.tsx"
+    refute_includes react_paths, "frontend/properties/react.ts"
+    refute_includes react_paths, "frontend/properties/panel.css"
+    refute_includes react_paths, "frontend/properties/selectionView.test.ts"
+    refute_includes hotwire_paths, "app/javascript/controllers/properties/mount_controller.js"
+    refute_includes hotwire_paths, "app/views/hotwire/properties/documents/show.html.erb"
+    assert_includes hotwire_paths, "app/helpers/hotwire/properties_helper.rb"
   end
 
   test "every scanned properties panel path is locked in the properties rule" do
