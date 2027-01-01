@@ -8,6 +8,5 @@
   data-controller="properties--mount"
 >
   <div data-testid="properties-canvas" class="properties-canvas-host"></div>
-  <%# Compared panel UI lands in a later PR. Mount point only. %>
-  <aside data-testid="properties-panel" class="properties-panel-mount" data-panel-empty="true"></aside>
+  <%= render "hotwire/properties/panel" %>
 </div>

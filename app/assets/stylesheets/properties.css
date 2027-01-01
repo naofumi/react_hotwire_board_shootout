@@ -76,4 +76,42 @@
   border-left: 1px solid #d1d5db;
   background: #ffffff;
   min-height: 0;
+  overflow: auto;
+}
+
+.properties-panel {
+  padding: 12px;
+}
+
+.properties-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.properties-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+  color: #4b5563;
+}
+
+.properties-field[hidden] {
+  display: none;
+}
+
+.properties-field input {
+  width: 100%;
+  border: 1px solid #d1d5db;
+  border-radius: 4px;
+  padding: 6px 8px;
+  font: inherit;
+  color: #111827;
+  background: #fff;
+}
+
+.properties-field input:disabled {
+  background: #f9fafb;
+  color: #9ca3af;
 }
