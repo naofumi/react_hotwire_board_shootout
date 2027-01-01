@@ -11,13 +11,22 @@ class Properties::HotwirePageTest < ActionDispatch::IntegrationTest
     get "/hotwire/properties/#{@small.id}"
 
     assert_response :success
-    assert_select "[data-testid=properties-root][data-controller=?]", "properties--mount"
+    assert_select "body.properties-page", count: 0
+    assert_select "[data-testid=properties-root].properties-page[data-controller=?]", "properties--mount"
     assert_select "[data-testid=properties-canvas]"
     assert_select "[data-testid=properties-panel][data-controller=?]", "properties--fields"
     assert_select "[data-testid=prop-x]"
     assert_select "[data-testid=prop-corner-radius]"
     assert_select "[data-testid=prop-fill]"
     assert_select "[data-testid=prop-opacity]"
+    assert_select "[data-testid=btn-align-left]"
+    assert_select "[data-testid=btn-distribute-h]"
+    assert_select "[data-testid=section-constraints]"
+    assert_select "[data-testid=prop-constraint-left]"
+    assert_select "[data-testid=section-text][hidden]"
+    assert_select "[data-testid=prop-text]"
+    assert_select "[data-testid=prop-font-weight]"
+    assert_select "[data-testid=btn-text-align-left]"
     assert_select "script#properties-document-data[type='application/json']"
     assert_match(/"title":"Properties small"/, response.body)
     assert_match %r{href="/assets/properties[^"]*\.css"}, response.body

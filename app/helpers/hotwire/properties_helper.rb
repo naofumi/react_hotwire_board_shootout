@@ -1,0 +1,40 @@
+module Hotwire
+  module PropertiesHelper
+    ALIGN_BUTTONS = [
+      { testid: "btn-align-left", edge: "left", label: "Left" },
+      { testid: "btn-align-center", edge: "center", label: "Center" },
+      { testid: "btn-align-right", edge: "right", label: "Right" },
+      { testid: "btn-align-top", edge: "top", label: "Top" },
+      { testid: "btn-align-middle", edge: "middle", label: "Middle" },
+      { testid: "btn-align-bottom", edge: "bottom", label: "Bottom" }
+    ].freeze
+
+    DISTRIBUTE_BUTTONS = [
+      { testid: "btn-distribute-h", axis: "horizontal", label: "Distribute H" },
+      { testid: "btn-distribute-v", axis: "vertical", label: "Distribute V" }
+    ].freeze
+
+    CONSTRAINT_FIELDS = [
+      { testid: "prop-constraint-left", prop: "constraint-left", label: "Left" },
+      { testid: "prop-constraint-right", prop: "constraint-right", label: "Right" },
+      { testid: "prop-constraint-top", prop: "constraint-top", label: "Top" },
+      { testid: "prop-constraint-bottom", prop: "constraint-bottom", label: "Bottom" },
+      { testid: "prop-constraint-center-h", prop: "constraint-center-h", label: "Center H" },
+      { testid: "prop-constraint-center-v", prop: "constraint-center-v", label: "Center V" }
+    ].freeze
+
+    TEXT_FIELDS = [
+      { testid: "prop-text", prop: "text", label: "Text", kind: :text },
+      { testid: "prop-font-size", prop: "font-size", label: "Size", kind: :number },
+      { testid: "prop-font-weight", prop: "font-weight", label: "Weight", kind: :font_weight }
+    ].freeze
+
+    TEXT_ALIGN_BUTTONS = [
+      { testid: "btn-text-align-left", align: "left", label: "Left" },
+      { testid: "btn-text-align-center", align: "center", label: "Center" },
+      { testid: "btn-text-align-right", align: "right", label: "Right" }
+    ].freeze
+
+    FONT_WEIGHT_OPTIONS = [ 400, 700 ].freeze
+  end
+end

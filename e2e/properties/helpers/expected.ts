@@ -8,7 +8,7 @@ export type PanelSlice = "core" | "live" | "sections";
  */
 export const PROPERTIES_PANEL_SLICES: Record<string, readonly PanelSlice[]> = {
   react: ["core", "live", "sections"],
-  hotwire: ["core", "live"],
+  hotwire: ["core", "live", "sections"],
 };
 
 /** Mark the scenario expected to fail until every listed slice is built for this project. */
