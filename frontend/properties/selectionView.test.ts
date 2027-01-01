@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it } from "vitest";
 import { __resetStoreForTests, type Shape } from "shared/properties/store";
-import { deriveGeometryView } from "./selectionView";
+import { deriveAppearanceView, deriveGeometryView } from "./selectionView";
 
 function shape(overrides: Partial<Shape> & Pick<Shape, "id" | "type">): Shape {
   return {
@@ -117,5 +117,54 @@ describe("deriveGeometryView", () => {
     });
     expect(view.cornerRadius.visible).toBe(true);
     expect(view.cornerRadius.value).toBe("Mixed");
+  });
+});
+
+describe("deriveAppearanceView", () => {
+  beforeEach(() => {
+    __resetStoreForTests();
+  });
+
+  it("clears and disables appearance fields when selection is empty", () => {
+    const view = deriveAppearanceView({
+      shapes: [shape({ id: "1", type: "rectangle", fill: "#e11d48" })],
+      selectedIds: [],
+    });
+    expect(view.fill).toEqual({ value: "", disabled: true, visible: true });
+    expect(view.opacity).toEqual({ value: "", disabled: true, visible: true });
+  });
+
+  it("shows concrete fill and opacity for one shape", () => {
+    const rect = shape({
+      id: "1",
+      type: "rectangle",
+      fill: "#e11d48",
+      opacity: 0.5,
+      fillOpacity: 1,
+      stroke: "#881337",
+      strokeWidth: 2,
+      strokeOpacity: 1,
+    });
+    const view = deriveAppearanceView({ shapes: [rect], selectedIds: ["1"] });
+    expect(view.fill.value).toBe("#e11d48");
+    expect(view.opacity.value).toBe("0.5");
+    expect(view.strokeWidth.value).toBe("2");
+    expect(view.fill.disabled).toBe(false);
+  });
+
+  it("shows Mixed fill when selected fills disagree", () => {
+    const a = shape({ id: "1", type: "rectangle", fill: "#e11d48", opacity: 1 });
+    const b = shape({
+      id: "2",
+      type: "ellipse",
+      fill: "#2563eb",
+      opacity: 1,
+    });
+    const view = deriveAppearanceView({
+      shapes: [a, b],
+      selectedIds: ["1", "2"],
+    });
+    expect(view.fill.value).toBe("Mixed");
+    expect(view.opacity.value).toBe("1");
   });
 });

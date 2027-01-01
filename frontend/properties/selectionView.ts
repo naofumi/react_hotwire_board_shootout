@@ -22,8 +22,26 @@ export type GeometryView = {
   cornerRadius: FieldDisplay;
 };
 
+export type AppearanceView = {
+  fill: FieldDisplay;
+  fillOpacity: FieldDisplay;
+  stroke: FieldDisplay;
+  strokeWidth: FieldDisplay;
+  strokeOpacity: FieldDisplay;
+  opacity: FieldDisplay;
+};
+
 const EMPTY_FIELD: FieldDisplay = { value: "", disabled: true, visible: true };
 const HIDDEN_FIELD: FieldDisplay = { value: "", disabled: true, visible: false };
+
+const EMPTY_APPEARANCE: AppearanceView = {
+  fill: EMPTY_FIELD,
+  fillOpacity: EMPTY_FIELD,
+  stroke: EMPTY_FIELD,
+  strokeWidth: EMPTY_FIELD,
+  strokeOpacity: EMPTY_FIELD,
+  opacity: EMPTY_FIELD,
+};
 
 function selectedShapes(state: PropertiesState): Shape[] {
   if (state.selectedIds.length === 0) return [];
@@ -49,7 +67,6 @@ function ownedValues(
   return values;
 }
 
-/** Store → panel display for geometry controls (core slice). */
 export function deriveGeometryView(state: PropertiesState): GeometryView {
   const selected = selectedShapes(state);
   if (selected.length === 0) {
@@ -102,6 +119,31 @@ export function deriveGeometryView(state: PropertiesState): GeometryView {
           visible: true,
         }
       : HIDDEN_FIELD,
+  };
+}
+
+function appearanceField(
+  shapes: readonly Shape[],
+  key: string,
+): FieldDisplay {
+  return {
+    value: mixedOrEqual(ownedValues(shapes, key)),
+    disabled: false,
+    visible: true,
+  };
+}
+
+export function deriveAppearanceView(state: PropertiesState): AppearanceView {
+  const selected = selectedShapes(state);
+  if (selected.length === 0) return EMPTY_APPEARANCE;
+
+  return {
+    fill: appearanceField(selected, "fill"),
+    fillOpacity: appearanceField(selected, "fillOpacity"),
+    stroke: appearanceField(selected, "stroke"),
+    strokeWidth: appearanceField(selected, "strokeWidth"),
+    strokeOpacity: appearanceField(selected, "strokeOpacity"),
+    opacity: appearanceField(selected, "opacity"),
   };
 }
 
