@@ -9,6 +9,7 @@ require_relative "canvas_suite"
 require_relative "error"
 require_relative "latency"
 require_relative "provenance"
+require_relative "properties_app"
 require_relative "properties_bundle"
 require_relative "properties_frames"
 require_relative "properties_latency"
@@ -31,11 +32,11 @@ module Scorecard
       usage: bin/scorecard canvas-latency --app=react|hotwire --runs=20
       usage: bin/scorecard canvas-state-lines --app=react|hotwire
       usage: bin/scorecard canvas-suite --app=react|hotwire
-      usage: bin/scorecard properties-bundle --app=react|hotwire
-      usage: bin/scorecard properties-latency --app=react|hotwire --interval=drag-fanout|select-all|field-edit [--shapes=1|50|500] [--cpu=1|4] --runs=20
-      usage: bin/scorecard properties-frames --app=react|hotwire --shapes=1|50|500 --cpu=1|4 --runs=20 --panel=mounted|unmounted
-      usage: bin/scorecard properties-state-lines --app=react|hotwire
-      usage: bin/scorecard properties-suite --app=react|hotwire
+      usage: bin/scorecard properties-bundle --app=react|hotwire|hotwire-actions
+      usage: bin/scorecard properties-latency --app=react|hotwire|hotwire-actions --interval=drag-fanout|select-all|field-edit [--shapes=1|50|500] [--cpu=1|4] --runs=20
+      usage: bin/scorecard properties-frames --app=react|hotwire|hotwire-actions --shapes=1|50|500 --cpu=1|4 --runs=20 --panel=mounted|unmounted
+      usage: bin/scorecard properties-state-lines --app=react|hotwire|hotwire-actions
+      usage: bin/scorecard properties-suite --app=react|hotwire|hotwire-actions
     TEXT
 
     BOARD = %w[bundle latency state-lines suite].freeze
@@ -124,7 +125,11 @@ module Scorecard
 
         options[name] = value
       end
-      usage unless %w[react hotwire].include?(options["app"])
+      if PROPERTIES.include?(command)
+        usage unless PropertiesApp.known?(options["app"])
+      else
+        usage unless %w[react hotwire].include?(options["app"])
+      end
 
       case command
       when "latency"

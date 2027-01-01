@@ -21,6 +21,12 @@ Rails.application.routes.draw do
     end
   end
 
+  namespace :hotwire_actions, module: "hotwire/actions" do
+    namespace :properties do
+      get ":document_id", to: "documents#show", as: :document
+    end
+  end
+
   namespace :api do
     get "board", to: "boards#show"
     get "cards/:id", to: "cards#show"

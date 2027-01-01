@@ -12,6 +12,7 @@ Scan only panel trees, symmetrically:
 
 - React: `frontend/properties/**` excluding tests
 - Hotwire: `app/javascript/controllers/properties/**` excluding tests, plus `app/views/hotwire/properties/**`, plus `app/helpers/hotwire/properties_helper.rb`
+- Hotwire actions (`--app=hotwire-actions`): `app/javascript/controllers/properties_actions/**` excluding tests, plus `app/views/hotwire/actions/properties/**`, plus `app/helpers/hotwire/actions/properties_helper.rb` when present
 
 Do not count the shared store module, the shared canvas renderer, Rails seed/boot, CSS, tests, or route wiring. Do not count markup that only places `data-testid` hooks without conditional logic. Exclude `frontend/shared/properties/` entirely.
 
@@ -25,12 +26,13 @@ The same command also prints `panel_code_lines`: every non-blank, non-comment li
 
 - React tree: `frontend/properties/**` minus tests, CSS, `react.ts`, and `mount.tsx`
 - Hotwire tree: `app/javascript/controllers/properties/**` minus tests and `mount_controller.js`, `app/views/hotwire/properties/**` minus `documents/show.html.erb`, plus `app/helpers/hotwire/properties_helper.rb`
+- Hotwire actions tree: `app/javascript/controllers/properties_actions/**` minus tests and `mount_controller.js`, `app/views/hotwire/actions/properties/**` minus `documents/show.html.erb`, plus `app/helpers/hotwire/actions/properties_helper.rb` when present
 
 `panel_code_lines` sits next to `state_lines` so readers can see the classified number is not hiding volume.
 
 ## Drag panel fan-out
 
-Command: `bin/scorecard properties-latency --app=react|hotwire --interval=drag-fanout --shapes=1|50|500 --cpu=1|4 --runs=N`
+Command: `bin/scorecard properties-latency --app=react|hotwire|hotwire-actions --interval=drag-fanout --shapes=1|50|500 --cpu=1|4 --runs=N`
 
 - **Document:** Properties stress (`id=2`).
 - **Prepare (before arm):** select `N` shapes via `setPropertiesSelectionForTest` (ids from the store). Setup must finish before the start mark.
@@ -40,7 +42,7 @@ Command: `bin/scorecard properties-latency --app=react|hotwire --interval=drag-f
 
 ## Select-all to panel settled
 
-Command: `bin/scorecard properties-latency --app=react|hotwire --interval=select-all --cpu=1|4 --runs=N`
+Command: `bin/scorecard properties-latency --app=react|hotwire|hotwire-actions --interval=select-all --cpu=1|4 --runs=N`
 
 - **Document:** Properties stress (`id=2`).
 - **Prepare (before arm):** page ready, empty selection.
@@ -49,7 +51,7 @@ Command: `bin/scorecard properties-latency --app=react|hotwire --interval=select
 
 ## Field edit to canvas+panel settled
 
-Command: `bin/scorecard properties-latency --app=react|hotwire --interval=field-edit --shapes=1|50|500 --cpu=1 --runs=N`
+Command: `bin/scorecard properties-latency --app=react|hotwire|hotwire-actions --interval=field-edit --shapes=1|50|500 --cpu=1 --runs=N`
 
 - **Document:** Properties stress (`id=2`).
 - **Prepare (before arm):** select `N` shapes via `setPropertiesSelectionForTest`. Focus `prop-x` and type a new integer X.
@@ -58,7 +60,7 @@ Command: `bin/scorecard properties-latency --app=react|hotwire --interval=field-
 
 ## Frame timing (mounted and unmounted)
 
-Command: `bin/scorecard properties-frames --app=react|hotwire --shapes=1|50|500 --cpu=1|4 --runs=N --panel=mounted|unmounted`
+Command: `bin/scorecard properties-frames --app=react|hotwire|hotwire-actions --shapes=1|50|500 --cpu=1|4 --runs=N --panel=mounted|unmounted`
 
 While a drag of `N` selected shapes runs on the stress document, page script records `requestAnimationFrame` timestamps. Report median, p95, and max of consecutive-frame deltas pooled across completed runs, plus slow frames (`> 20` ms). CPU throttle uses CDP `Emulation.setCPUThrottlingRate`. Chromium launches with `--disable-frame-rate-limit` and `--disable-gpu-vsync`.
 
@@ -68,11 +70,11 @@ While a drag of `N` selected shapes runs on the stress document, page script rec
 
 ## Bundle
 
-Command: `bin/scorecard properties-bundle --app=react|hotwire`
+Command: `bin/scorecard properties-bundle --app=react|hotwire|hotwire-actions`
 
 Production build. Report three gzip totals per app (no panel/shared CSS split — React's `panel.css` and Hotwire's rules in shared `properties.css` would otherwise land in different buckets for the same styles):
 
-1. **panel JS** — React: `frontend/properties/**` attributed from the Vite entry source map; Hotwire: properties controllers and panel Stimulus wiring (`properties` entry + `controllers/properties/**`).
+1. **panel JS** — React: `frontend/properties/**` attributed from the Vite entry source map; Hotwire: properties controllers and panel Stimulus wiring (`properties` entry + `controllers/properties/**`); Hotwire actions: `properties_actions` entry + `controllers/properties_actions/**`.
 2. **shared JS** — `frontend/shared/properties/**` plus shared canvas host boot. Does not decide the panel row.
 3. **page CSS** — all CSS shipped to that properties page, as one total.
 

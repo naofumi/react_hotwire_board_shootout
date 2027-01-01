@@ -6,6 +6,7 @@ require_relative "app_server"
 require_relative "asset_graph"
 require_relative "gzip"
 require_relative "http"
+require_relative "properties_app"
 require_relative "report"
 require_relative "versions"
 
@@ -28,7 +29,7 @@ module Scorecard
         measured: false
       )
       AppServer.with_server("production") do |url|
-        page_url = "#{url}/#{app}/properties/#{SMALL_DOCUMENT_ID}"
+        page_url = "#{url}#{PropertiesApp.page_path(app, SMALL_DOCUMENT_ID)}"
         html = Http.get(page_url)
         files = AssetGraph.collect(html, page_url, fetcher: ->(asset_url) { Http.get(asset_url) })
         buckets = Hash.new(0)
@@ -64,14 +65,16 @@ module Scorecard
         return classify_react(path, body, gzip_size)
       end
 
-      classify_hotwire(path, gzip_size)
+      classify_hotwire(app, path, gzip_size)
     end
 
-    def self.classify_hotwire(path, gzip_size)
-      if path.match?(%r{/controllers/properties/mount_controller}i)
+    def self.classify_hotwire(app, path, gzip_size)
+      controllers = app == "hotwire-actions" ? "properties_actions" : "properties"
+      entry = app == "hotwire-actions" ? "properties_actions" : "properties"
+      if path.match?(%r{/controllers/#{controllers}/mount_controller}i)
         return { SHARED => gzip_size }
       end
-      if path.match?(%r{/controllers/properties/}i) || path.match?(%r{/properties-[a-f0-9]+\.js\z}i)
+      if path.match?(%r{/controllers/#{controllers}/}i) || path.match?(%r{/#{entry}-[a-f0-9]+\.js\z}i)
         return { PANEL => gzip_size }
       end
       if path.match?(%r{/shared/properties/}i)

@@ -27,5 +27,12 @@ export default defineConfig({
         ...devices["Desktop Chrome"],
       },
     },
+    {
+      name: "hotwire-actions",
+      testMatch: "properties/**/*.spec.ts",
+      use: {
+        ...devices["Desktop Chrome"],
+      },
+    },
   ],
 });
