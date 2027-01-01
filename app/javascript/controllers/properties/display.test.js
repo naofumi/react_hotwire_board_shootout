@@ -6,6 +6,34 @@ import {
   shouldCommitField,
 } from "./display.js"
 
+const rect = {
+  id: "r1",
+  type: "rectangle",
+  x: 10,
+  y: 20,
+  width: 30,
+  height: 40,
+  rotation: 0,
+  cornerRadius: 4,
+  fill: "#e11d48",
+  fillOpacity: 1,
+  stroke: "#111827",
+  strokeWidth: 1,
+  strokeOpacity: 1,
+  opacity: 1,
+  constraintLeft: false,
+  constraintRight: false,
+  constraintTop: false,
+  constraintBottom: false,
+  constraintCenterH: false,
+  constraintCenterV: false,
+  text: "",
+  fontSize: 14,
+  fontWeight: 400,
+  textAlign: "left",
+  zIndex: 0,
+}
+
 describe("shouldCommitField", () => {
   it("skips unchanged values including Mixed shown at focus", () => {
     expect(shouldCommitField("Mixed", "Mixed")).toBe(false)
@@ -25,34 +53,6 @@ describe("shouldCommitField", () => {
 })
 
 describe("appearanceDisplay", () => {
-  const rect = {
-    id: "r1",
-    type: "rectangle",
-    x: 10,
-    y: 20,
-    width: 30,
-    height: 40,
-    rotation: 0,
-    cornerRadius: 4,
-    fill: "#e11d48",
-    fillOpacity: 1,
-    stroke: "#111827",
-    strokeWidth: 1,
-    strokeOpacity: 1,
-    opacity: 1,
-    constraintLeft: false,
-    constraintRight: false,
-    constraintTop: false,
-    constraintBottom: false,
-    constraintCenterH: false,
-    constraintCenterV: false,
-    text: "",
-    fontSize: 14,
-    fontWeight: 400,
-    textAlign: "left",
-    zIndex: 0,
-  }
-
   const ellipse = {
     ...rect,
     id: "e1",
@@ -86,38 +86,20 @@ describe("appearanceDisplay", () => {
 
 describe("panelDisplay", () => {
   it("merges geometry and appearance", () => {
-    const state = {
-      shapes: [
-        {
-          id: "r1",
-          type: "rectangle",
-          x: 1,
-          y: 2,
-          width: 3,
-          height: 4,
-          rotation: 5,
-          cornerRadius: 6,
-          fill: "#ffffff",
-          fillOpacity: 1,
-          stroke: "#000000",
-          strokeWidth: 2,
-          strokeOpacity: 1,
-          opacity: 0.8,
-          constraintLeft: false,
-          constraintRight: false,
-          constraintTop: false,
-          constraintBottom: false,
-          constraintCenterH: false,
-          constraintCenterV: false,
-          text: "",
-          fontSize: 14,
-          fontWeight: 400,
-          textAlign: "left",
-          zIndex: 0,
-        },
-      ],
-      selectedIds: ["r1"],
+    const shape = {
+      ...rect,
+      x: 1,
+      y: 2,
+      width: 3,
+      height: 4,
+      rotation: 5,
+      cornerRadius: 6,
+      fill: "#ffffff",
+      stroke: "#000000",
+      strokeWidth: 2,
+      opacity: 0.8,
     }
+    const state = { shapes: [shape], selectedIds: ["r1"] }
     const display = panelDisplay(state)
     expect(display.x.value).toBe("1")
     expect(display.fill.value).toBe("#ffffff")

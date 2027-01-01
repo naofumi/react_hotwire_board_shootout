@@ -1,5 +1,15 @@
 import { selectionBounds } from "shared/properties/store"
 
+/** @type {Record<string, string>} */
+export const APPEARANCE_STORE_KEYS = {
+  fill: "fill",
+  "fill-opacity": "fillOpacity",
+  stroke: "stroke",
+  "stroke-width": "strokeWidth",
+  "stroke-opacity": "strokeOpacity",
+  opacity: "opacity",
+}
+
 /**
  * @param {readonly unknown[]} values
  * @returns {unknown | "Mixed" | ""}
@@ -90,45 +100,19 @@ export function geometryDisplay(state) {
 export function appearanceDisplay(state) {
   const selected = selectedShapes(state)
   const empty = selected.length === 0
-  const disabled = empty
+  /** @type {Record<string, { value: string, disabled: boolean }>} */
+  const display = {}
 
-  if (empty) {
-    return {
-      fill: { value: "", disabled },
-      "fill-opacity": { value: "", disabled },
-      stroke: { value: "", disabled },
-      "stroke-width": { value: "", disabled },
-      "stroke-opacity": { value: "", disabled },
-      opacity: { value: "", disabled },
+  for (const [name, key] of Object.entries(APPEARANCE_STORE_KEYS)) {
+    display[name] = {
+      value: empty
+        ? ""
+        : displayString(mixedValue(selected.map((shape) => shape[key]))),
+      disabled: empty,
     }
   }
 
-  return {
-    fill: {
-      value: displayString(mixedValue(selected.map((shape) => shape.fill))),
-      disabled,
-    },
-    "fill-opacity": {
-      value: displayString(mixedValue(selected.map((shape) => shape.fillOpacity))),
-      disabled,
-    },
-    stroke: {
-      value: displayString(mixedValue(selected.map((shape) => shape.stroke))),
-      disabled,
-    },
-    "stroke-width": {
-      value: displayString(mixedValue(selected.map((shape) => shape.strokeWidth))),
-      disabled,
-    },
-    "stroke-opacity": {
-      value: displayString(mixedValue(selected.map((shape) => shape.strokeOpacity))),
-      disabled,
-    },
-    opacity: {
-      value: displayString(mixedValue(selected.map((shape) => shape.opacity))),
-      disabled,
-    },
-  }
+  return display
 }
 
 /**

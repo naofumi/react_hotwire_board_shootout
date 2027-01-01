@@ -13,7 +13,7 @@ class Properties::HotwirePageTest < ActionDispatch::IntegrationTest
     assert_response :success
     assert_select "[data-testid=properties-root][data-controller=?]", "properties--mount"
     assert_select "[data-testid=properties-canvas]"
-    assert_select "[data-testid=properties-panel][data-controller=?]", "properties--geometry"
+    assert_select "[data-testid=properties-panel][data-controller=?]", "properties--fields"
     assert_select "[data-testid=prop-x]"
     assert_select "[data-testid=prop-corner-radius]"
     assert_select "[data-testid=prop-fill]"
@@ -48,7 +48,7 @@ class Properties::HotwirePageTest < ActionDispatch::IntegrationTest
     assert_response :success
     assert_includes modulepreloads(response.body), matching_asset(response.body, "properties")
     assert_includes modulepreloads(response.body), matching_asset(response.body, "controllers/properties/mount_controller")
-    assert_includes modulepreloads(response.body), matching_asset(response.body, "controllers/properties/geometry_controller")
+    assert_includes modulepreloads(response.body), matching_asset(response.body, "controllers/properties/fields_controller")
     assert_includes modulepreloads(response.body), matching_asset(response.body, "controllers/properties/display")
     assert_includes modulepreloads(response.body), matching_asset(response.body, "shared/properties/boot")
     assert_includes modulepreloads(response.body), matching_asset(response.body, "shared/properties/store")

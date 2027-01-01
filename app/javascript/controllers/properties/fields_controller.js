@@ -1,21 +1,10 @@
 import { Controller } from "@hotwired/stimulus"
 import { getState, setProperty, subscribe } from "shared/properties/store"
-import { panelDisplay, shouldCommitField } from "controllers/properties/display"
-
-const FIELD_NAMES = [
-  "x",
-  "y",
-  "width",
-  "height",
-  "rotation",
-  "corner-radius",
-  "fill",
-  "fill-opacity",
-  "stroke",
-  "stroke-width",
-  "stroke-opacity",
-  "opacity",
-]
+import {
+  APPEARANCE_STORE_KEYS,
+  panelDisplay,
+  shouldCommitField,
+} from "controllers/properties/display"
 
 const STORE_KEYS = {
   x: "x",
@@ -24,13 +13,10 @@ const STORE_KEYS = {
   height: "height",
   rotation: "rotation",
   "corner-radius": "cornerRadius",
-  fill: "fill",
-  "fill-opacity": "fillOpacity",
-  stroke: "stroke",
-  "stroke-width": "strokeWidth",
-  "stroke-opacity": "strokeOpacity",
-  opacity: "opacity",
+  ...APPEARANCE_STORE_KEYS,
 }
+
+const FIELD_NAMES = Object.keys(STORE_KEYS)
 
 export default class extends Controller {
   connect() {
