@@ -14,10 +14,6 @@ type PropertyFieldProps = {
   disabled: boolean;
 };
 
-/**
- * Text input bound to a store property. Holds a local draft while focused so
- * store-driven updates (drag/resize) do not clobber in-progress edits.
- */
 export function PropertyField({
   testId,
   label,
