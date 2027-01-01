@@ -11,6 +11,19 @@ export function mixedValue(values) {
 }
 
 /**
+ * Whether a focused field's draft should call setProperty on commit.
+ * Skips unchanged values and display-only sentinels (`Mixed`, empty).
+ *
+ * @param {string} value
+ * @param {string | null | undefined} baseline value shown when the field was focused
+ */
+export function shouldCommitField(value, baseline) {
+  if (value === "" || value === "Mixed") return false
+  if (value === baseline) return false
+  return true
+}
+
+/**
  * @param {import("shared/properties/store").PropertiesState} state
  */
 export function selectedShapes(state) {

@@ -1,6 +1,6 @@
 import { Controller } from "@hotwired/stimulus"
 import { getState, setProperty, subscribe } from "shared/properties/store"
-import { geometryDisplay } from "controllers/properties/display"
+import { geometryDisplay, shouldCommitField } from "controllers/properties/display"
 
 const FIELD_NAMES = ["x", "y", "width", "height", "rotation", "corner-radius"]
 
@@ -16,6 +16,7 @@ const STORE_KEYS = {
 export default class extends Controller {
   connect() {
     this.draftKey = null
+    this.draftBaseline = null
     /** @type {Map<string, HTMLInputElement>} */
     this.inputs = new Map()
 
@@ -67,6 +68,7 @@ export default class extends Controller {
     const input = event.currentTarget
     if (!(input instanceof HTMLInputElement)) return
     this.draftKey = input.dataset.prop ?? null
+    this.draftBaseline = input.value
   }
 
   onBlur = (event) => {
@@ -90,6 +92,7 @@ export default class extends Controller {
     if (event.key === "Escape") {
       event.preventDefault()
       this.draftKey = null
+      this.draftBaseline = null
       this.sync()
       this.focusCanvas()
     }
@@ -100,11 +103,18 @@ export default class extends Controller {
    */
   commit(input) {
     const name = input.dataset.prop
+    const baseline = this.draftBaseline
+    const value = input.value
     this.draftKey = null
+    this.draftBaseline = null
     if (!name) return
     const key = STORE_KEYS[name]
     if (!key) return
-    setProperty(key, input.value)
+    if (!shouldCommitField(value, baseline)) {
+      this.sync()
+      return
+    }
+    setProperty(key, value)
     this.sync()
   }
 
