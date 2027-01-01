@@ -35,6 +35,6 @@ module Hotwire
       { testid: "btn-text-align-right", align: "right", label: "Right" }
     ].freeze
 
-    FONT_WEIGHT_OPTIONS = [400, 700].freeze
+    FONT_WEIGHT_OPTIONS = [ 400, 700 ].freeze
   end
 end
