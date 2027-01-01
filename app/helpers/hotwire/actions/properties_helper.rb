@@ -12,7 +12,9 @@ module Hotwire
 
       SELECT_ACTIONS = [
         "focus->#{CONTROLLER}#focusField",
+        "blur->#{CONTROLLER}#blurField",
         "change->#{CONTROLLER}#changeSelect",
+        "keydown.enter->#{CONTROLLER}#commitOnEnter:prevent",
         "keydown.esc->#{CONTROLLER}#cancelOnEscape:prevent"
       ].join(" ").freeze
 

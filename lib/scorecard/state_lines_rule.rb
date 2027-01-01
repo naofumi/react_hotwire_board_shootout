@@ -923,7 +923,7 @@ module Scorecard
           reason: "Page shell and hydrate JSON for the actions variant. Route wiring."
         ),
         "app/helpers/hotwire/actions/properties_helper.rb" => entry(
-          sha256: "b30e0727fc0466d874b1b9cd9791d62cca3a42e391186e79314b8cdc0441f8ed",
+          sha256: "ba422765315fc3616c924167a92a28879b480b4b9239584517e97311ba64b2ff",
           react: exclude,
           hotwire: exclude,
           hotwire_actions: exclude,
