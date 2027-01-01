@@ -1,19 +1,25 @@
 import { test, type TestInfo } from "@playwright/test";
 
-export const PROPERTIES_PANEL_NOT_BUILT = "Properties panel is not built";
+export type PanelSlice = "core" | "live" | "sections";
 
-/** Projects whose compared properties panel is built enough for panel scenarios. */
-export const PROPERTIES_PANEL_BUILT: readonly string[] = [];
+/**
+ * Per-project panel slices that are built enough for their scenarios to pass.
+ * Panel PRs add only their own project's slice (`core` | `live` | `sections`).
+ */
+export const PROPERTIES_PANEL_SLICES: Record<string, readonly PanelSlice[]> = {
+  react: [],
+  hotwire: [],
+};
 
-/** Mark the scenario expected to fail on projects that have not built the panel yet. */
-export function failUnless(
+/** Mark the scenario expected to fail until every listed slice is built for this project. */
+export function requireSlices(
   testInfo: TestInfo,
-  builtProjects: readonly string[],
-  reason = PROPERTIES_PANEL_NOT_BUILT,
+  slices: readonly PanelSlice[],
 ): void {
-  test.fail(!builtProjects.includes(testInfo.project.name), reason);
-}
-
-export function requirePanel(testInfo: TestInfo): void {
-  failUnless(testInfo, PROPERTIES_PANEL_BUILT);
+  const built = PROPERTIES_PANEL_SLICES[testInfo.project.name] ?? [];
+  const missing = slices.filter((slice) => !built.includes(slice));
+  test.fail(
+    missing.length > 0,
+    `Properties panel slices not built: ${missing.join(", ") || "unknown"}`,
+  );
 }

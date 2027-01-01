@@ -289,15 +289,33 @@ Land these PRs in this order. Each PR is one concern, and each is small enough t
 1. `docs/plan-properties.md`. This PR.
 2. Shared plumbing: store module, shared SVG canvas, seed documents, page routes that hydrate and mount the canvas host, and `getPropertiesStateForTest` / `setPropertiesSelectionForTest`. No compared panel UI yet.
 3. Playwright contract suite under `e2e/properties/`. It fails until the panels exist. Round one and round two suites stay untouched.
-4. React. Panel shell, geometry fields, mixed values, empty-selection disable.
-5. The Hotwire twin of PR 4.
-6. React. Appearance fields, live geometry updates during drag/resize, field draft / Enter / Escape.
-7. The Hotwire twin of PR 6.
-8. React. Align, distribute, constraints enable rules, text section visibility and text controls.
-9. The Hotwire twin of PR 8.
+4. React. Panel shell, geometry fields, mixed values, empty-selection disable. Suite slice: `core`.
+5. The Hotwire twin of PR 4. Suite slice: `core`.
+6. React. Appearance fields, live geometry updates during drag/resize, field draft / Enter / Escape. Suite slice: `live`.
+7. The Hotwire twin of PR 6. Suite slice: `live`.
+8. React. Align, distribute, constraints enable rules, text section visibility and text controls. Suite slice: `sections`.
+9. The Hotwire twin of PR 8. Suite slice: `sections`.
 10. Benchmark harness for the commands in the rubric, including panel-unmounted frame baseline.
 11. Results and scorecard.
 12. Write-up.
+
+Panel suite unlock (PR 3): `PROPERTIES_PANEL_SLICES` in `e2e/properties/helpers/expected.ts` is `{ react: [], hotwire: [] }` holding `'core' | 'live' | 'sections'`. Each panel PR appends only its own project's slice. Scenarios call `requireSlices` with every slice they need; `test.fail` stays until all listed slices are present for that project. Scenario 1 needs no panel slice.
+
+| Scenario | Required slices |
+| --- | --- |
+| 2. Click / Mixed fill / clear disable | `core`, `live` |
+| 3. Marquee; panel matches selection | `core`, `live`, `sections` |
+| 4. Multi-select bounds; prop-x; reload | `core`, `live` |
+| 5. Corner-radius rectangles only | `core` |
+| 6. Text section visibility | `core`, `sections` |
+| 7. Align / distribute | `core`, `sections` |
+| 8. Constraints | `core`, `sections` |
+| 9. Drag live prop-x/y | `core`, `live`, `sections` |
+| 10. Resize live width/height | `core`, `live` |
+| 11. Escape / Enter / focus canvas | `core`, `live` |
+| 12. Select-all settles | `core`, `live`, `sections` |
+| 13. Empty selection no-ops | `core`, `sections` |
+| 14. Stress drag 50 | `core`, `live`, `sections` |
 
 Later PRs follow these rules.
 

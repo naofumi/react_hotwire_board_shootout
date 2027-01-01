@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { propertiesPath } from "./helpers/app";
-import { requirePanel } from "./helpers/expected";
+import { requireSlices } from "./helpers/expected";
 import {
   SEED_ELLIPSE,
   SEED_RECTANGLE,
@@ -56,7 +56,7 @@ test("1. small seed renders 40 shapes with known rectangle, ellipse, and text", 
 test("2. click select, shift-click Mixed fill, empty click clears and disables", async ({
   page,
 }, testInfo) => {
-  requirePanel(testInfo);
+  requireSlices(testInfo, ["core", "live"]);
 
   await selectShape(page, SEED_RECTANGLE.id);
   await expectPropValue(page, "x", String(SEED_RECTANGLE.x));
@@ -85,7 +85,7 @@ test("2. click select, shift-click Mixed fill, empty click clears and disables",
 });
 
 test("3. marquee select intersects; panel matches selection", async ({ page }, testInfo) => {
-  requirePanel(testInfo);
+  requireSlices(testInfo, ["core", "live", "sections"]);
 
   await marqueeSelect(page, { x: 30, y: 30 }, { x: 170, y: 130 });
   const ids = await selectedShapeIds(page);
@@ -98,7 +98,7 @@ test("3. marquee select intersects; panel matches selection", async ({ page }, t
 test("4. multi-select bounds in geometry fields; prop-x move; reload restores seed", async ({
   page,
 }, testInfo) => {
-  requirePanel(testInfo);
+  requireSlices(testInfo, ["core", "live"]);
 
   await selectShape(page, SEED_RECTANGLE.id);
   await clickShape(page, SEED_RECTANGLE_B.id, { modifiers: ["Shift"] });
@@ -137,7 +137,7 @@ test("4. multi-select bounds in geometry fields; prop-x move; reload restores se
 });
 
 test("5. corner-radius visible for rectangles only", async ({ page }, testInfo) => {
-  requirePanel(testInfo);
+  requireSlices(testInfo, ["core"]);
 
   await selectShape(page, SEED_RECTANGLE.id);
   await expect(prop(page, "corner-radius")).toBeVisible();
@@ -148,7 +148,7 @@ test("5. corner-radius visible for rectangles only", async ({ page }, testInfo) 
 });
 
 test("6. text section visible for text-only selection", async ({ page }, testInfo) => {
-  requirePanel(testInfo);
+  requireSlices(testInfo, ["core", "sections"]);
 
   await selectShape(page, SEED_TEXT.id);
   await expect(sectionText(page)).toBeVisible();
@@ -163,7 +163,7 @@ test("6. text section visible for text-only selection", async ({ page }, testInf
 test("7. align/distribute enable with 2+; align-left updates bounds x", async ({
   page,
 }, testInfo) => {
-  requirePanel(testInfo);
+  requireSlices(testInfo, ["core", "sections"]);
 
   await selectShape(page, SEED_RECTANGLE.id);
   await expectDisabled(page, "btn-align-left");
@@ -197,7 +197,7 @@ test("7. align/distribute enable with 2+; align-left updates bounds x", async ({
 test("8. constraints disabled for mixed types; toggle writes both rectangles", async ({
   page,
 }, testInfo) => {
-  requirePanel(testInfo);
+  requireSlices(testInfo, ["core", "sections"]);
 
   await selectShape(page, SEED_RECTANGLE.id);
   await clickShape(page, SEED_ELLIPSE.id, { modifiers: ["Shift"] });
@@ -223,7 +223,7 @@ test("8. constraints disabled for mixed types; toggle writes both rectangles", a
 });
 
 test("9. drag multi-selection updates prop-x/prop-y every frame", async ({ page }, testInfo) => {
-  requirePanel(testInfo);
+  requireSlices(testInfo, ["core", "live", "sections"]);
 
   await selectShape(page, SEED_RECTANGLE.id);
   await clickShape(page, SEED_RECTANGLE_B.id, { modifiers: ["Shift"] });
@@ -270,7 +270,7 @@ test("9. drag multi-selection updates prop-x/prop-y every frame", async ({ page 
 test("10. resize single rectangle updates prop-width/prop-height during gesture", async ({
   page,
 }, testInfo) => {
-  requirePanel(testInfo);
+  requireSlices(testInfo, ["core", "live"]);
 
   await selectShape(page, SEED_RECTANGLE.id);
   const seenWidth = new Set<string>();
@@ -306,7 +306,7 @@ test("10. resize single rectangle updates prop-width/prop-height during gesture"
 test("11. Escape restores draft; Enter commits opacity and focuses canvas", async ({
   page,
 }, testInfo) => {
-  requirePanel(testInfo);
+  requireSlices(testInfo, ["core", "live"]);
 
   await selectShape(page, SEED_RECTANGLE.id);
   await draftPropEscape(page, "fill", "#abcdef");
@@ -323,7 +323,7 @@ test("11. Escape restores draft; Enter commits opacity and focuses canvas", asyn
 });
 
 test("12. select-all via test hook settles panel to store rules", async ({ page }, testInfo) => {
-  requirePanel(testInfo);
+  requireSlices(testInfo, ["core", "live", "sections"]);
 
   const state = await getPropertiesState(page);
   await setPropertiesSelection(
@@ -340,7 +340,7 @@ test("12. select-all via test hook settles panel to store rules", async ({ page 
 test("13. empty selection: align, distribute, and field commits are no-ops", async ({
   page,
 }, testInfo) => {
-  requirePanel(testInfo);
+  requireSlices(testInfo, ["core", "sections"]);
 
   await clearSelection(page);
   const before = await getPropertiesState(page);
@@ -363,7 +363,7 @@ test("13. empty selection: align, distribute, and field commits are no-ops", asy
 test("14. stress document: select 50 and drag; panel tracks bounds", async ({
   page,
 }, testInfo) => {
-  requirePanel(testInfo);
+  requireSlices(testInfo, ["core", "live", "sections"]);
 
   await page.goto(propertiesPath(testInfo, STRESS_DOCUMENT_ID));
   await expect(propertiesRoot(page)).toBeVisible();
