@@ -270,7 +270,7 @@ test("9. drag multi-selection updates prop-x/prop-y every frame", async ({ page 
 test("10. resize single rectangle updates prop-width/prop-height during gesture", async ({
   page,
 }, testInfo) => {
-  requireSlices(testInfo, ["core"]);
+  requireSlices(testInfo, ["core", "live"]);
 
   await selectShape(page, SEED_RECTANGLE.id);
   const seenWidth = new Set<string>();

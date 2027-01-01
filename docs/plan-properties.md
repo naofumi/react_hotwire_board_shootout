@@ -311,7 +311,7 @@ Panel suite unlock (PR 3): `PROPERTIES_PANEL_SLICES` in `e2e/properties/helpers/
 | 7. Align / distribute | `core`, `sections` |
 | 8. Constraints | `core`, `sections` |
 | 9. Drag live prop-x/y | `core`, `live`, `sections` |
-| 10. Resize live width/height | `core` |
+| 10. Resize live width/height | `core`, `live` |
 | 11. Escape / Enter / focus canvas | `core`, `live` |
 | 12. Select-all settles | `core`, `live`, `sections` |
 | 13. Empty selection no-ops | `core`, `sections` |
