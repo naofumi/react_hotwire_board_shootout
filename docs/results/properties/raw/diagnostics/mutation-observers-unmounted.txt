@@ -1,0 +1,8 @@
+react unmounted, panel field present: false observers: 1
+    #document {"childList":true}     at InjectedScript._setupGlobalListenersRemovalDetection (<anonymous>:8233:8) |     at new InjectedScript (<anonymous>:7143:10)
+hotwire unmounted, panel field present: false observers: 5
+    HTML {"attributes":true,"childList":true,"subtree":true}     at f.start (http://127.0.0.1:3971/assets/stimulus.min-4b1e420e.js:4:5708) |     at b.start (http://127.0.0.1:3971/assets/stimulus.min-4b1e420e.js:4:7884)
+    DIV {"attributes":true,"childList":true,"subtree":true}     at f.start (http://127.0.0.1:3971/assets/stimulus.min-4b1e420e.js:4:5708) |     at b.start (http://127.0.0.1:3971/assets/stimulus.min-4b1e420e.js:4:7884)
+    DIV {"attributes":true,"attributeOldValue":true}     at k.start (http://127.0.0.1:3971/assets/stimulus.min-4b1e420e.js:4:11540) |     at C.start (http://127.0.0.1:3971/assets/stimulus.min-4b1e420e.js:4:18936)
+    DIV {"attributes":true,"childList":true,"subtree":true}     at f.start (http://127.0.0.1:3971/assets/stimulus.min-4b1e420e.js:4:5708) |     at b.start (http://127.0.0.1:3971/assets/stimulus.min-4b1e420e.js:4:7884)
+    #document {"childList":true}     at InjectedScript._setupGlobalListenersRemovalDetection (<anonymous>:8233:8) |     at new InjectedScript (<anonymous>:7143:10)

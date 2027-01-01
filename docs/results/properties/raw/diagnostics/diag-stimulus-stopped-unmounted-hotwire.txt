@@ -1,0 +1,18 @@
+# diagnostic: diag-stimulus-stopped-unmounted-hotwire
+# command: node tmp/diag-frames-stimulus-stopped.mjs --app=hotwire --runs=20 --shapes=500 --cpu=4 --panel=unmounted --base-url=http://127.0.0.1:3971
+# commit: 272de89c8b9b3ca94114d6483cdb43957517d7ec
+# start: 2027-01-01 22:20:15 JST
+# uptime before:  22:20:15 up 13:46,  0 users,  load average: 1.15, 1.15, 1.08
+shapes: 500
+cpu_throttle_rate: 4
+panel: unmounted
+frame median ms: 17.100000000000023
+frame p95 ms: 52.0
+frame max ms: 86.5
+frame slow (>20ms) count: 782
+frame failures: 0
+frame samples: 2423
+frame runs completed: 20
+# stderr:
+# exit code: 0
+# end: 2027-01-01 22:21:28 JST

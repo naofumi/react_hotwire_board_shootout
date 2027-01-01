@@ -1,0 +1,18 @@
+# diagnostic: diag-baseline-repeat-unmounted-react
+# command: node script/scorecard/properties_frames.mjs --app=react --runs=20 --shapes=500 --cpu=4 --panel=unmounted --base-url=http://127.0.0.1:3971
+# commit: 272de89c8b9b3ca94114d6483cdb43957517d7ec
+# start: 2027-01-01 22:17:55 JST
+# uptime before:  22:17:55 up 13:43,  0 users,  load average: 0.70, 1.06, 1.04
+shapes: 500
+cpu_throttle_rate: 4
+panel: unmounted
+frame median ms: 17.100000000000136
+frame p95 ms: 34.59999999999991
+frame max ms: 52.5
+frame slow (>20ms) count: 320
+frame failures: 0
+frame samples: 2489
+frame runs completed: 20
+# stderr:
+# exit code: 0
+# end: 2027-01-01 22:18:55 JST

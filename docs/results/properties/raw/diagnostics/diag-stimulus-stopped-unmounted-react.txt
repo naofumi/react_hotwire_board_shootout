@@ -1,0 +1,18 @@
+# diagnostic: diag-stimulus-stopped-unmounted-react
+# command: node tmp/diag-frames-stimulus-stopped.mjs --app=react --runs=20 --shapes=500 --cpu=4 --panel=unmounted --base-url=http://127.0.0.1:3971
+# commit: 272de89c8b9b3ca94114d6483cdb43957517d7ec
+# start: 2027-01-01 22:21:28 JST
+# uptime before:  22:21:28 up 13:47,  0 users,  load average: 1.07, 1.13, 1.08
+shapes: 500
+cpu_throttle_rate: 4
+panel: unmounted
+frame median ms: 17.09999999999991
+frame p95 ms: 34.59999999999991
+frame max ms: 52.600000000000364
+frame slow (>20ms) count: 303
+frame failures: 0
+frame samples: 2420
+frame runs completed: 20
+# stderr:
+# exit code: 0
+# end: 2027-01-01 22:22:26 JST

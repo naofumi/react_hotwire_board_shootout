@@ -1,0 +1,34 @@
+# command: bin/scorecard properties-state-lines --app=hotwire
+# cwd: /workspace/shootout-canvas-bench/repo
+# commit: 272de89c8b9b3ca94114d6483cdb43957517d7ec
+# start: 2027-01-01 21:36:27 JST
+# uptime before:  21:36:27 up 13:02,  0 users,  load average: 0.78, 0.35, 0.20
+# nproc: 8
+# ---- stdout ----
+command: bin/scorecard properties-state-lines --app=hotwire
+commit: 272de89c8b9b3ca94114d6483cdb43957517d7ec
+machine: host=grok-bot-vm-414746930 uname=Linux 6.12.115+ x86_64
+worktree: clean
+node: v22.24.0
+ruby: ruby 3.3.14 (2026-11-19 revision f4c37f481b) [x86_64-linux]
+playwright: Version 1.65.2
+browser: chromium 159.0.8154.6
+rule: Count non-blank, non-comment source lines in the compared panel code whose job is subscribing to the store, deriving mixed/enable/visibility display state, holding field drafts, or writing store actions from control events. Scan only panel trees, symmetrically: React frontend/properties/** excluding tests; Hotwire app/javascript/controllers/properties/** excluding tests, app/views/hotwire/properties/**, and app/helpers/hotwire/properties_helper.rb. Do not count the shared store module, the shared canvas renderer, Rails seed/boot, CSS, tests, or route wiring. Do not count markup that only places data-testid hooks without conditional logic. Exclude frontend/shared/properties/ entirely. Control-list constants that only describe which controls to render (align/distribute/constraint/text-align lists of test ids, labels, and option values) are excluded on both sides; they describe markup, not state. Key maps that translate field names to store keys (STORE_KEYS, CONSTRAINT_STORE_KEYS, and the like) still count as state wiring. React panel components use line excepts for JSX render markup and attribute bindings; Hotwire uses line excepts for the direct-equivalent DOM paint lines that set input.value/disabled/checked/indeterminate/hidden or aria-pressed from already-derived display state. Each scanned source file is locked to the bytes this rule names. A whole-file include counts every code line in that file. A line include counts only the listed code lines. A line except skips listed paint/markup lines. If a scanned file is missing from this rule, or a locked file's bytes changed, state_lines is not measured.
+panel_code_lines: 595
+state_lines: 387
+counted app/javascript/controllers/properties/display.js: 146
+counted app/javascript/controllers/properties/display.js reason: Derives Hotwire mixed/enable/visibility display state from the store. ALIGN_EDGES/DISTRIBUTE_AXES/TEXT_ALIGNS control-list constants are excepted (markup, not state); STORE_KEYS maps still count. React does not run it.
+counted app/javascript/controllers/properties/fields_controller.js: 241
+counted app/javascript/controllers/properties/fields_controller.js reason: Subscribes Hotwire to the store, holds field drafts, and writes store actions from control events. DOM paint lines that set input.value/disabled/checked/indeterminate/hidden or aria-pressed from derived display (direct equivalent of React JSX attribute bindings) are excepted. React does not run it.
+borderline app/helpers/hotwire/properties_helper.rb: exclude. Control-list constants that only feed markup loops (align/distribute/constraint/text-align). Same class as React ALIGN_DISTRIBUTE_ACTIONS/TEXT_ALIGN_ACTIONS/CONSTRAINT_FIELDS; excluded on both sides.
+borderline app/javascript/controllers/properties/mount_controller.js: exclude. Boots the shared canvas host. Shared plumbing wiring, not panel state logic.
+borderline app/views/hotwire/properties/_panel.html.erb: exclude. Markup that places data-testid hooks without panel state/update logic.
+borderline frontend/properties/PropertiesPanel.tsx: exclude. Holds React store subscription wiring and derived view calls. ALIGN_DISTRIBUTE_ACTIONS/TEXT_ALIGN_ACTIONS control-list constants and JSX render markup/attribute bindings are excepted (markup, not state). Hotwire excludes the same class of lists and DOM paint. Hotwire does not run it.
+borderline frontend/properties/mount.tsx: exclude. Boots the shared canvas and mounts the React root. Route and host wiring, not panel state logic.
+# ---- stderr ----
+# ---- end ----
+# end: 2027-01-01 21:36:29 JST
+# exit code: 0
+# uptime after:  21:36:29 up 13:02,  0 users,  load average: 0.78, 0.35, 0.20
+# notes: none
+# worktree after: 
