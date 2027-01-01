@@ -1,4 +1,7 @@
-import { deriveGeometryView } from "./selectionView";
+import {
+  deriveAppearanceView,
+  deriveGeometryView,
+} from "./selectionView";
 import { PropertyField } from "./PropertyField";
 import {
   PropertiesStateContext,
@@ -8,6 +11,7 @@ import {
 export function PropertiesPanel() {
   const state = usePropertiesState();
   const geometry = deriveGeometryView(state);
+  const appearance = deriveAppearanceView(state);
 
   return (
     <PropertiesStateContext.Provider value={state}>
@@ -58,6 +62,50 @@ export function PropertiesPanel() {
               disabled={geometry.cornerRadius.disabled}
             />
           ) : null}
+        </section>
+        <section className="properties-section" aria-label="Appearance">
+          <PropertyField
+            testId="prop-fill"
+            label="Fill"
+            storeKey="fill"
+            value={appearance.fill.value}
+            disabled={appearance.fill.disabled}
+          />
+          <PropertyField
+            testId="prop-fill-opacity"
+            label="Fill opacity"
+            storeKey="fillOpacity"
+            value={appearance.fillOpacity.value}
+            disabled={appearance.fillOpacity.disabled}
+          />
+          <PropertyField
+            testId="prop-stroke"
+            label="Stroke"
+            storeKey="stroke"
+            value={appearance.stroke.value}
+            disabled={appearance.stroke.disabled}
+          />
+          <PropertyField
+            testId="prop-stroke-width"
+            label="Stroke width"
+            storeKey="strokeWidth"
+            value={appearance.strokeWidth.value}
+            disabled={appearance.strokeWidth.disabled}
+          />
+          <PropertyField
+            testId="prop-stroke-opacity"
+            label="Stroke opacity"
+            storeKey="strokeOpacity"
+            value={appearance.strokeOpacity.value}
+            disabled={appearance.strokeOpacity.disabled}
+          />
+          <PropertyField
+            testId="prop-opacity"
+            label="Opacity"
+            storeKey="opacity"
+            value={appearance.opacity.value}
+            disabled={appearance.opacity.disabled}
+          />
         </section>
       </div>
     </PropertiesStateContext.Provider>
