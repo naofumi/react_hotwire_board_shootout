@@ -10,7 +10,7 @@ Round three includes the following.
 
 - A right-hand properties panel that reads and writes selection and document state. Think Figma's properties panel, Excalidraw's shape properties, or Linear's issue side panel.
 - Both apps use the same client store shape and the same store actions. The measured difference is the reactivity and rendering model, not state-management design.
-- Shared state fans out to many interdependent controls (a few dozen, listed in section 3). Multi-select shows `Mixed` when values disagree. Geometry fields update every frame while the selection is dragged or resized on the shared canvas. Derived enable, disable, and visibility rules gate controls. Editing a field writes to every selected shape that owns that property.
+- Shared state fans out to many interdependent controls (a few dozen, listed in section 3). Non-geometry fields show `Mixed` when values disagree. With 2+ shapes selected, `prop-x` / `prop-y` / `prop-width` / `prop-height` show the selection bounding box (Figma-style) and update every frame during drag or resize. Derived enable, disable, and visibility rules gate controls. Editing a field writes through the store actions below.
 - The drawing surface is shared plumbing: one vanilla SVG renderer, fed from the store, mounted by both apps. It supports click-select, shift-click toggle, marquee select, drag-move, and resize so the panel has something to bind to. It is not compared and not scored as a product surface.
 - Seed load only. After hydrate, all edits stay in the client store. No save API, no optimistic queue, no undo stack.
 
@@ -111,12 +111,21 @@ The shared module exposes at least:
 - `select(ids)` — replace selection.
 - `toggleSelect(id)` — shift-click toggle.
 - `clearSelection()`.
-- `moveBy(dx, dy)` — add delta to every selected shape's `x` / `y`. Used during drag and on commit.
+- `selectionBounds(state)` — pure selector. Returns `null` when selection is empty; otherwise `{ x, y, width, height }` as `min x`, `min y`, and the axis-aligned bounds width / height of every selected shape. Belongs in the shared store module, not in either panel.
+- `moveBy(dx, dy)` — add delta to every selected shape's `x` / `y`. Used during drag and when committing multi-select `prop-x` / `prop-y`.
 - `resizeTo(id, bounds)` — set `x` / `y` / `width` / `height` on one shape (single-select resize).
-- `setProperty(key, value)` — write to every selected shape that owns `key` (see ownership below). No-op on empty selection.
+- `setProperty(key, value)` — see write rules below. No-op on empty selection.
 - `align(edge)` — `left` \| `center` \| `right` \| `top` \| `middle` \| `bottom`. Requires 2+ selected shapes. Aligns selected bounds to the selection bounding box.
 - `distribute(axis)` — `horizontal` \| `vertical`. Requires 2+ selected shapes. Even gaps between bounds along that axis.
 - `subscribe(listener)` / `getState()` — for React `useSyncExternalStore` and Stimulus controllers.
+
+`setProperty` write rules:
+
+- `x` or `y`, one selected shape: set that shape's field to `value`.
+- `x` or `y`, 2+ selected: `moveBy` the delta from the current `selectionBounds` so the bounds' `x` or `y` lands on `value`. Relative offsets inside the selection stay.
+- `width` or `height`, one selected shape: set that shape's field (clamped).
+- `width` or `height`, 2+ selected: no-op this round. The panel disables those inputs; there is no multi-select scale.
+- Every other key: write to every selected shape that owns that key.
 
 Property keys and ownership:
 
@@ -132,9 +141,16 @@ Constraints are stored flags only. The shared canvas does not run a constraints 
 
 Numeric geometry writes round to integers. Opacity fields clamp to `[0, 1]`. `width` and `height` clamp to a minimum of `1`. Invalid numeric parses are ignored (store unchanged).
 
-### Mixed values
+### Mixed values and geometry display
 
-For a displayed field, collect the owned values from the selection. If the collection is empty, the field shows `""` and is disabled. If every value is strictly equal, show that value. Otherwise show the literal string `Mixed`.
+Empty selection: every field shows `""` and is disabled.
+
+`prop-x`, `prop-y`, `prop-width`, `prop-height`:
+
+- One selected shape: that shape's own `x` / `y` / `width` / `height`.
+- 2+ selected shapes: the `selectionBounds` values (`x`, `y`, `width`, `height`). Do not show `Mixed` for these four fields. Follow Figma: the panel shows the selection box, which moves and resizes as the selection does.
+
+`prop-rotation` and every other non-geometry field: collect the owned values from the selection. If the collection is empty, show `""` and disable. If every value is strictly equal, show that value. Otherwise show the literal string `Mixed`.
 
 Booleans (constraints): if all owned values are `true`, checked; if all `false`, unchecked; if they disagree, the control shows an indeterminate / mixed state and `data-mixed="true"`.
 
@@ -145,6 +161,7 @@ Align and distribute buttons do not show mixed values.
 | Control group | Rule |
 | --- | --- |
 | Entire panel fields | Disabled when selection is empty. |
+| `prop-width`, `prop-height` | Display follows the geometry rules above. Editable only when exactly one shape is selected. Disabled (still showing bounds) when `selectedIds.length >= 2`. |
 | `prop-corner-radius` | Visible only when selection is non-empty and every selected shape is a `rectangle`. |
 | Text section (`section-text` and its fields) | Visible only when selection is non-empty and every selected shape is `text`. |
 | Align and distribute buttons | Enabled only when `selectedIds.length >= 2`. |
@@ -152,7 +169,10 @@ Align and distribute buttons do not show mixed values.
 
 ### Live updates
 
-While the shared canvas runs a move or resize gesture, the store updates shape geometry on every pointer move. The panel's `prop-x`, `prop-y`, `prop-width`, and `prop-height` must reflect store state on every animation frame during that gesture.
+While the shared canvas runs a move or resize gesture, the store updates shape geometry on every pointer move. On every animation frame during that gesture:
+
+- `prop-x`, `prop-y`, `prop-width`, and `prop-height` must show the current single-shape geometry or `selectionBounds`, matching the store.
+- Every other panel field (fill, stroke, opacity, constraints, text, rotation, corner radius, and the rest) must stay consistent with the store's mixed / concrete / enable / visibility rules for the current selection. Implementations that recompute those derived values on every move are measured honestly; skipping that work to cheapen the drag is out of contract for the scored rows that say so.
 
 If a properties field is focused for edit, store-driven updates do not overwrite that field's draft. Other fields still update. Blur without Enter commits the draft (same as Enter). Escape cancels the draft, restores the store-derived display value, and returns focus to the shared canvas host.
 
@@ -210,7 +230,7 @@ That is thirty-one panel controls plus section hooks. Do not add more without ch
 
 Load with `bin/rails db:seed` in development and in test. Stable ids.
 
-1. Document `Properties small` — **40** shapes. Mix of rectangles, ellipses, and text. Fixed geometry and style values so the suite can assert mixed fills, mixed sizes, and type-gated controls by known ids.
+1. Document `Properties small` — **40** shapes. Mix of rectangles, ellipses, and text. Fixed geometry and style values so the suite can assert selection bounds, mixed fills / rotations, and type-gated controls by known ids.
 2. Document `Properties stress` — **500** shapes. Same mix. Used for latency and frame rows at `N = 500`. The contract suite uses `Properties small` unless a scenario names the stress document.
 
 No write-back. Reload restores the seed by re-hydrating the page.
@@ -224,17 +244,17 @@ One Playwright project has two base URL patterns, `/react/properties/:id` and `/
 1. Small seed renders 40 shapes. Known rectangle, ellipse, and text fixtures are present with seed geometry and styles.
 2. Click select one shape. Panel fields show that shape's values. Shift-click a second shape with a different fill. `prop-fill` shows `Mixed`. Click empty space clears selection; geometry fields are empty and disabled.
 3. Marquee select catches intersecting shapes. Properties match the resulting selection.
-4. Select two rectangles with different `x`. `prop-x` shows `Mixed`. Commit a new `prop-x` with Enter. Both shapes move to that `x`. Canvas and panel agree. Reload restores the seed (no persistence).
+4. Select two rectangles with different `x`. `prop-x` / `prop-y` / `prop-width` / `prop-height` show `selectionBounds` (not `Mixed`). `prop-width` and `prop-height` are disabled. Commit a new `prop-x` with Enter. The selection moves so its bounds `x` equals that value; relative offsets stay. Canvas and panel agree. Reload restores the seed (no persistence).
 5. Select one rectangle. `prop-corner-radius` is visible. Add an ellipse to the selection. `prop-corner-radius` hides.
 6. Select only text. `section-text` is visible. Select a rectangle. `section-text` hides.
-7. Select one shape. Align and distribute buttons are disabled. Select a second. They enable. `btn-align-left` lines up both `x` values to the selection's left bound.
+7. Select one shape. Align and distribute buttons are disabled. Select a second. They enable. `btn-align-left` lines up both shapes to the selection's left bound; panel `prop-x` becomes that bounds `x`.
 8. Select mixed types. Constraint toggles are disabled (`disabled` attribute). Select two rectangles. Constraint toggles enable. Toggle `prop-constraint-left`; both rectangles get `constraintLeft: true` in `getPropertiesStateForTest()`.
-9. Drag a multi-selection on the canvas. During the drag, `prop-x` and `prop-y` change every frame (harness samples at least three distinct values before pointer-up). On pointer-up, panel and canvas match the store.
+9. Drag a multi-selection on the canvas. During the drag, `prop-x` and `prop-y` change every frame with the moving bounds (harness samples at least three distinct values before pointer-up). Non-geometry fields stay consistent with the store throughout. On pointer-up, panel and canvas match the store.
 10. Resize a single rectangle by a handle. `prop-width` and `prop-height` update during the gesture. Final panel values match the store.
 11. Focus `prop-fill`, type a new hex, press Escape. Value restores. Focus `prop-opacity`, type `0.5`, press Enter. All selected shapes get `opacity: 0.5`. Focus returns to the canvas host.
-12. Select-all via `setPropertiesSelectionForTest` on the small document. Panel settles: mixed or concrete values for geometry and appearance match the store; type-gated sections follow the rules above.
+12. Select-all via `setPropertiesSelectionForTest` on the small document. Panel settles: geometry fields show `selectionBounds`; appearance and other fields show mixed or concrete values matching the store; type-gated sections follow the rules above.
 13. Empty selection: align, distribute, and field commits are no-ops and do not throw.
-14. On the stress document, select 50 shapes and drag. Panel geometry fields remain coherent with the store at pointer-up.
+14. On the stress document, select 50 shapes and drag. Panel geometry fields track `selectionBounds` and remain coherent with the store at pointer-up.
 
 ## 5. Rubric
 
@@ -248,13 +268,13 @@ These commands are named now. The harness PR will implement them. Until that PR 
 
 | Interval | Definition | Command |
 | --- | --- | --- |
-| Drag panel fan-out | From each store geometry write during a drag of `N` selected shapes to the first animation frame on which every of `prop-x`, `prop-y`, `prop-width`, and `prop-height` matches the store for the selection. `N` in `1`, `50`, `500`. CPU `1` and `4`. Stress document. | `bin/scorecard properties-latency --app=react\|hotwire --interval=drag-fanout --shapes=1\|50\|500 --cpu=1\|4 --runs=20` |
-| Select-all to panel settled | From `setPropertiesSelectionForTest` selecting all stress shapes to the first frame where panel mixed/concrete values and enable/visibility match the store. CPU `1` and `4`. | `bin/scorecard properties-latency --app=react\|hotwire --interval=select-all --cpu=1\|4 --runs=20` |
-| Field edit to canvas+panel settled | From Enter on `prop-x` with `N` selected shapes to the first frame where store, canvas shape attributes, and panel display all show the committed value. `N` in `1`, `50`, `500`. CPU `1`. | `bin/scorecard properties-latency --app=react\|hotwire --interval=field-edit --shapes=1\|50\|500 --cpu=1 --runs=20` |
+| Drag panel fan-out | From each store geometry write during a drag of `N` selected shapes to the first animation frame on which `prop-x`, `prop-y`, `prop-width`, and `prop-height` match the store's single-shape geometry or `selectionBounds`, and every other panel field still matches the store's mixed / concrete / enable / visibility state for that selection. `N` in `1`, `50`, `500`. CPU `1` and `4`. Stress document. | `bin/scorecard properties-latency --app=react\|hotwire --interval=drag-fanout --shapes=1\|50\|500 --cpu=1\|4 --runs=20` |
+| Select-all to panel settled | From `setPropertiesSelectionForTest` selecting all stress shapes to the first frame where panel bounds / mixed / concrete values and enable/visibility match the store. CPU `1` and `4`. | `bin/scorecard properties-latency --app=react\|hotwire --interval=select-all --cpu=1\|4 --runs=20` |
+| Field edit to canvas+panel settled | From Enter on `prop-x` with `N` selected shapes to the first frame where store, canvas shape attributes, and panel `prop-x` (bounds `x` when `N > 1`) all show the committed landing value. `N` in `1`, `50`, `500`. CPU `1`. | `bin/scorecard properties-latency --app=react\|hotwire --interval=field-edit --shapes=1\|50\|500 --cpu=1 --runs=20` |
 
 This row is not measured.
 
-**Frame timing attributable to panel updates.** Measure median and p95 frame time during a scripted drag of `N` selected shapes (`N` in `1`, `50`, `500`) at CPU `1` and `4`, at least 20 runs. Run once with the properties panel mounted, and once with the panel unmounted (canvas + store only). Report both, and report `mounted - unmounted` as the panel-attributed delta. Frames come from `requestAnimationFrame` timestamps via Playwright CDP, same method as round two. The command is `bin/scorecard properties-frames --app=react|hotwire --shapes=1|50|500 --cpu=1|4 --runs=20 --panel=mounted|unmounted`. This row is not measured.
+**Frame timing attributable to panel updates.** Measure median and p95 frame time during a scripted drag of `N` selected shapes (`N` in `1`, `50`, `500`) at CPU `1` and `4`, at least 20 runs. Run once with the properties panel mounted, and once with the panel unmounted (canvas + store only). Report both, and report `mounted - unmounted` as the panel-attributed delta. During the mounted run, the panel must keep geometry fields on `selectionBounds` (or the single shape) and keep every other panel field consistent with the store on each frame, same honesty rule as drag-fanout. Frames come from `requestAnimationFrame` timestamps via Playwright CDP, same method as round two. The command is `bin/scorecard properties-frames --app=react|hotwire --shapes=1|50|500 --cpu=1|4 --runs=20 --panel=mounted|unmounted`. This row is not measured.
 
 **Lines of panel state/update logic.** The counting rule is fixed before anyone counts. Count non-blank, non-comment source lines in the compared panel code whose job is subscribing to the store, deriving mixed/enable/visibility display state, holding field drafts, or writing store actions from control events. Do not count the shared store module, the shared canvas renderer, Rails seed/boot, CSS, tests, or route wiring. Do not count markup that only places `data-testid` hooks without conditional logic. Write the rule into the scorecard raw output before the first count. List every counted file. List any borderline file with the include or exclude decision. The command is `bin/scorecard properties-state-lines --app=react|hotwire`. This row is not measured.
 
@@ -284,7 +304,7 @@ Later PRs follow these rules.
 - Follow the poteto-mode bar. Simple code, no slop comments, and verified work. Run interrogate or blast-radius on a non-trivial diff before calling a PR ready.
 - Naofumi reviews and merges. Agents do not merge, do not force-push, and do not touch `main`.
 - No feature work goes beyond this clone. Do not widen scope without asking.
-- Phase 2 for this round is PRs 2 through 12. It does not start until Naofumi says go.
+- Phase 2 for this round is PRs 2 through 12. Naofumi approved building on 2027-01-01: after this plan merges, proceed with those PRs.
 - Round one and round two apps, suites, and scorecard commands stay green. Properties work must not change their behaviour.
 
 ## 7. Open questions
