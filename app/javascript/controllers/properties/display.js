@@ -1,5 +1,15 @@
 import { selectionBounds } from "shared/properties/store"
 
+/** @type {Record<string, string>} */
+export const APPEARANCE_STORE_KEYS = {
+  fill: "fill",
+  "fill-opacity": "fillOpacity",
+  stroke: "stroke",
+  "stroke-width": "strokeWidth",
+  "stroke-opacity": "strokeOpacity",
+  opacity: "opacity",
+}
+
 /**
  * @param {readonly unknown[]} values
  * @returns {unknown | "Mixed" | ""}
@@ -80,5 +90,37 @@ export function geometryDisplay(state) {
       disabled: !allRectangles,
       hidden: !allRectangles,
     },
+  }
+}
+
+/**
+ * @param {import("shared/properties/store").PropertiesState} state
+ * @returns {Record<string, { value: string, disabled: boolean }>}
+ */
+export function appearanceDisplay(state) {
+  const selected = selectedShapes(state)
+  const empty = selected.length === 0
+  /** @type {Record<string, { value: string, disabled: boolean }>} */
+  const display = {}
+
+  for (const [name, key] of Object.entries(APPEARANCE_STORE_KEYS)) {
+    display[name] = {
+      value: empty
+        ? ""
+        : displayString(mixedValue(selected.map((shape) => shape[key]))),
+      disabled: empty,
+    }
+  }
+
+  return display
+}
+
+/**
+ * @param {import("shared/properties/store").PropertiesState} state
+ */
+export function panelDisplay(state) {
+  return {
+    ...geometryDisplay(state),
+    ...appearanceDisplay(state),
   }
 }
