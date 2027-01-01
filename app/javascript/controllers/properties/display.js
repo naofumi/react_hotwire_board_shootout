@@ -82,3 +82,61 @@ export function geometryDisplay(state) {
     },
   }
 }
+
+/**
+ * @param {import("shared/properties/store").PropertiesState} state
+ * @returns {Record<string, { value: string, disabled: boolean }>}
+ */
+export function appearanceDisplay(state) {
+  const selected = selectedShapes(state)
+  const empty = selected.length === 0
+  const disabled = empty
+
+  if (empty) {
+    return {
+      fill: { value: "", disabled },
+      "fill-opacity": { value: "", disabled },
+      stroke: { value: "", disabled },
+      "stroke-width": { value: "", disabled },
+      "stroke-opacity": { value: "", disabled },
+      opacity: { value: "", disabled },
+    }
+  }
+
+  return {
+    fill: {
+      value: displayString(mixedValue(selected.map((shape) => shape.fill))),
+      disabled,
+    },
+    "fill-opacity": {
+      value: displayString(mixedValue(selected.map((shape) => shape.fillOpacity))),
+      disabled,
+    },
+    stroke: {
+      value: displayString(mixedValue(selected.map((shape) => shape.stroke))),
+      disabled,
+    },
+    "stroke-width": {
+      value: displayString(mixedValue(selected.map((shape) => shape.strokeWidth))),
+      disabled,
+    },
+    "stroke-opacity": {
+      value: displayString(mixedValue(selected.map((shape) => shape.strokeOpacity))),
+      disabled,
+    },
+    opacity: {
+      value: displayString(mixedValue(selected.map((shape) => shape.opacity))),
+      disabled,
+    },
+  }
+}
+
+/**
+ * @param {import("shared/properties/store").PropertiesState} state
+ */
+export function panelDisplay(state) {
+  return {
+    ...geometryDisplay(state),
+    ...appearanceDisplay(state),
+  }
+}

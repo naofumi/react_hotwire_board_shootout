@@ -89,6 +89,10 @@
   gap: 8px;
 }
 
+.properties-section + .properties-section {
+  margin-top: 16px;
+}
+
 .properties-field {
   display: flex;
   flex-direction: column;

@@ -16,6 +16,8 @@ class Properties::HotwirePageTest < ActionDispatch::IntegrationTest
     assert_select "[data-testid=properties-panel][data-controller=?]", "properties--geometry"
     assert_select "[data-testid=prop-x]"
     assert_select "[data-testid=prop-corner-radius]"
+    assert_select "[data-testid=prop-fill]"
+    assert_select "[data-testid=prop-opacity]"
     assert_select "script#properties-document-data[type='application/json']"
     assert_match(/"title":"Properties small"/, response.body)
     assert_match %r{href="/assets/properties[^"]*\.css"}, response.body
