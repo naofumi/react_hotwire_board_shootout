@@ -24,7 +24,7 @@ Shared JS, page CSS, vendor JS, other JS, and `panel_code_lines` are reported in
 
 ### Call rules
 
-**Latency (drag-fanout, select-all, field-edit).** Same post-hoc spread rule as [`docs/results-canvas.md`](results-canvas.md) / [`docs/results.md`](results.md): an interval is within noise when the absolute difference of the two medians is smaller than the wider sample range. A sample range is the largest printed sample minus the smallest printed sample for that app and that interval. Otherwise the lower median wins.
+**Latency (drag-fanout, select-all, field-edit).** Same post-hoc spread rule as [`docs/results-canvas.md`](results-canvas.md) / [`docs/results.md`](results.md): an interval is within noise when the absolute difference of the two medians is smaller than the wider sample range. A sample range is the largest printed sample minus the smallest printed sample for that app and that interval. Otherwise the lower median wins. The range rule is crude with 20 runs and an outlier; the sample-overlap lines under each latency cell show how many React samples sit below the Hotwire minimum and how many Hotwire samples sit above the React maximum so readers can see the separation.
 
 **Frame timing.** Same rule as the canvas round in [`docs/results-canvas.md`](results-canvas.md). Chromium was launched with `--disable-frame-rate-limit` and `--disable-gpu-vsync`, yet many medians still sit near 16.7–17.3 ms, so median frame time largely reflects the frame clock and the p95 / max / slow-frame columns carry the differences. Call rule: if at least one median is below 16.7 ms, the lower median wins. If both medians sit in 16.7–17.3 ms inclusive of the printed values in that band, compare p95 (lower wins); if the absolute p95 gap is under 1 ms and the absolute slow-count gap is under 10, call a tie; otherwise lower p95 wins, then lower slow count, then lower max. Printed medians of the form `16.6999…` are treated as the 16.7 ms clock edge (in band).
 
@@ -89,12 +89,12 @@ Shapes=500 cpu=1 has fewer samples than the other drag-fanout configs (React 68,
 
 Worked calls (absolute median gap vs wider sample range):
 
-- shapes=1 cpu=1: gap 0.10009765625; wider React range 8.300048828125 − 1.699951171875 = 6.60009765625; within noise.
-- shapes=1 cpu=4: gap 0.199951171875; wider Hotwire range 23.400146484375 − 5.800048828125 = 17.60009765625; within noise.
-- shapes=50 cpu=1: gap 0.10009765625; wider Hotwire range 8.7998046875 − 2.699951171875 = 6.099853515625; within noise.
-- shapes=50 cpu=4: gap 0.699951171875; wider Hotwire range 29.599853515625 − 8.300048828125 = 21.2998046875; within noise.
-- shapes=500 cpu=1: gap 0.1500244140625; wider Hotwire range 15.0 − 4.900146484375 = 10.099853515625; within noise.
-- shapes=500 cpu=4: gap 0.7000732421875; wider React range 49.10009765625 − 9.2001953125 = 39.89990234375; within noise.
+- shapes=1 cpu=1: gap 0.10009765625; wider React range 8.300048828125 − 1.699951171875 = 6.60009765625; within noise. Sample overlap: React below Hotwire min 1.7998046875 = 2/493; Hotwire above React max 8.300048828125 = 0/491.
+- shapes=1 cpu=4: gap 0.199951171875; wider Hotwire range 23.400146484375 − 5.800048828125 = 17.60009765625; within noise. Sample overlap: React below Hotwire min 5.800048828125 = 4/480; Hotwire above React max 13.10009765625 = 5/480.
+- shapes=50 cpu=1: gap 0.10009765625; wider Hotwire range 8.7998046875 − 2.699951171875 = 6.099853515625; within noise. Sample overlap: React below Hotwire min 2.699951171875 = 0/419; Hotwire above React max 8.60009765625 = 1/396.
+- shapes=50 cpu=4: gap 0.699951171875; wider Hotwire range 29.599853515625 − 8.300048828125 = 21.2998046875; within noise. Sample overlap: React below Hotwire min 8.300048828125 = 0/478; Hotwire above React max 24.39990234375 = 1/473.
+- shapes=500 cpu=1: gap 0.1500244140625; wider Hotwire range 15.0 − 4.900146484375 = 10.099853515625; within noise. Sample overlap: React below Hotwire min 4.900146484375 = 0/68; Hotwire above React max 14.5 = 1/125.
+- shapes=500 cpu=4: gap 0.7000732421875; wider React range 49.10009765625 − 9.2001953125 = 39.89990234375; within noise. Sample overlap: React below Hotwire min 18.699951171875 = 1/480; Hotwire above React max 49.10009765625 = 1/480.
 
 This rubric row has no winner under the spread rule.
 
@@ -113,9 +113,9 @@ Both cpu settings printed `select-all failures: 0`, `select-all samples: 20`, an
 | 1 | 6.5 | 17.099853515625 | 4.300048828125 | 17.10009765625 | 13.4998779296875 | 17.0 | 7.60009765625 | 17.300048828125 | within noise |
 | 4 | 20.3499755859375 | 25.89990234375 | 18.0 | 32.2001953125 | 49.349853515625 | 62.400146484375 | 31.89990234375 | 68.699951171875 | within noise |
 
-cpu=1: gap 6.9998779296875; wider React range 17.10009765625 − 4.300048828125 = 12.800048828125; within noise.
+cpu=1: gap 6.9998779296875; wider React range 17.10009765625 − 4.300048828125 = 12.800048828125; within noise. Sample overlap: React below Hotwire min 7.60009765625 = 13/20; Hotwire above React max 17.10009765625 = 1/20.
 
-cpu=4: gap 28.9998779296875; wider Hotwire range 68.699951171875 − 31.89990234375 = 36.800048828125; within noise.
+cpu=4: gap 28.9998779296875; wider Hotwire range 68.699951171875 − 31.89990234375 = 36.800048828125; within noise. Sample overlap: React below Hotwire min 31.89990234375 = 19/20; Hotwire above React max 32.2001953125 = 19/20.
 
 With only 20 runs, a single high outlier pulls p95 next to max (p95 is the second-largest sample in each of these files).
 
@@ -135,11 +135,11 @@ Every command printed `field-edit failures: 0`, `field-edit samples: 20`, `cpu_t
 | 50 | 3.5499267578125 | 16.400146484375 | 2.5 | 17.0 | 3.5 | 6.10009765625 | 3.0 | 14.7001953125 | within noise |
 | 500 | 8.5 | 14.900146484375 | 7.400146484375 | 16.699951171875 | 13.199951171875 | 18.7998046875 | 11.599853515625 | 19.2998046875 | within noise |
 
-shapes=1: gap 0.2998046875; wider React range 17.2998046875 − 2.099853515625 = 15.199951171875; within noise.
+shapes=1: gap 0.2998046875; wider React range 17.2998046875 − 2.099853515625 = 15.199951171875; within noise. Sample overlap: React below Hotwire min 1.800048828125 = 0/20; Hotwire above React max 17.2998046875 = 0/20.
 
-shapes=50: gap 0.0499267578125; wider React range 17.0 − 2.5 = 14.5; within noise.
+shapes=50: gap 0.0499267578125; wider React range 17.0 − 2.5 = 14.5; within noise. Sample overlap: React below Hotwire min 3.0 = 3/20; Hotwire above React max 17.0 = 0/20.
 
-shapes=500: gap 4.699951171875; wider React range 16.699951171875 − 7.400146484375 = 9.2998046875; within noise.
+shapes=500: gap 4.699951171875; wider React range 16.699951171875 − 7.400146484375 = 9.2998046875; within noise. Sample overlap: React below Hotwire min 11.599853515625 = 18/20; Hotwire above React max 16.699951171875 = 3/20.
 
 Same 20-run note as select-all: p95 sits on the second-largest sample, close to max when an outlier is present.
 
@@ -175,6 +175,8 @@ As-run numbers below include page framework overhead on each app (Hotwire loads 
 | 500 | 4 | unmounted | 17.09999999999991 | 34.0 | 69.0 | 133 | 2268 | 17.299999999999955 | 51.90000000000009 | 86.10000000000036 | 780 | 2335 | React wins |
 
 At shapes=500 cpu=4 unmounted, React slow-frame count is 133 and Hotwire is 780, even though both apps use the same shared canvas renderer. React wins that cell on p95 (34.0 vs 51.90000000000009) and slow count. React wins this rubric row on the as-run numbers (including page framework overhead).
+
+React's unmounted slow count at shapes=500 cpu=4 varied between runs of the same config: 133 (as-run), 320 (`diag-baseline-repeat`), 303 (`diag-stimulus-stopped` React; same page since `Stimulus.stop()` is a no-op there), 326 (`diag-mo-disconnected`). Hotwire stayed 780–782 across as-run (780), `diag-baseline-repeat` (781), `diag-stimulus-stopped` (782), and `diag-equal-viewport` retry2 (780). The 133 vs 780 as-run cell overstates the gap versus the repeats; the React win stands on p95 and every repeat.
 
 `mounted − unmounted` is not presented as panel cost here. The unmounted baselines already differ across apps, so subtracting them would not isolate panel work.
 
