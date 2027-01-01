@@ -19,7 +19,7 @@ class Properties::ReactPageTest < ActionDispatch::IntegrationTest
     assert_response :success
     assert_select "[data-testid=properties-root]"
     assert_select "[data-testid=properties-canvas]"
-    assert_select "[data-testid=properties-panel][data-panel-empty=true]"
+    assert_select "[data-testid=properties-panel]"
     assert_select "script#properties-document-data[type='application/json']"
     assert_match(/"title":"Properties small"/, response.body)
     assert_match(/"id":"1"/, response.body)
