@@ -1,7 +1,6 @@
 import { beforeEach, describe, expect, it } from "vitest";
 import { __resetStoreForTests, type Shape } from "shared/properties/store";
 import {
-  deriveAlignDistributeView,
   deriveAppearanceView,
   deriveConstraintsView,
   deriveGeometryView,
@@ -172,26 +171,6 @@ describe("deriveAppearanceView", () => {
     });
     expect(view.fill.value).toBe("Mixed");
     expect(view.opacity.value).toBe("1");
-  });
-});
-
-describe("deriveAlignDistributeView", () => {
-  it("enables only for multi-selection", () => {
-    expect(
-      deriveAlignDistributeView({
-        shapes: [shape({ id: "1", type: "rectangle" })],
-        selectedIds: ["1"],
-      }).enabled,
-    ).toBe(false);
-    expect(
-      deriveAlignDistributeView({
-        shapes: [
-          shape({ id: "1", type: "rectangle" }),
-          shape({ id: "2", type: "rectangle", x: 50 }),
-        ],
-        selectedIds: ["1", "2"],
-      }).enabled,
-    ).toBe(true);
   });
 });
 

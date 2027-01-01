@@ -1,9 +1,9 @@
-import { align, distribute, setProperty } from "shared/properties/store";
+import { align, distribute, setProperty, type TextAlign } from "shared/properties/store";
 import { ConstraintToggle } from "./ConstraintToggle";
 import { FontWeightField } from "./FontWeightField";
 import { PropertyField } from "./PropertyField";
 import {
-  deriveAlignDistributeView,
+  CONSTRAINT_FIELDS,
   deriveAppearanceView,
   deriveConstraintsView,
   deriveGeometryView,
@@ -14,11 +14,40 @@ import {
   usePropertiesState,
 } from "./usePropertiesStore";
 
+const ALIGN_DISTRIBUTE_ACTIONS = [
+  { testId: "btn-align-left", label: "Align left", run: () => align("left") },
+  { testId: "btn-align-center", label: "Align center", run: () => align("center") },
+  { testId: "btn-align-right", label: "Align right", run: () => align("right") },
+  { testId: "btn-align-top", label: "Align top", run: () => align("top") },
+  { testId: "btn-align-middle", label: "Align middle", run: () => align("middle") },
+  { testId: "btn-align-bottom", label: "Align bottom", run: () => align("bottom") },
+  {
+    testId: "btn-distribute-h",
+    label: "Distribute H",
+    run: () => distribute("horizontal"),
+  },
+  {
+    testId: "btn-distribute-v",
+    label: "Distribute V",
+    run: () => distribute("vertical"),
+  },
+] as const;
+
+const TEXT_ALIGN_ACTIONS: readonly {
+  testId: string;
+  label: string;
+  value: TextAlign;
+}[] = [
+  { testId: "btn-text-align-left", label: "Left", value: "left" },
+  { testId: "btn-text-align-center", label: "Center", value: "center" },
+  { testId: "btn-text-align-right", label: "Right", value: "right" },
+];
+
 export function PropertiesPanel() {
   const state = usePropertiesState();
   const geometry = deriveGeometryView(state);
   const appearance = deriveAppearanceView(state);
-  const alignView = deriveAlignDistributeView(state);
+  const alignEnabled = state.selectedIds.length >= 2;
   const constraints = deriveConstraintsView(state);
   const text = deriveTextView(state);
 
@@ -116,113 +145,36 @@ export function PropertiesPanel() {
             disabled={appearance.opacity.disabled}
           />
         </section>
-        <section className="properties-section properties-section--actions" aria-label="Align">
-          <button
-            type="button"
-            data-testid="btn-align-left"
-            disabled={!alignView.enabled}
-            onClick={() => align("left")}
-          >
-            Align left
-          </button>
-          <button
-            type="button"
-            data-testid="btn-align-center"
-            disabled={!alignView.enabled}
-            onClick={() => align("center")}
-          >
-            Align center
-          </button>
-          <button
-            type="button"
-            data-testid="btn-align-right"
-            disabled={!alignView.enabled}
-            onClick={() => align("right")}
-          >
-            Align right
-          </button>
-          <button
-            type="button"
-            data-testid="btn-align-top"
-            disabled={!alignView.enabled}
-            onClick={() => align("top")}
-          >
-            Align top
-          </button>
-          <button
-            type="button"
-            data-testid="btn-align-middle"
-            disabled={!alignView.enabled}
-            onClick={() => align("middle")}
-          >
-            Align middle
-          </button>
-          <button
-            type="button"
-            data-testid="btn-align-bottom"
-            disabled={!alignView.enabled}
-            onClick={() => align("bottom")}
-          >
-            Align bottom
-          </button>
-          <button
-            type="button"
-            data-testid="btn-distribute-h"
-            disabled={!alignView.enabled}
-            onClick={() => distribute("horizontal")}
-          >
-            Distribute H
-          </button>
-          <button
-            type="button"
-            data-testid="btn-distribute-v"
-            disabled={!alignView.enabled}
-            onClick={() => distribute("vertical")}
-          >
-            Distribute V
-          </button>
+        <section
+          className="properties-section properties-section--actions"
+          aria-label="Align"
+        >
+          {ALIGN_DISTRIBUTE_ACTIONS.map((action) => (
+            <button
+              key={action.testId}
+              type="button"
+              data-testid={action.testId}
+              disabled={!alignEnabled}
+              onClick={action.run}
+            >
+              {action.label}
+            </button>
+          ))}
         </section>
         <section
           className="properties-section"
           aria-label="Constraints"
           data-testid="section-constraints"
         >
-          <ConstraintToggle
-            testId="prop-constraint-left"
-            label="Left"
-            storeKey="constraintLeft"
-            display={constraints.left}
-          />
-          <ConstraintToggle
-            testId="prop-constraint-right"
-            label="Right"
-            storeKey="constraintRight"
-            display={constraints.right}
-          />
-          <ConstraintToggle
-            testId="prop-constraint-top"
-            label="Top"
-            storeKey="constraintTop"
-            display={constraints.top}
-          />
-          <ConstraintToggle
-            testId="prop-constraint-bottom"
-            label="Bottom"
-            storeKey="constraintBottom"
-            display={constraints.bottom}
-          />
-          <ConstraintToggle
-            testId="prop-constraint-center-h"
-            label="Center H"
-            storeKey="constraintCenterH"
-            display={constraints.centerH}
-          />
-          <ConstraintToggle
-            testId="prop-constraint-center-v"
-            label="Center V"
-            storeKey="constraintCenterV"
-            display={constraints.centerV}
-          />
+          {CONSTRAINT_FIELDS.map((control) => (
+            <ConstraintToggle
+              key={control.testId}
+              testId={control.testId}
+              label={control.label}
+              storeKey={control.storeKey}
+              display={constraints[control.field]}
+            />
+          ))}
         </section>
         {text.visible ? (
           <section
@@ -248,34 +200,23 @@ export function PropertiesPanel() {
               value={text.fontWeight.value}
               disabled={text.fontWeight.disabled}
             />
-            <div className="properties-text-align" role="group" aria-label="Text align">
-              <button
-                type="button"
-                data-testid="btn-text-align-left"
-                aria-pressed={text.textAlign.value === "left"}
-                disabled={text.textAlign.disabled}
-                onClick={() => setProperty("textAlign", "left")}
-              >
-                Left
-              </button>
-              <button
-                type="button"
-                data-testid="btn-text-align-center"
-                aria-pressed={text.textAlign.value === "center"}
-                disabled={text.textAlign.disabled}
-                onClick={() => setProperty("textAlign", "center")}
-              >
-                Center
-              </button>
-              <button
-                type="button"
-                data-testid="btn-text-align-right"
-                aria-pressed={text.textAlign.value === "right"}
-                disabled={text.textAlign.disabled}
-                onClick={() => setProperty("textAlign", "right")}
-              >
-                Right
-              </button>
+            <div
+              className="properties-text-align"
+              role="group"
+              aria-label="Text align"
+            >
+              {TEXT_ALIGN_ACTIONS.map((action) => (
+                <button
+                  key={action.testId}
+                  type="button"
+                  data-testid={action.testId}
+                  aria-pressed={text.textAlign.value === action.value}
+                  disabled={text.textAlign.disabled}
+                  onClick={() => setProperty("textAlign", action.value)}
+                >
+                  {action.label}
+                </button>
+              ))}
             </div>
           </section>
         ) : null}

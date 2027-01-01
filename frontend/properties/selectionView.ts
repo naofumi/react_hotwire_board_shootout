@@ -37,15 +37,17 @@ export type ConstraintDisplay = {
   disabled: boolean;
 };
 
+export type ConstraintFieldKey =
+  | "left"
+  | "right"
+  | "top"
+  | "bottom"
+  | "centerH"
+  | "centerV";
+
 export type ConstraintsView = {
   enabled: boolean;
-  left: ConstraintDisplay;
-  right: ConstraintDisplay;
-  top: ConstraintDisplay;
-  bottom: ConstraintDisplay;
-  centerH: ConstraintDisplay;
-  centerV: ConstraintDisplay;
-};
+} & Record<ConstraintFieldKey, ConstraintDisplay>;
 
 export type TextView = {
   visible: boolean;
@@ -55,9 +57,49 @@ export type TextView = {
   textAlign: FieldDisplay;
 };
 
-export type AlignDistributeView = {
-  enabled: boolean;
-};
+export const CONSTRAINT_FIELDS = [
+  {
+    field: "left",
+    storeKey: "constraintLeft",
+    testId: "prop-constraint-left",
+    label: "Left",
+  },
+  {
+    field: "right",
+    storeKey: "constraintRight",
+    testId: "prop-constraint-right",
+    label: "Right",
+  },
+  {
+    field: "top",
+    storeKey: "constraintTop",
+    testId: "prop-constraint-top",
+    label: "Top",
+  },
+  {
+    field: "bottom",
+    storeKey: "constraintBottom",
+    testId: "prop-constraint-bottom",
+    label: "Bottom",
+  },
+  {
+    field: "centerH",
+    storeKey: "constraintCenterH",
+    testId: "prop-constraint-center-h",
+    label: "Center H",
+  },
+  {
+    field: "centerV",
+    storeKey: "constraintCenterV",
+    testId: "prop-constraint-center-v",
+    label: "Center V",
+  },
+] as const satisfies readonly {
+  field: ConstraintFieldKey;
+  storeKey: keyof Shape;
+  testId: string;
+  label: string;
+}[];
 
 const EMPTY_FIELD: FieldDisplay = { value: "", disabled: true, visible: true };
 const HIDDEN_FIELD: FieldDisplay = { value: "", disabled: true, visible: false };
@@ -223,16 +265,14 @@ export function deriveConstraintsView(state: PropertiesState): ConstraintsView {
 
   const sameType = selected.every((shape) => shape.type === selected[0].type);
   const disabled = !sameType;
+  const fields = Object.fromEntries(
+    CONSTRAINT_FIELDS.map(({ field, storeKey }) => [
+      field,
+      constraintField(selected, storeKey, disabled),
+    ]),
+  ) as Record<ConstraintFieldKey, ConstraintDisplay>;
 
-  return {
-    enabled: sameType,
-    left: constraintField(selected, "constraintLeft", disabled),
-    right: constraintField(selected, "constraintRight", disabled),
-    top: constraintField(selected, "constraintTop", disabled),
-    bottom: constraintField(selected, "constraintBottom", disabled),
-    centerH: constraintField(selected, "constraintCenterH", disabled),
-    centerV: constraintField(selected, "constraintCenterV", disabled),
-  };
+  return { enabled: sameType, ...fields };
 }
 
 export function deriveTextView(state: PropertiesState): TextView {
@@ -247,12 +287,6 @@ export function deriveTextView(state: PropertiesState): TextView {
     fontWeight: appearanceField(selected, "fontWeight"),
     textAlign: appearanceField(selected, "textAlign"),
   };
-}
-
-export function deriveAlignDistributeView(
-  state: PropertiesState,
-): AlignDistributeView {
-  return { enabled: state.selectedIds.length >= 2 };
 }
 
 export { selectedShapes, mixedOrEqual, ownedValues };
