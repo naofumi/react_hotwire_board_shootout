@@ -1,3 +1,9 @@
+[data-testid="properties-root"].properties-page {
+  flex: 1 1 auto;
+  width: 100%;
+  min-width: 0;
+}
+
 .properties-panel {
   display: flex;
   flex-direction: column;
@@ -51,8 +57,79 @@
   color: #9ca3af;
 }
 
-.properties-field input:focus {
+.properties-field input:focus,
+.properties-field select:focus {
   outline: 2px solid #93c5fd;
   outline-offset: 0;
   border-color: #60a5fa;
+}
+
+.properties-field select {
+  width: 100%;
+  margin: 0;
+  padding: 6px 8px;
+  border: 1px solid #d1d5db;
+  border-radius: 4px;
+  background: #fff;
+  color: #111827;
+  font: inherit;
+  font-size: 13px;
+}
+
+.properties-field select:disabled {
+  background: #f3f4f6;
+  color: #9ca3af;
+}
+
+.properties-field--checkbox {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.properties-field--checkbox input {
+  width: auto;
+  padding: 0;
+}
+
+.properties-section--actions {
+  grid-template-columns: 1fr 1fr;
+}
+
+.properties-section--actions button,
+.properties-text-align button {
+  margin: 0;
+  padding: 6px 8px;
+  border: 1px solid #d1d5db;
+  border-radius: 4px;
+  background: #fff;
+  color: #111827;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.properties-section--actions button:disabled,
+.properties-text-align button:disabled {
+  background: #f3f4f6;
+  color: #9ca3af;
+  cursor: default;
+}
+
+.properties-section--actions button:not(:disabled):hover,
+.properties-text-align button:not(:disabled):hover {
+  border-color: #93c5fd;
+}
+
+.properties-text-align {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.properties-text-align button[aria-pressed="true"] {
+  border-color: #2563eb;
+  background: #eff6ff;
 }

@@ -7,7 +7,7 @@ export type PanelSlice = "core" | "live" | "sections";
  * Panel PRs add only their own project's slice (`core` | `live` | `sections`).
  */
 export const PROPERTIES_PANEL_SLICES: Record<string, readonly PanelSlice[]> = {
-  react: ["core", "live"],
+  react: ["core", "live", "sections"],
   hotwire: ["core"],
 };
 

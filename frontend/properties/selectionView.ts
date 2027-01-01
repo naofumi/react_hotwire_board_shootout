@@ -31,8 +31,42 @@ export type AppearanceView = {
   opacity: FieldDisplay;
 };
 
+export type ConstraintDisplay = {
+  checked: boolean;
+  mixed: boolean;
+  disabled: boolean;
+};
+
+export type ConstraintsView = {
+  enabled: boolean;
+  left: ConstraintDisplay;
+  right: ConstraintDisplay;
+  top: ConstraintDisplay;
+  bottom: ConstraintDisplay;
+  centerH: ConstraintDisplay;
+  centerV: ConstraintDisplay;
+};
+
+export type TextView = {
+  visible: boolean;
+  text: FieldDisplay;
+  fontSize: FieldDisplay;
+  fontWeight: FieldDisplay;
+  textAlign: FieldDisplay;
+};
+
+export type AlignDistributeView = {
+  enabled: boolean;
+};
+
 const EMPTY_FIELD: FieldDisplay = { value: "", disabled: true, visible: true };
 const HIDDEN_FIELD: FieldDisplay = { value: "", disabled: true, visible: false };
+
+const EMPTY_CONSTRAINT: ConstraintDisplay = {
+  checked: false,
+  mixed: false,
+  disabled: true,
+};
 
 const EMPTY_APPEARANCE: AppearanceView = {
   fill: EMPTY_FIELD,
@@ -41,6 +75,24 @@ const EMPTY_APPEARANCE: AppearanceView = {
   strokeWidth: EMPTY_FIELD,
   strokeOpacity: EMPTY_FIELD,
   opacity: EMPTY_FIELD,
+};
+
+const EMPTY_CONSTRAINTS: ConstraintsView = {
+  enabled: false,
+  left: EMPTY_CONSTRAINT,
+  right: EMPTY_CONSTRAINT,
+  top: EMPTY_CONSTRAINT,
+  bottom: EMPTY_CONSTRAINT,
+  centerH: EMPTY_CONSTRAINT,
+  centerV: EMPTY_CONSTRAINT,
+};
+
+const HIDDEN_TEXT: TextView = {
+  visible: false,
+  text: HIDDEN_FIELD,
+  fontSize: HIDDEN_FIELD,
+  fontWeight: HIDDEN_FIELD,
+  textAlign: HIDDEN_FIELD,
 };
 
 function selectedShapes(state: PropertiesState): Shape[] {
@@ -145,6 +197,62 @@ export function deriveAppearanceView(state: PropertiesState): AppearanceView {
     strokeOpacity: appearanceField(selected, "strokeOpacity"),
     opacity: appearanceField(selected, "opacity"),
   };
+}
+
+function constraintField(
+  shapes: readonly Shape[],
+  key: keyof Shape,
+  disabled: boolean,
+): ConstraintDisplay {
+  const values = ownedValues(shapes, key as string);
+  if (values.length === 0 || disabled) {
+    return { checked: false, mixed: false, disabled: true };
+  }
+  const first = values[0];
+  const mixed = values.some((value) => value !== first);
+  return {
+    checked: !mixed && first === true,
+    mixed,
+    disabled: false,
+  };
+}
+
+export function deriveConstraintsView(state: PropertiesState): ConstraintsView {
+  const selected = selectedShapes(state);
+  if (selected.length === 0) return EMPTY_CONSTRAINTS;
+
+  const sameType = selected.every((shape) => shape.type === selected[0].type);
+  const disabled = !sameType;
+
+  return {
+    enabled: sameType,
+    left: constraintField(selected, "constraintLeft", disabled),
+    right: constraintField(selected, "constraintRight", disabled),
+    top: constraintField(selected, "constraintTop", disabled),
+    bottom: constraintField(selected, "constraintBottom", disabled),
+    centerH: constraintField(selected, "constraintCenterH", disabled),
+    centerV: constraintField(selected, "constraintCenterV", disabled),
+  };
+}
+
+export function deriveTextView(state: PropertiesState): TextView {
+  const selected = selectedShapes(state);
+  if (selected.length === 0) return HIDDEN_TEXT;
+  if (!selected.every((shape) => shape.type === "text")) return HIDDEN_TEXT;
+
+  return {
+    visible: true,
+    text: appearanceField(selected, "text"),
+    fontSize: appearanceField(selected, "fontSize"),
+    fontWeight: appearanceField(selected, "fontWeight"),
+    textAlign: appearanceField(selected, "textAlign"),
+  };
+}
+
+export function deriveAlignDistributeView(
+  state: PropertiesState,
+): AlignDistributeView {
+  return { enabled: state.selectedIds.length >= 2 };
 }
 
 export { selectedShapes, mixedOrEqual, ownedValues };
