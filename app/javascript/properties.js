@@ -1,7 +1,7 @@
 import "@hotwired/turbo-rails"
 import { application } from "controllers/application"
 import MountController from "controllers/properties/mount_controller"
-import GeometryController from "controllers/properties/geometry_controller"
+import FieldsController from "controllers/properties/fields_controller"
 
 application.register("properties--mount", MountController)
-application.register("properties--geometry", GeometryController)
+application.register("properties--fields", FieldsController)
