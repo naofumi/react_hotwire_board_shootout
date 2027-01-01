@@ -25,7 +25,7 @@ module Scorecard
       total = 0
       decision_key = PropertiesApp.decision_key(app)
 
-      scan(root).each do |path|
+      scan(root, app: app).each do |path|
         relative = path.delete_prefix("#{root}/")
         entry = StateLinesRule.properties_files[relative]
         if entry.nil?
@@ -66,11 +66,12 @@ module Scorecard
       )
     end
 
-    def self.scan(root)
-      paths = StateLinesRule::PROPERTIES_SCAN_ROOTS.flat_map do |relative_root|
+    def self.scan(root, app: nil)
+      roots, helpers = scan_targets(app)
+      paths = roots.flat_map do |relative_root|
         Dir[File.join(root, relative_root, "**", "*")]
       end
-      StateLinesRule::PROPERTIES_HELPERS.each do |relative|
+      helpers.each do |relative|
         helper = File.join(root, relative)
         paths << helper if File.file?(helper)
       end
@@ -79,6 +80,17 @@ module Scorecard
           StateLinesRule::EXTENSIONS.include?(File.extname(path)) &&
           StateLinesRule.properties_panel_path?(path.delete_prefix("#{root}/"))
       end.sort
+    end
+
+    def self.scan_targets(app)
+      case app.to_s
+      when "react", "hotwire"
+        [ StateLinesRule::PROPERTIES_SCAN_ROOTS_REACT_HOTWIRE, StateLinesRule::PROPERTIES_HELPERS_REACT_HOTWIRE ]
+      when "hotwire-actions"
+        [ StateLinesRule::PROPERTIES_SCAN_ROOTS_ACTIONS, StateLinesRule::PROPERTIES_HELPERS_ACTIONS ]
+      else
+        [ StateLinesRule::PROPERTIES_SCAN_ROOTS, StateLinesRule::PROPERTIES_HELPERS ]
+      end
     end
 
     # Judgment-free: every non-blank, non-comment line in the panel trees.

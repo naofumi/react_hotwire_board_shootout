@@ -54,17 +54,27 @@ module Scorecard
       "If a scanned file is missing from this rule, or a locked file's bytes changed, state_lines is not measured."
 
     SCAN_ROOTS = %w[frontend app/javascript app/models app/controllers app/views].freeze
-    PROPERTIES_SCAN_ROOTS = %w[
+    PROPERTIES_SCAN_ROOTS_REACT_HOTWIRE = %w[
       frontend/properties
       app/javascript/controllers/properties
-      app/javascript/controllers/properties_actions
       app/views/hotwire/properties
+    ].freeze
+    PROPERTIES_SCAN_ROOTS_ACTIONS = %w[
+      app/javascript/controllers/properties_actions
       app/views/hotwire/actions/properties
     ].freeze
-    PROPERTIES_HELPERS = %w[
+    PROPERTIES_SCAN_ROOTS = (
+      PROPERTIES_SCAN_ROOTS_REACT_HOTWIRE + PROPERTIES_SCAN_ROOTS_ACTIONS
+    ).freeze
+    PROPERTIES_HELPERS_REACT_HOTWIRE = %w[
       app/helpers/hotwire/properties_helper.rb
+    ].freeze
+    PROPERTIES_HELPERS_ACTIONS = %w[
       app/helpers/hotwire/actions/properties_helper.rb
     ].freeze
+    PROPERTIES_HELPERS = (
+      PROPERTIES_HELPERS_REACT_HOTWIRE + PROPERTIES_HELPERS_ACTIONS
+    ).freeze
     EXTENSIONS = %w[.rb .js .ts .tsx .css .erb].freeze
 
     CANVAS_PATH = %r{(?:\A|/)canvas(?:_controller)?(?:[./]|\z)}
