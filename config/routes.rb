@@ -4,6 +4,7 @@ Rails.application.routes.draw do
   get "react", to: "react#show"
   get "react/cards/:id", to: "react#show"
   get "react/canvas/:document_id", to: "react/canvas#show"
+  get "react/properties/:document_id", to: "react/properties#show"
 
   namespace :hotwire do
     root to: "boards#show"
@@ -13,6 +14,10 @@ Rails.application.routes.draw do
     namespace :canvas do
       get ":document_id", to: "documents#show", as: :document
       post ":document_id/shapes", to: "shapes#create", as: :shapes
+    end
+
+    namespace :properties do
+      get ":document_id", to: "documents#show", as: :document
     end
   end
 

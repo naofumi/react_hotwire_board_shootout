@@ -5,6 +5,7 @@ export default defineConfig({
     environment: "node",
     include: [
       "frontend/**/*.test.ts",
+      "frontend/**/*.test.js",
       "app/javascript/controllers/canvas/**/*.test.js",
     ],
   },

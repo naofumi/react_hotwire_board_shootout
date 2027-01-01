@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>Properties — React</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+    <%= vite_client_tag %>
+    <%= vite_react_refresh_tag %>
+    <%= vite_javascript_tag "properties/react.ts" %>
+  </head>
+  <body class="properties-page">
+    <script id="properties-document-data" type="application/json"><%= raw @document.as_client_json.to_json %></script>
+    <div data-testid="properties-root" class="properties-page">
+      <div data-testid="properties-canvas" class="properties-canvas-host"></div>
+      <%# Compared panel UI lands in a later PR. Mount point only. %>
+      <aside data-testid="properties-panel" class="properties-panel-mount" data-panel-empty="true"></aside>
+    </div>
+  </body>
+</html>

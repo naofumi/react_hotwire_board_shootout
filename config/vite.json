@@ -1,7 +1,12 @@
 {
   "all": {
     "sourceCodeDir": "frontend",
-    "additionalEntrypoints": ["~/{assets,fonts,icons,images}/**/*", "~/canvas/canvas.tsx"],
+    "additionalEntrypoints": [
+      "~/{assets,fonts,icons,images}/**/*",
+      "~/canvas/canvas.tsx",
+      "~/properties/react.ts",
+      "~/properties/hotwire.ts"
+    ],
     "watchAdditionalPaths": []
   },
   "development": {
