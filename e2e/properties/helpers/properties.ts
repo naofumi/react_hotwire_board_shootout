@@ -445,11 +445,14 @@ export async function marqueeSelect(
   if (options.shift) await page.keyboard.down("Shift");
   await page.mouse.move(startX, startY);
   await page.mouse.down();
-  await expect(selectionBox(page)).toBeVisible();
+  // Shared renderer hides a zero-size marquee; wait until the first drag move.
   await page.mouse.move(endX, endY, { steps: 12 });
+  await expect(selectionBox(page)).toBeVisible();
   await page.mouse.up();
   if (options.shift) await page.keyboard.up("Shift");
-  await expect(selectionBox(page)).toBeHidden();
+  // SVG ignores the HTML hidden attribute for layout; Playwright still sees a
+  // non-zero rect as visible, so assert the attribute the renderer sets.
+  await expect(selectionBox(page)).toHaveAttribute("hidden", "");
 }
 
 export async function dragShapeBy(
