@@ -14,7 +14,7 @@ import {
   shapeOwnsKey,
   subscribe,
   toggleSelect,
-} from "./store.js";
+} from "shared/properties/store";
 
 function shape(overrides = {}) {
   return {

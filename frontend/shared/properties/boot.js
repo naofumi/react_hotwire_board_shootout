@@ -1,6 +1,5 @@
-import { mountPropertiesCanvas } from "./renderer.js";
-import { hydrate } from "./store.js";
-import "./styles.css";
+import { mountPropertiesCanvas } from "shared/properties/renderer";
+import { hydrate } from "shared/properties/store";
 
 /**
  * @param {HTMLElement} root
@@ -12,7 +11,7 @@ export function bootPropertiesPage(root, documentPayload) {
       ? /** @type {{ shapes?: unknown }} */ (documentPayload)
       : {};
   const shapes = Array.isArray(payload.shapes) ? payload.shapes : [];
-  hydrate(/** @type {import("./store.js").Shape[]} */ (shapes));
+  hydrate(/** @type {import("shared/properties/store").Shape[]} */ (shapes));
 
   const canvasHost = root.querySelector("[data-testid='properties-canvas']");
   if (!(canvasHost instanceof HTMLElement)) {

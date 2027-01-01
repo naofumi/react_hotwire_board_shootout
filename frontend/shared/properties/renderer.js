@@ -7,7 +7,7 @@ import {
   resizeBounds,
   shapeBounds,
   shapesIntersectingBox,
-} from "./geometry.js";
+} from "shared/properties/geometry";
 import {
   clearSelection,
   getState,
@@ -16,10 +16,10 @@ import {
   select,
   subscribe,
   toggleSelect,
-} from "./store.js";
+} from "shared/properties/store";
 
-/** @typedef {import("./store.js").Shape} Shape */
-/** @typedef {import("./store.js").Bounds} Bounds */
+/** @typedef {import("shared/properties/store").Shape} Shape */
+/** @typedef {import("shared/properties/store").Bounds} Bounds */
 
 const SVG_NS = "http://www.w3.org/2000/svg";
 

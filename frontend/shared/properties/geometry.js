@@ -1,5 +1,5 @@
-/** @typedef {import("./store.js").Shape} Shape */
-/** @typedef {import("./store.js").Bounds} Bounds */
+/** @typedef {import("shared/properties/store").Shape} Shape */
+/** @typedef {import("shared/properties/store").Bounds} Bounds */
 
 export const RESIZE_HANDLES = ["nw", "n", "ne", "e", "se", "s", "sw", "w"];
 export const MIN_SHAPE_SIZE = 1;

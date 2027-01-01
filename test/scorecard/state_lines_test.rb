@@ -40,8 +40,11 @@ class ScorecardStateLinesTest < ActiveSupport::TestCase
     %w[
       frontend/shared/properties/store.js
       frontend/shared/properties/renderer.js
+      frontend/shared/properties_store.test.js
       frontend/properties/react.ts
-      frontend/properties/hotwire.ts
+      app/javascript/properties.js
+      app/javascript/controllers/properties/mount_controller.js
+      app/assets/stylesheets/properties.css
       app/models/properties.rb
       app/models/properties/document.rb
       app/controllers/react/properties_controller.rb
@@ -49,6 +52,7 @@ class ScorecardStateLinesTest < ActiveSupport::TestCase
       app/controllers/hotwire/properties/documents_controller.rb
       app/views/react/properties/show.html.erb
       app/views/hotwire/properties/documents/show.html.erb
+      app/views/layouts/hotwire/properties.html.erb
     ].each { |path| assert rule.properties_path?(path), path }
     rule.files.each_key do |path|
       assert_not rule.canvas_path?(path), path

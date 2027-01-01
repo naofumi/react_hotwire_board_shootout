@@ -1,7 +1,7 @@
 module Hotwire
   module Properties
     class DocumentsController < ApplicationController
-      layout false
+      layout "hotwire/properties"
 
       def show
         @document = ::Properties::Document.includes(:shapes).find(params[:document_id])

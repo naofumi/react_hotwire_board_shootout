@@ -2,32 +2,26 @@ require "test_helper"
 
 class Properties::HotwirePageTest < ActionDispatch::IntegrationTest
   setup do
-    ViteRuby.instance.manifest.define_singleton_method(:resolve_entries) do |*names, **|
-      { scripts: names.map { |name| "/vite-test/#{name}" }, imports: [], stylesheets: [] }
-    end
     @documents = Properties::Seed.call
     @small = @documents.fetch(:small)
     @stress = @documents.fetch(:stress)
-  end
-
-  teardown do
-    ViteRuby.instance.manifest.singleton_class.remove_method(:resolve_entries)
   end
 
   test "GET /hotwire/properties/:id hydrates the small document and mounts the shared canvas host" do
     get "/hotwire/properties/#{@small.id}"
 
     assert_response :success
-    assert_select "[data-testid=properties-root]"
+    assert_select "[data-testid=properties-root][data-controller=?]", "properties--mount"
     assert_select "[data-testid=properties-canvas]"
     assert_select "[data-testid=properties-panel][data-panel-empty=true]"
     assert_select "script#properties-document-data[type='application/json']"
     assert_match(/"title":"Properties small"/, response.body)
-    assert_select "script[src='/vite-test/properties/hotwire.ts']"
-    assert_select "script[src='/vite-test/application.tsx']", count: 0
-    assert_select "script[src='/vite-test/canvas/canvas.tsx']", count: 0
-    assert_no_match(/import "application"/, response.body)
-    assert_no_match(/import "canvas"/, response.body)
+    assert_match %r{href="/assets/properties[^"]*\.css"}, response.body
+    assert_match %r{import "properties"}, response.body
+    assert_no_match %r{import "application"}, response.body
+    assert_no_match %r{import "canvas"}, response.body
+    assert_no_match %r{vite-test/properties/hotwire}, response.body
+    assert_no_match %r{vite-dev/properties/hotwire}, response.body
   end
 
   test "GET /hotwire/properties/:id hydrates the stress document" do
@@ -43,4 +37,45 @@ class Properties::HotwirePageTest < ActionDispatch::IntegrationTest
     get "/hotwire/properties/999999"
     assert_response :not_found
   end
+
+  test "properties layout loads the properties entry and shared modules, not board or canvas assets" do
+    get "/hotwire/properties/#{@small.id}"
+
+    assert_response :success
+    assert_includes modulepreloads(response.body), matching_asset(response.body, "properties")
+    assert_includes modulepreloads(response.body), matching_asset(response.body, "controllers/properties/mount_controller")
+    assert_includes modulepreloads(response.body), matching_asset(response.body, "shared/properties/boot")
+    assert_includes modulepreloads(response.body), matching_asset(response.body, "shared/properties/store")
+    assert_includes modulepreloads(response.body), matching_asset(response.body, "shared/properties/renderer")
+    assert_includes modulepreloads(response.body), matching_asset(response.body, "shared/properties/geometry")
+    assert_not_includes modulepreloads(response.body), matching_asset(response.body, "controllers/board_controller")
+    assert_not_includes modulepreloads(response.body), matching_asset(response.body, "canvas")
+    assert_no_match %r{href="/assets/hotwire_canvas}, response.body
+    assert_no_match %r{href="/assets/hotwire[^_]}, response.body
+  end
+
+  test "board page still boots the board controllers entry without properties JS" do
+    Board::Seed.call
+    get "/hotwire"
+
+    assert_response :success
+    assert_match %r{import "application"}, response.body
+    assert_no_match %r{import "properties"}, response.body
+    assert_includes modulepreloads(response.body), matching_asset(response.body, "controllers/board_controller")
+    assert_not_includes modulepreloads(response.body), matching_asset(response.body, "properties")
+    assert_not_includes modulepreloads(response.body), matching_asset(response.body, "controllers/properties/mount_controller")
+    assert_select "main[data-controller=?]", "board"
+  end
+
+  private
+
+    def modulepreloads(body)
+      body.scan(%r{rel="modulepreload" href="([^"]+)"}).flatten
+    end
+
+    def matching_asset(body, logical_name)
+      match = body.match(%r{"#{Regexp.escape(logical_name)}":\s*"([^"]+)"})
+      assert match, "importmap missing #{logical_name}"
+      match[1]
+    end
 end
