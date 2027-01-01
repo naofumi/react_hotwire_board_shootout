@@ -15,5 +15,7 @@ pin "controllers/canvas/properties_controller", to: "controllers/canvas/properti
 pin "controllers/canvas/geometry", to: "controllers/canvas/geometry.js", preload: "canvas"
 pin "controllers/canvas/document_session", to: "controllers/canvas/document_session.js", preload: "canvas"
 pin "controllers/properties/mount_controller", to: "controllers/properties/mount_controller.js", preload: "properties"
+pin "controllers/properties/geometry_controller", to: "controllers/properties/geometry_controller.js", preload: "properties"
+pin "controllers/properties/display", to: "controllers/properties/display.js", preload: "properties"
 # One shared source tree: frontend/shared/properties (also Vite-aliased as shared/properties).
 pin_all_from Rails.root.join("frontend/shared/properties"), under: "shared/properties", preload: "properties"

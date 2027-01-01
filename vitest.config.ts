@@ -5,6 +5,9 @@ export default defineConfig({
   resolve: {
     alias: {
       "shared/properties": fileURLToPath(new URL("./frontend/shared/properties", import.meta.url)),
+      "controllers/properties": fileURLToPath(
+        new URL("./app/javascript/controllers/properties", import.meta.url),
+      ),
     },
   },
   test: {
@@ -13,6 +16,7 @@ export default defineConfig({
       "frontend/**/*.test.ts",
       "frontend/**/*.test.js",
       "app/javascript/controllers/canvas/**/*.test.js",
+      "app/javascript/controllers/properties/**/*.test.js",
     ],
   },
 });
