@@ -289,15 +289,33 @@ Land these PRs in this order. Each PR is one concern, and each is small enough t
 1. `docs/plan-properties.md`. This PR.
 2. Shared plumbing: store module, shared SVG canvas, seed documents, page routes that hydrate and mount the canvas host, and `getPropertiesStateForTest` / `setPropertiesSelectionForTest`. No compared panel UI yet.
 3. Playwright contract suite under `e2e/properties/`. It fails until the panels exist. Round one and round two suites stay untouched.
-4. React. Panel shell, geometry fields, mixed values, empty-selection disable.
-5. The Hotwire twin of PR 4.
-6. React. Appearance fields, live geometry updates during drag/resize, field draft / Enter / Escape.
-7. The Hotwire twin of PR 6.
-8. React. Align, distribute, constraints enable rules, text section visibility and text controls.
-9. The Hotwire twin of PR 8.
+4. React. Panel shell, geometry fields, mixed values, empty-selection disable. Suite slice: `core`.
+5. The Hotwire twin of PR 4. Suite slice: `core`.
+6. React. Appearance fields, live geometry updates during drag/resize, field draft / Enter / Escape. Suite slice: `live`.
+7. The Hotwire twin of PR 6. Suite slice: `live`.
+8. React. Align, distribute, constraints enable rules, text section visibility and text controls. Suite slice: `sections`.
+9. The Hotwire twin of PR 8. Suite slice: `sections`.
 10. Benchmark harness for the commands in the rubric, including panel-unmounted frame baseline.
 11. Results and scorecard.
 12. Write-up.
+
+Panel suite unlock (PR 3): `PROPERTIES_PANEL_SLICES` in `e2e/properties/helpers/expected.ts` is `{ react: [], hotwire: [] }` holding `'core' | 'live' | 'sections'`. Each panel PR appends only its own project's slice. Scenarios call `requireSlices` with every slice they need; `test.fail` stays until all listed slices are present for that project. Scenario 1 needs no panel slice.
+
+| Scenario | Required slices |
+| --- | --- |
+| 2. Click / Mixed fill / clear disable | `core`, `live` |
+| 3. Marquee; panel matches selection | `core`, `live`, `sections` |
+| 4. Multi-select bounds; prop-x; reload | `core`, `live` |
+| 5. Corner-radius rectangles only | `core` |
+| 6. Text section visibility | `core`, `sections` |
+| 7. Align / distribute | `core`, `sections` |
+| 8. Constraints | `core`, `sections` |
+| 9. Drag live prop-x/y | `core`, `live`, `sections` |
+| 10. Resize live width/height | `core` |
+| 11. Escape / Enter / focus canvas | `core`, `live` |
+| 12. Select-all settles | `core`, `live`, `sections` |
+| 13. Empty selection no-ops | `core`, `sections` |
+| 14. Stress drag 50 | `core`, `live`, `sections` |
 
 Later PRs follow these rules.
 
@@ -309,7 +327,15 @@ Later PRs follow these rules.
 - Phase 2 for this round is PRs 2 through 12. Naofumi approved building on 2027-01-01: after this plan merges, proceed with those PRs.
 - Round one and round two apps, suites, and scorecard commands stay green. Properties work must not change their behaviour.
 
-## 7. Open questions
+## 7. Contract decisions (suite)
 
-1. Should `fontWeight` be a select (`400` / `700`) or a numeric field? Select is enough for mixed-value and fan-out; prefer select unless the harness needs free typing.
-2. For indeterminate constraint toggles, is a native `indeterminate` checkbox enough for Playwright, or do we also require `data-mixed="true"` only (no native indeterminate)? Prefer both: native `indeterminate` plus `data-mixed="true"`.
+Resolved for the Playwright contract suite (Figma-style reading). One line each.
+
+1. `fontWeight` is a `<select>` with options `400` and `700` (not a free numeric field).
+2. Constraint mixed state requires both the native checkbox `indeterminate` property and `data-mixed="true"`.
+3. Type-gated "visible" / "hides" means Playwright visibility (`toBeVisible` / `toBeHidden`), whether via conditional render or CSS/`hidden`.
+4. After Enter or Escape on a field, focus returns to `[data-testid=properties-canvas]` (the shared canvas host).
+5. Seed fixture checks may use `getPropertiesStateForTest` and shape SVG attributes; they do not require panel inputs to prove seed geometry/styles.
+6. Non-geometry `Mixed` is the literal string `Mixed` in the control's displayed value.
+7. Align / distribute / constraint enablement is asserted via the `disabled` attribute (present = disabled).
+8. Empty-selection no-ops may use force-click on disabled align/distribute controls and Enter on a geometry field; the store must stay unchanged and the page must not throw.
