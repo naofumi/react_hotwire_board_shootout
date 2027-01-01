@@ -48,10 +48,12 @@ Shape 1 wins. Building the store twice would measure store code as well as panel
 | --- | --- |
 | React properties page | `/react/properties/:document_id` |
 | Hotwire properties page | `/hotwire/properties/:document_id` |
-| Shared store + canvas | `frontend/shared/properties/` (vanilla JS, imported by both) |
+| Shared store + canvas | `frontend/shared/properties/` (vanilla ES modules; Vite alias + importmap `pin_all_from`) |
+| Shared canvas CSS | `app/assets/stylesheets/properties.css` (Propshaft link + Vite import) |
 | React panel | `frontend/properties/` |
 | Hotwire Stimulus panel | `app/javascript/controllers/properties/` |
 | Hotwire panel views | `app/views/hotwire/properties/` |
+| Hotwire page entry | `app/javascript/properties.js` via importmap (`javascript_importmap_tags "properties"`) |
 | Properties Playwright suite | `e2e/properties/` |
 | Seed / page boot | Rails only hydrates the document into the page; no properties write API |
 

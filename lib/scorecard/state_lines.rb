@@ -20,6 +20,7 @@ module Scorecard
       scan(root).each do |path|
         relative = path.delete_prefix("#{root}/")
         next if StateLinesRule.canvas_path?(relative)
+        next if StateLinesRule.properties_path?(relative)
 
         entry = StateLinesRule.files[relative]
         if entry.nil?

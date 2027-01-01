@@ -1,0 +1,13 @@
+<% content_for :title, "Properties — Hotwire" %>
+
+<script id="properties-document-data" type="application/json"><%= raw @document.as_client_json.to_json %></script>
+
+<div
+  data-testid="properties-root"
+  class="properties-page"
+  data-controller="properties--mount"
+>
+  <div data-testid="properties-canvas" class="properties-canvas-host"></div>
+  <%# Compared panel UI lands in a later PR. Mount point only. %>
+  <aside data-testid="properties-panel" class="properties-panel-mount" data-panel-empty="true"></aside>
+</div>

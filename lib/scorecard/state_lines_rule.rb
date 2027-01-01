@@ -9,6 +9,7 @@ module Scorecard
       "Both apps count the server code that builds the board state the UI shows. React counts the JSON payload builders. Hotwire counts the ERB lines that derive focus, autofocus, and the open card, not the surrounding markup. " \
       "Lines that only paint a lifted card, a dragging class, or a placeholder size are not counted. " \
       "Round-two files with a canvas path segment are skipped entirely. " \
+      "Round-three files with a properties path segment are skipped entirely. " \
       "Each remaining scanned source file is locked to the bytes this rule names. " \
       "A whole-file include counts every code line in that file. " \
       "A line include counts only the listed code lines. " \
@@ -32,6 +33,7 @@ module Scorecard
     EXTENSIONS = %w[.rb .js .ts .tsx .css .erb].freeze
 
     CANVAS_PATH = %r{(?:\A|/)canvas(?:_controller)?(?:[./]|\z)}
+    PROPERTIES_PATH = %r{(?:\A|/)properties(?:[./_]|\z)}
 
     module_function
 
@@ -45,6 +47,10 @@ module Scorecard
 
     def canvas_path?(relative)
       CANVAS_PATH.match?(relative)
+    end
+
+    def properties_path?(relative)
+      PROPERTIES_PATH.match?(relative)
     end
 
     def include_all

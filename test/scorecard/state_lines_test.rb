@@ -16,7 +16,7 @@ class ScorecardStateLinesTest < ActiveSupport::TestCase
     end
   end
 
-  test "canvas paths are skipped and board paths are not" do
+  test "canvas and properties paths are skipped and board paths are not" do
     rule = Scorecard::StateLinesRule
     %w[
       frontend/canvas/camera.ts
@@ -37,7 +37,27 @@ class ScorecardStateLinesTest < ActiveSupport::TestCase
       app/views/hotwire/canvas/documents/_layer_row.html.erb
       app/views/layouts/hotwire/canvas.html.erb
     ].each { |path| assert rule.canvas_path?(path), path }
-    rule.files.each_key { |path| assert_not rule.canvas_path?(path), path }
+    %w[
+      frontend/shared/properties/store.js
+      frontend/shared/properties/renderer.js
+      frontend/shared/properties_store.test.js
+      frontend/properties/react.ts
+      app/javascript/properties.js
+      app/javascript/controllers/properties/mount_controller.js
+      app/assets/stylesheets/properties.css
+      app/models/properties.rb
+      app/models/properties/document.rb
+      app/controllers/react/properties_controller.rb
+      app/controllers/hotwire/properties.rb
+      app/controllers/hotwire/properties/documents_controller.rb
+      app/views/react/properties/show.html.erb
+      app/views/hotwire/properties/documents/show.html.erb
+      app/views/layouts/hotwire/properties.html.erb
+    ].each { |path| assert rule.properties_path?(path), path }
+    rule.files.each_key do |path|
+      assert_not rule.canvas_path?(path), path
+      assert_not rule.properties_path?(path), path
+    end
   end
 
   test "board totals stay at the locked round-one counts" do
