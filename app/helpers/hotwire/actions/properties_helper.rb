@@ -23,6 +23,24 @@ module Hotwire
       DISTRIBUTE_ACTIONS = "click->#{CONTROLLER}#distributeSelection".freeze
       TEXT_ALIGN_ACTIONS = "click->#{CONTROLLER}#setTextAlign".freeze
 
+      GEOMETRY_FIELDS = [
+        { testid: "prop-x", prop: "x", label: "X", inputmode: "numeric" },
+        { testid: "prop-y", prop: "y", label: "Y", inputmode: "numeric" },
+        { testid: "prop-width", prop: "width", label: "W", inputmode: "numeric" },
+        { testid: "prop-height", prop: "height", label: "H", inputmode: "numeric" },
+        { testid: "prop-rotation", prop: "rotation", label: "°", inputmode: "numeric" },
+        { testid: "prop-corner-radius", prop: "corner-radius", label: "Radius", inputmode: "numeric", hidden: true }
+      ].freeze
+
+      APPEARANCE_FIELDS = [
+        { testid: "prop-fill", prop: "fill", label: "Fill" },
+        { testid: "prop-fill-opacity", prop: "fill-opacity", label: "Fill opacity", inputmode: "decimal" },
+        { testid: "prop-stroke", prop: "stroke", label: "Stroke" },
+        { testid: "prop-stroke-width", prop: "stroke-width", label: "Stroke width", inputmode: "numeric" },
+        { testid: "prop-stroke-opacity", prop: "stroke-opacity", label: "Stroke opacity", inputmode: "decimal" },
+        { testid: "prop-opacity", prop: "opacity", label: "Opacity", inputmode: "decimal" }
+      ].freeze
+
       ALIGN_BUTTONS = [
         { testid: "btn-align-left", edge: "left", label: "Left" },
         { testid: "btn-align-center", edge: "center", label: "Center" },

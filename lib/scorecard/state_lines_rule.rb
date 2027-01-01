@@ -893,10 +893,10 @@ module Scorecard
           reason: "Test."
         ),
         "app/javascript/controllers/properties_actions/fields_controller.js" => entry(
-          sha256: "4eaf957282b9144bdb54ca02467f956abf507c87dbcb5fd7bd64e52d480a3cac",
+          sha256: "7fb2e38c5b6b411c529be61fa1b7804952685288d019d86a10ec15f49c982168",
           react: exclude,
           hotwire: exclude,
-          hotwire_actions: except(183, 184, 186, 187, 190, 198, 199, 200, 201, 202, 206, 209, 213, 217, 218, 219),
+          hotwire_actions: except(178, 179, 181, 182, 185, 193, 194, 195, 196, 197, 201, 204, 208, 212, 213, 214),
           reason: "Subscribes hotwire-actions to the store, holds field drafts, and writes store actions from data-action handlers. DOM paint lines that set input.value/disabled/checked/indeterminate/hidden or aria-pressed from derived display are excepted. React and Hotwire do not run it."
         ),
         "app/javascript/controllers/properties_actions/mount_controller.js" => entry(
@@ -908,7 +908,7 @@ module Scorecard
           borderline: true
         ),
         "app/views/hotwire/actions/properties/_panel.html.erb" => entry(
-          sha256: "14f291bc171e090efde86674e5c24ef29a80c5dca17cbbd8d5742e28ff4b2ace",
+          sha256: "6bed86d2beb9788ec190458266116c8a9dce977343c36bf209379eb378ebb836",
           react: exclude,
           hotwire: exclude,
           hotwire_actions: exclude,
@@ -923,11 +923,11 @@ module Scorecard
           reason: "Page shell and hydrate JSON for the actions variant. Route wiring."
         ),
         "app/helpers/hotwire/actions/properties_helper.rb" => entry(
-          sha256: "ba422765315fc3616c924167a92a28879b480b4b9239584517e97311ba64b2ff",
+          sha256: "1f6f89f74d965a4ab10210fbe8fa3e2f15b447fa20a7483d3d71a9e0a14def69",
           react: exclude,
           hotwire: exclude,
           hotwire_actions: exclude,
-          reason: "Control-list constants and shared data-action strings that only feed markup loops (align/distribute/constraint/text-align/field actions). Same class as Hotwire PropertiesHelper lists; excluded on both sides.",
+          reason: "Control-list constants and shared data-action strings that only feed markup loops (geometry/appearance/align/distribute/constraint/text-align/field actions). Same class as Hotwire PropertiesHelper lists; excluded on both sides.",
           borderline: true
         )
       }

@@ -6,176 +6,46 @@
 >
   <div class="properties-panel">
     <section class="properties-section" aria-label="Geometry">
-      <label class="properties-field" data-field="x">
-        <span>X</span>
-        <input
-          data-testid="prop-x"
-          data-prop="x"
-          data-<%= h::CONTROLLER %>-target="field"
-          data-action="<%= h::FIELD_ACTIONS %>"
-          type="text"
-          inputmode="numeric"
-          disabled
-          value=""
-          autocomplete="off"
-        />
-      </label>
-      <label class="properties-field" data-field="y">
-        <span>Y</span>
-        <input
-          data-testid="prop-y"
-          data-prop="y"
-          data-<%= h::CONTROLLER %>-target="field"
-          data-action="<%= h::FIELD_ACTIONS %>"
-          type="text"
-          inputmode="numeric"
-          disabled
-          value=""
-          autocomplete="off"
-        />
-      </label>
-      <label class="properties-field" data-field="width">
-        <span>W</span>
-        <input
-          data-testid="prop-width"
-          data-prop="width"
-          data-<%= h::CONTROLLER %>-target="field"
-          data-action="<%= h::FIELD_ACTIONS %>"
-          type="text"
-          inputmode="numeric"
-          disabled
-          value=""
-          autocomplete="off"
-        />
-      </label>
-      <label class="properties-field" data-field="height">
-        <span>H</span>
-        <input
-          data-testid="prop-height"
-          data-prop="height"
-          data-<%= h::CONTROLLER %>-target="field"
-          data-action="<%= h::FIELD_ACTIONS %>"
-          type="text"
-          inputmode="numeric"
-          disabled
-          value=""
-          autocomplete="off"
-        />
-      </label>
-      <label class="properties-field" data-field="rotation">
-        <span>°</span>
-        <input
-          data-testid="prop-rotation"
-          data-prop="rotation"
-          data-<%= h::CONTROLLER %>-target="field"
-          data-action="<%= h::FIELD_ACTIONS %>"
-          type="text"
-          inputmode="numeric"
-          disabled
-          value=""
-          autocomplete="off"
-        />
-      </label>
-      <label class="properties-field" data-field="corner-radius" hidden>
-        <span>Radius</span>
-        <input
-          data-testid="prop-corner-radius"
-          data-prop="corner-radius"
-          data-<%= h::CONTROLLER %>-target="field"
-          data-action="<%= h::FIELD_ACTIONS %>"
-          type="text"
-          inputmode="numeric"
-          disabled
-          value=""
-          hidden
-          autocomplete="off"
-        />
-      </label>
+      <% h::GEOMETRY_FIELDS.each do |field| %>
+        <label
+          class="properties-field"
+          data-field="<%= field.fetch(:prop) %>"
+          <% if field[:hidden] %>hidden<% end %>
+        >
+          <span><%= field.fetch(:label) %></span>
+          <input
+            data-testid="<%= field.fetch(:testid) %>"
+            data-prop="<%= field.fetch(:prop) %>"
+            data-<%= h::CONTROLLER %>-target="field"
+            data-action="<%= h::FIELD_ACTIONS %>"
+            type="text"
+            <% if field[:inputmode] %>inputmode="<%= field[:inputmode] %>"<% end %>
+            disabled
+            value=""
+            <% if field[:hidden] %>hidden<% end %>
+            autocomplete="off"
+          />
+        </label>
+      <% end %>
     </section>
 
     <section class="properties-section" aria-label="Appearance">
-      <label class="properties-field" data-field="fill">
-        <span>Fill</span>
-        <input
-          data-testid="prop-fill"
-          data-prop="fill"
-          data-<%= h::CONTROLLER %>-target="field"
-          data-action="<%= h::FIELD_ACTIONS %>"
-          type="text"
-          disabled
-          value=""
-          autocomplete="off"
-        />
-      </label>
-      <label class="properties-field" data-field="fill-opacity">
-        <span>Fill opacity</span>
-        <input
-          data-testid="prop-fill-opacity"
-          data-prop="fill-opacity"
-          data-<%= h::CONTROLLER %>-target="field"
-          data-action="<%= h::FIELD_ACTIONS %>"
-          type="text"
-          inputmode="decimal"
-          disabled
-          value=""
-          autocomplete="off"
-        />
-      </label>
-      <label class="properties-field" data-field="stroke">
-        <span>Stroke</span>
-        <input
-          data-testid="prop-stroke"
-          data-prop="stroke"
-          data-<%= h::CONTROLLER %>-target="field"
-          data-action="<%= h::FIELD_ACTIONS %>"
-          type="text"
-          disabled
-          value=""
-          autocomplete="off"
-        />
-      </label>
-      <label class="properties-field" data-field="stroke-width">
-        <span>Stroke width</span>
-        <input
-          data-testid="prop-stroke-width"
-          data-prop="stroke-width"
-          data-<%= h::CONTROLLER %>-target="field"
-          data-action="<%= h::FIELD_ACTIONS %>"
-          type="text"
-          inputmode="numeric"
-          disabled
-          value=""
-          autocomplete="off"
-        />
-      </label>
-      <label class="properties-field" data-field="stroke-opacity">
-        <span>Stroke opacity</span>
-        <input
-          data-testid="prop-stroke-opacity"
-          data-prop="stroke-opacity"
-          data-<%= h::CONTROLLER %>-target="field"
-          data-action="<%= h::FIELD_ACTIONS %>"
-          type="text"
-          inputmode="decimal"
-          disabled
-          value=""
-          autocomplete="off"
-        />
-      </label>
-      <label class="properties-field" data-field="opacity">
-        <span>Opacity</span>
-        <input
-          data-testid="prop-opacity"
-          data-prop="opacity"
-          data-<%= h::CONTROLLER %>-target="field"
-          data-action="<%= h::FIELD_ACTIONS %>"
-          type="text"
-          inputmode="decimal"
-          disabled
-          value=""
-          autocomplete="off"
-        />
-      </label>
+      <% h::APPEARANCE_FIELDS.each do |field| %>
+        <label class="properties-field" data-field="<%= field.fetch(:prop) %>">
+          <span><%= field.fetch(:label) %></span>
+          <input
+            data-testid="<%= field.fetch(:testid) %>"
+            data-prop="<%= field.fetch(:prop) %>"
+            data-<%= h::CONTROLLER %>-target="field"
+            data-action="<%= h::FIELD_ACTIONS %>"
+            type="text"
+            <% if field[:inputmode] %>inputmode="<%= field[:inputmode] %>"<% end %>
+            disabled
+            value=""
+            autocomplete="off"
+          />
+        </label>
+      <% end %>
     </section>
 
     <section class="properties-section properties-section--actions" aria-label="Align">

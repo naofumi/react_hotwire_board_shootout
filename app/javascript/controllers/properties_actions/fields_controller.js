@@ -121,28 +121,24 @@ export default class extends Controller {
     const key = CONSTRAINT_STORE_KEYS[name]
     if (!key) return
     setProperty(key, input.checked)
-    this.sync()
   }
 
   alignSelection({ params }) {
     const edge = params.edge
     if (!edge) return
     align(/** @type {import("shared/properties/store").AlignEdge} */ (edge))
-    this.sync()
   }
 
   distributeSelection({ params }) {
     const axis = params.axis
     if (!axis) return
     distribute(/** @type {import("shared/properties/store").DistributeAxis} */ (axis))
-    this.sync()
   }
 
   setTextAlign({ params }) {
     const value = params.align
     if (!value) return
     setProperty("textAlign", value)
-    this.sync()
   }
 
   /**
@@ -162,7 +158,6 @@ export default class extends Controller {
       return
     }
     setProperty(key, value)
-    this.sync()
   }
 
   focusCanvas() {
