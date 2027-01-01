@@ -43,6 +43,8 @@ class Properties::HotwireActionsPageTest < ActionDispatch::IntegrationTest
     assert_response :success
     assert_includes modulepreloads(response.body), matching_asset(response.body, "properties_actions")
     assert_includes modulepreloads(response.body), matching_asset(response.body, "controllers/properties_actions/mount_controller")
+    assert_includes modulepreloads(response.body), matching_asset(response.body, "controllers/properties_actions/fields_controller")
+    assert_includes modulepreloads(response.body), matching_asset(response.body, "controllers/properties_actions/display")
     assert_includes modulepreloads(response.body), matching_asset(response.body, "shared/properties/boot")
     assert_includes modulepreloads(response.body), matching_asset(response.body, "shared/properties/store")
     assert_includes modulepreloads(response.body), matching_asset(response.body, "shared/properties/renderer")
@@ -50,6 +52,17 @@ class Properties::HotwireActionsPageTest < ActionDispatch::IntegrationTest
     assert_not_includes modulepreloads(response.body), matching_asset_optional(response.body, "controllers/properties/display")
     assert_not_includes modulepreloads(response.body), matching_asset(response.body, "controllers/board_controller")
     assert_no_match %r{href="/assets/hotwire_canvas}, response.body
+  end
+
+  test "actions panel declares data-action wiring on controls" do
+    get "/hotwire_actions/properties/#{@small.id}"
+
+    assert_response :success
+    assert_select "[data-testid=properties-panel][data-controller=?]", "properties-actions--fields"
+    assert_select "[data-testid=prop-x][data-action*='focus->properties-actions--fields#focusField']"
+    assert_select "[data-testid=prop-x][data-action*='blur->properties-actions--fields#blurField']"
+    assert_select "[data-testid=btn-align-left][data-action=?]", "click->properties-actions--fields#alignSelection"
+    assert_select "[data-testid=prop-constraint-left][data-action=?]", "change->properties-actions--fields#toggleConstraint"
   end
 
   private

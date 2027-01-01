@@ -145,5 +145,5 @@ jobs:
             cat log/playwright-server.log
             exit 1
           fi
-          npx playwright test --project=react --project=hotwire
+          npx playwright test --project=react --project=hotwire --project=hotwire-actions
 

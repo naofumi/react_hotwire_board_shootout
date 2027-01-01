@@ -19,5 +19,7 @@ pin "controllers/properties/mount_controller", to: "controllers/properties/mount
 pin "controllers/properties/fields_controller", to: "controllers/properties/fields_controller.js", preload: "properties"
 pin "controllers/properties/display", to: "controllers/properties/display.js", preload: "properties"
 pin "controllers/properties_actions/mount_controller", to: "controllers/properties_actions/mount_controller.js", preload: "properties_actions"
+pin "controllers/properties_actions/fields_controller", to: "controllers/properties_actions/fields_controller.js", preload: "properties_actions"
+pin "controllers/properties_actions/display", to: "controllers/properties_actions/display.js", preload: "properties_actions"
 # One shared source tree: frontend/shared/properties (also Vite-aliased as shared/properties).
 pin_all_from Rails.root.join("frontend/shared/properties"), under: "shared/properties", preload: %w[properties properties_actions]

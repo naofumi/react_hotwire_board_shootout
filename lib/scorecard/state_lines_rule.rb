@@ -878,6 +878,27 @@ module Scorecard
           reason: "Control-list constants that only feed markup loops (align/distribute/constraint/text-align). Same class as React ALIGN_DISTRIBUTE_ACTIONS/TEXT_ALIGN_ACTIONS/CONSTRAINT_FIELDS; excluded on both sides.",
           borderline: true
         ),
+        "app/javascript/controllers/properties_actions/display.js" => entry(
+          sha256: "f17e3598a70dd0ad4297bbf060b07d9c544eea1a307bb9e0227f674ed3b86b55",
+          react: exclude,
+          hotwire: exclude,
+          hotwire_actions: include_all,
+          reason: "Derives hotwire-actions mixed/enable/visibility display state from the store. Control-list constants live in the helper/markup under data-action, so this file has no ALIGN/DISTRIBUTE/TEXT list excepts. React and Hotwire do not run it."
+        ),
+        "app/javascript/controllers/properties_actions/display.test.js" => entry(
+          sha256: "3cdc1964c07e4c6d4c7790961a293175d8cb76e54705f7e498847dfd80407179",
+          react: exclude,
+          hotwire: exclude,
+          hotwire_actions: exclude,
+          reason: "Test."
+        ),
+        "app/javascript/controllers/properties_actions/fields_controller.js" => entry(
+          sha256: "7fb2e38c5b6b411c529be61fa1b7804952685288d019d86a10ec15f49c982168",
+          react: exclude,
+          hotwire: exclude,
+          hotwire_actions: except(178, 179, 181, 182, 185, 193, 194, 195, 196, 197, 201, 204, 208, 212, 213, 214),
+          reason: "Subscribes hotwire-actions to the store, holds field drafts, and writes store actions from data-action handlers. DOM paint lines that set input.value/disabled/checked/indeterminate/hidden or aria-pressed from derived display are excepted. React and Hotwire do not run it."
+        ),
         "app/javascript/controllers/properties_actions/mount_controller.js" => entry(
           sha256: "8f16d9751d714d35183628ba83d1e8221d84eeae0735483ef01de721612a68b1",
           react: exclude,
@@ -887,11 +908,11 @@ module Scorecard
           borderline: true
         ),
         "app/views/hotwire/actions/properties/_panel.html.erb" => entry(
-          sha256: "f4f34cfb30bca5d7dff34ef019915450cc2c611362cf1cc1bbf965096f96fa21",
+          sha256: "6bed86d2beb9788ec190458266116c8a9dce977343c36bf209379eb378ebb836",
           react: exclude,
           hotwire: exclude,
           hotwire_actions: exclude,
-          reason: "Placeholder panel root with data-testid hooks and no panel state/update logic.",
+          reason: "Markup that places data-testid hooks and Stimulus data-action/target/param bindings without panel state/update logic.",
           borderline: true
         ),
         "app/views/hotwire/actions/properties/documents/show.html.erb" => entry(
@@ -900,6 +921,14 @@ module Scorecard
           hotwire: exclude,
           hotwire_actions: exclude,
           reason: "Page shell and hydrate JSON for the actions variant. Route wiring."
+        ),
+        "app/helpers/hotwire/actions/properties_helper.rb" => entry(
+          sha256: "1f6f89f74d965a4ab10210fbe8fa3e2f15b447fa20a7483d3d71a9e0a14def69",
+          react: exclude,
+          hotwire: exclude,
+          hotwire_actions: exclude,
+          reason: "Control-list constants and shared data-action strings that only feed markup loops (geometry/appearance/align/distribute/constraint/text-align/field actions). Same class as Hotwire PropertiesHelper lists; excluded on both sides.",
+          borderline: true
         )
       }
     end
