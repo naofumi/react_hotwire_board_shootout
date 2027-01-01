@@ -1,1 +1,295 @@
-<aside data-testid="properties-panel" class="properties-panel-mount"></aside>
+<% h = Hotwire::Actions::PropertiesHelper %>
+<aside
+  data-testid="properties-panel"
+  class="properties-panel-mount"
+  data-controller="<%= h::CONTROLLER %>"
+>
+  <div class="properties-panel">
+    <section class="properties-section" aria-label="Geometry">
+      <label class="properties-field" data-field="x">
+        <span>X</span>
+        <input
+          data-testid="prop-x"
+          data-prop="x"
+          data-<%= h::CONTROLLER %>-target="field"
+          data-action="<%= h::FIELD_ACTIONS %>"
+          type="text"
+          inputmode="numeric"
+          disabled
+          value=""
+          autocomplete="off"
+        />
+      </label>
+      <label class="properties-field" data-field="y">
+        <span>Y</span>
+        <input
+          data-testid="prop-y"
+          data-prop="y"
+          data-<%= h::CONTROLLER %>-target="field"
+          data-action="<%= h::FIELD_ACTIONS %>"
+          type="text"
+          inputmode="numeric"
+          disabled
+          value=""
+          autocomplete="off"
+        />
+      </label>
+      <label class="properties-field" data-field="width">
+        <span>W</span>
+        <input
+          data-testid="prop-width"
+          data-prop="width"
+          data-<%= h::CONTROLLER %>-target="field"
+          data-action="<%= h::FIELD_ACTIONS %>"
+          type="text"
+          inputmode="numeric"
+          disabled
+          value=""
+          autocomplete="off"
+        />
+      </label>
+      <label class="properties-field" data-field="height">
+        <span>H</span>
+        <input
+          data-testid="prop-height"
+          data-prop="height"
+          data-<%= h::CONTROLLER %>-target="field"
+          data-action="<%= h::FIELD_ACTIONS %>"
+          type="text"
+          inputmode="numeric"
+          disabled
+          value=""
+          autocomplete="off"
+        />
+      </label>
+      <label class="properties-field" data-field="rotation">
+        <span>°</span>
+        <input
+          data-testid="prop-rotation"
+          data-prop="rotation"
+          data-<%= h::CONTROLLER %>-target="field"
+          data-action="<%= h::FIELD_ACTIONS %>"
+          type="text"
+          inputmode="numeric"
+          disabled
+          value=""
+          autocomplete="off"
+        />
+      </label>
+      <label class="properties-field" data-field="corner-radius" hidden>
+        <span>Radius</span>
+        <input
+          data-testid="prop-corner-radius"
+          data-prop="corner-radius"
+          data-<%= h::CONTROLLER %>-target="field"
+          data-action="<%= h::FIELD_ACTIONS %>"
+          type="text"
+          inputmode="numeric"
+          disabled
+          value=""
+          hidden
+          autocomplete="off"
+        />
+      </label>
+    </section>
+
+    <section class="properties-section" aria-label="Appearance">
+      <label class="properties-field" data-field="fill">
+        <span>Fill</span>
+        <input
+          data-testid="prop-fill"
+          data-prop="fill"
+          data-<%= h::CONTROLLER %>-target="field"
+          data-action="<%= h::FIELD_ACTIONS %>"
+          type="text"
+          disabled
+          value=""
+          autocomplete="off"
+        />
+      </label>
+      <label class="properties-field" data-field="fill-opacity">
+        <span>Fill opacity</span>
+        <input
+          data-testid="prop-fill-opacity"
+          data-prop="fill-opacity"
+          data-<%= h::CONTROLLER %>-target="field"
+          data-action="<%= h::FIELD_ACTIONS %>"
+          type="text"
+          inputmode="decimal"
+          disabled
+          value=""
+          autocomplete="off"
+        />
+      </label>
+      <label class="properties-field" data-field="stroke">
+        <span>Stroke</span>
+        <input
+          data-testid="prop-stroke"
+          data-prop="stroke"
+          data-<%= h::CONTROLLER %>-target="field"
+          data-action="<%= h::FIELD_ACTIONS %>"
+          type="text"
+          disabled
+          value=""
+          autocomplete="off"
+        />
+      </label>
+      <label class="properties-field" data-field="stroke-width">
+        <span>Stroke width</span>
+        <input
+          data-testid="prop-stroke-width"
+          data-prop="stroke-width"
+          data-<%= h::CONTROLLER %>-target="field"
+          data-action="<%= h::FIELD_ACTIONS %>"
+          type="text"
+          inputmode="numeric"
+          disabled
+          value=""
+          autocomplete="off"
+        />
+      </label>
+      <label class="properties-field" data-field="stroke-opacity">
+        <span>Stroke opacity</span>
+        <input
+          data-testid="prop-stroke-opacity"
+          data-prop="stroke-opacity"
+          data-<%= h::CONTROLLER %>-target="field"
+          data-action="<%= h::FIELD_ACTIONS %>"
+          type="text"
+          inputmode="decimal"
+          disabled
+          value=""
+          autocomplete="off"
+        />
+      </label>
+      <label class="properties-field" data-field="opacity">
+        <span>Opacity</span>
+        <input
+          data-testid="prop-opacity"
+          data-prop="opacity"
+          data-<%= h::CONTROLLER %>-target="field"
+          data-action="<%= h::FIELD_ACTIONS %>"
+          type="text"
+          inputmode="decimal"
+          disabled
+          value=""
+          autocomplete="off"
+        />
+      </label>
+    </section>
+
+    <section class="properties-section properties-section--actions" aria-label="Align">
+      <div class="properties-button-group" role="group" aria-label="Align">
+        <% h::ALIGN_BUTTONS.each do |button| %>
+          <button
+            type="button"
+            data-testid="<%= button.fetch(:testid) %>"
+            data-<%= h::CONTROLLER %>-target="alignButton"
+            data-<%= h::CONTROLLER %>-edge-param="<%= button.fetch(:edge) %>"
+            data-action="<%= h::ALIGN_ACTIONS %>"
+            disabled
+          ><%= button.fetch(:label) %></button>
+        <% end %>
+      </div>
+      <div class="properties-button-group" role="group" aria-label="Distribute">
+        <% h::DISTRIBUTE_BUTTONS.each do |button| %>
+          <button
+            type="button"
+            data-testid="<%= button.fetch(:testid) %>"
+            data-<%= h::CONTROLLER %>-target="distributeButton"
+            data-<%= h::CONTROLLER %>-axis-param="<%= button.fetch(:axis) %>"
+            data-action="<%= h::DISTRIBUTE_ACTIONS %>"
+            disabled
+          ><%= button.fetch(:label) %></button>
+        <% end %>
+      </div>
+    </section>
+
+    <section
+      class="properties-section properties-section--constraints"
+      data-testid="section-constraints"
+      aria-label="Constraints"
+    >
+      <% h::CONSTRAINT_FIELDS.each do |field| %>
+        <label class="properties-field properties-field--checkbox" data-field="<%= field.fetch(:prop) %>">
+          <span><%= field.fetch(:label) %></span>
+          <input
+            data-testid="<%= field.fetch(:testid) %>"
+            data-prop="<%= field.fetch(:prop) %>"
+            data-<%= h::CONTROLLER %>-target="constraint"
+            data-action="<%= h::CONSTRAINT_ACTIONS %>"
+            type="checkbox"
+            disabled
+          />
+        </label>
+      <% end %>
+    </section>
+
+    <section
+      class="properties-section properties-section--text"
+      data-testid="section-text"
+      data-<%= h::CONTROLLER %>-target="textSection"
+      aria-label="Text"
+      hidden
+    >
+      <% h::TEXT_FIELDS.each do |field| %>
+        <label class="properties-field" data-field="<%= field.fetch(:prop) %>">
+          <span><%= field.fetch(:label) %></span>
+          <% case field.fetch(:kind) %>
+          <% when :font_weight %>
+            <select
+              data-testid="<%= field.fetch(:testid) %>"
+              data-prop="<%= field.fetch(:prop) %>"
+              data-<%= h::CONTROLLER %>-target="field"
+              data-action="<%= h::SELECT_ACTIONS %>"
+              disabled
+            >
+              <option value="" hidden></option>
+              <option value="Mixed" hidden>Mixed</option>
+              <% h::FONT_WEIGHT_OPTIONS.each do |weight| %>
+                <option value="<%= weight %>"><%= weight %></option>
+              <% end %>
+            </select>
+          <% when :number %>
+            <input
+              data-testid="<%= field.fetch(:testid) %>"
+              data-prop="<%= field.fetch(:prop) %>"
+              data-<%= h::CONTROLLER %>-target="field"
+              data-action="<%= h::FIELD_ACTIONS %>"
+              type="text"
+              inputmode="numeric"
+              disabled
+              value=""
+              autocomplete="off"
+            />
+          <% else %>
+            <input
+              data-testid="<%= field.fetch(:testid) %>"
+              data-prop="<%= field.fetch(:prop) %>"
+              data-<%= h::CONTROLLER %>-target="field"
+              data-action="<%= h::FIELD_ACTIONS %>"
+              type="text"
+              disabled
+              value=""
+              autocomplete="off"
+            />
+          <% end %>
+        </label>
+      <% end %>
+      <div class="properties-button-group" role="group" aria-label="Text align">
+        <% h::TEXT_ALIGN_BUTTONS.each do |button| %>
+          <button
+            type="button"
+            data-testid="<%= button.fetch(:testid) %>"
+            data-text-align="<%= button.fetch(:align) %>"
+            data-<%= h::CONTROLLER %>-target="textAlignButton"
+            data-<%= h::CONTROLLER %>-align-param="<%= button.fetch(:align) %>"
+            data-action="<%= h::TEXT_ALIGN_ACTIONS %>"
+            aria-pressed="false"
+            disabled
+          ><%= button.fetch(:label) %></button>
+        <% end %>
+      </div>
+    </section>
+  </div>
+</aside>

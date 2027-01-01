@@ -9,7 +9,7 @@
     "test:e2e:hotwire": "playwright test --project=hotwire",
     "test:e2e:hotwire-actions": "playwright test e2e/properties --project=hotwire-actions",
     "test:e2e:canvas": "playwright test e2e/canvas",
-    "test:e2e:properties": "playwright test e2e/properties --project=react --project=hotwire",
+    "test:e2e:properties": "playwright test e2e/properties --project=react --project=hotwire --project=hotwire-actions",
     "test:e2e:properties:hotwire-actions": "playwright test e2e/properties --project=hotwire-actions"
   },
   "devDependencies": {

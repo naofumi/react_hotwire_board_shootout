@@ -17,6 +17,7 @@ export default defineConfig({
       "frontend/**/*.test.js",
       "app/javascript/controllers/canvas/**/*.test.js",
       "app/javascript/controllers/properties/**/*.test.js",
+      "app/javascript/controllers/properties_actions/**/*.test.js",
     ],
   },
 });

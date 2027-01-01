@@ -18,16 +18,22 @@ class ScorecardPropertiesStateLinesTest < ActiveSupport::TestCase
     end
   end
 
-  test "hotwire-actions placeholder trees classify with zero state lines" do
+  test "hotwire-actions panel trees classify with state lines" do
     result = Scorecard::PropertiesStateLines.measure("hotwire-actions")
 
     assert_empty result.unclassified, result.unclassified.inspect
     assert_empty result.mismatched, result.mismatched.inspect
     assert_empty result.invalid_lines, result.invalid_lines.inspect
-    assert_equal 0, result.value
+    assert_kind_of Integer, result.value
+    assert_operator result.value, :>, 0
+    assert_includes result.counted.map(&:first), "app/javascript/controllers/properties_actions/fields_controller.js"
     assert_includes(
       Scorecard::PropertiesStateLines.panel_code_paths("hotwire-actions").map { |path| path.delete_prefix("#{Dir.pwd}/") },
       "app/views/hotwire/actions/properties/_panel.html.erb"
+    )
+    assert_includes(
+      Scorecard::PropertiesStateLines.panel_code_paths("hotwire-actions").map { |path| path.delete_prefix("#{Dir.pwd}/") },
+      "app/helpers/hotwire/actions/properties_helper.rb"
     )
   end
 
@@ -44,9 +50,10 @@ class ScorecardPropertiesStateLinesTest < ActiveSupport::TestCase
 
     assert_operator properties_react.value, :>, 0
     assert_operator properties_hotwire.value, :>, 0
-    assert_equal 0, properties_actions.value
+    assert_operator properties_actions.value, :>, 0
     assert_includes properties_react.counted.map(&:first), "frontend/properties/selectionView.ts"
     assert_includes properties_hotwire.counted.map(&:first), "app/javascript/controllers/properties/fields_controller.js"
+    assert_includes properties_actions.counted.map(&:first), "app/javascript/controllers/properties_actions/fields_controller.js"
     refute_includes properties_react.counted.map(&:first), "frontend/shared/properties/store.js"
     refute_includes properties_hotwire.counted.map(&:first), "frontend/shared/properties/store.js"
     refute_includes properties_actions.counted.map(&:first), "app/javascript/controllers/properties/fields_controller.js"
