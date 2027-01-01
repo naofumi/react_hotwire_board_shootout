@@ -309,7 +309,15 @@ Later PRs follow these rules.
 - Phase 2 for this round is PRs 2 through 12. Naofumi approved building on 2027-01-01: after this plan merges, proceed with those PRs.
 - Round one and round two apps, suites, and scorecard commands stay green. Properties work must not change their behaviour.
 
-## 7. Open questions
+## 7. Contract decisions (suite)
 
-1. Should `fontWeight` be a select (`400` / `700`) or a numeric field? Select is enough for mixed-value and fan-out; prefer select unless the harness needs free typing.
-2. For indeterminate constraint toggles, is a native `indeterminate` checkbox enough for Playwright, or do we also require `data-mixed="true"` only (no native indeterminate)? Prefer both: native `indeterminate` plus `data-mixed="true"`.
+Resolved for the Playwright contract suite (Figma-style reading). One line each.
+
+1. `fontWeight` is a `<select>` with options `400` and `700` (not a free numeric field).
+2. Constraint mixed state requires both the native checkbox `indeterminate` property and `data-mixed="true"`.
+3. Type-gated "visible" / "hides" means Playwright visibility (`toBeVisible` / `toBeHidden`), whether via conditional render or CSS/`hidden`.
+4. After Enter or Escape on a field, focus returns to `[data-testid=properties-canvas]` (the shared canvas host).
+5. Seed fixture checks may use `getPropertiesStateForTest` and shape SVG attributes; they do not require panel inputs to prove seed geometry/styles.
+6. Non-geometry `Mixed` is the literal string `Mixed` in the control's displayed value.
+7. Align / distribute / constraint enablement is asserted via the `disabled` attribute (present = disabled).
+8. Empty-selection no-ops may use force-click on disabled align/distribute controls and Enter on a geometry field; the store must stay unchanged and the page must not throw.
