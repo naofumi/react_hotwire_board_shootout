@@ -12,9 +12,9 @@ class Properties::HotwirePageTest < ActionDispatch::IntegrationTest
 
     assert_response :success
     assert_select "body.properties-page", count: 0
-    assert_select "[data-testid=properties-root].properties-page[data-controller=?]", "properties--mount"
+    assert_select "[data-testid=properties-root].properties-page:not([data-controller])"
     assert_select "[data-testid=properties-canvas]"
-    assert_select "[data-testid=properties-panel][data-controller=?]", "properties--fields"
+    assert_select "[data-testid=properties-panel][data-controller=?]", "properties--mount properties--fields"
     assert_select "[data-testid=prop-x]"
     assert_select "[data-testid=prop-corner-radius]"
     assert_select "[data-testid=prop-fill]"

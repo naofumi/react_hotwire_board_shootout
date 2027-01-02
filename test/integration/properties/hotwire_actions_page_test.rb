@@ -11,9 +11,9 @@ class Properties::HotwireActionsPageTest < ActionDispatch::IntegrationTest
     get "/hotwire_actions/properties/#{@small.id}"
 
     assert_response :success
-    assert_select "[data-testid=properties-root].properties-page[data-controller=?]", "properties-actions--mount"
+    assert_select "[data-testid=properties-root].properties-page:not([data-controller])"
     assert_select "[data-testid=properties-canvas]"
-    assert_select "[data-testid=properties-panel]"
+    assert_select "[data-testid=properties-panel][data-controller=?]", "properties-actions--mount properties-actions--fields"
     assert_select "script#properties-document-data[type='application/json']"
     assert_match(/"title":"Properties small"/, response.body)
     assert_match %r{href="/assets/properties[^"]*\.css"}, response.body
@@ -58,7 +58,7 @@ class Properties::HotwireActionsPageTest < ActionDispatch::IntegrationTest
     get "/hotwire_actions/properties/#{@small.id}"
 
     assert_response :success
-    assert_select "[data-testid=properties-panel][data-controller=?]", "properties-actions--fields"
+    assert_select "[data-testid=properties-panel][data-controller=?]", "properties-actions--mount properties-actions--fields"
     assert_select "[data-testid=prop-x][data-action*='focus->properties-actions--fields#focusField']"
     assert_select "[data-testid=prop-x][data-action*='blur->properties-actions--fields#blurField']"
     assert_select "[data-testid=btn-align-left][data-action=?]", "click->properties-actions--fields#alignSelection"
