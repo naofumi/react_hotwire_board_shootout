@@ -43,7 +43,7 @@ class ScorecardStateLinesTest < ActiveSupport::TestCase
       frontend/shared/properties_store.test.js
       frontend/properties/react.ts
       app/javascript/properties.js
-      app/javascript/controllers/properties/mount_controller.js
+      app/javascript/controllers/properties/fields_controller.js
       app/assets/stylesheets/properties.css
       app/models/properties.rb
       app/models/properties/document.rb

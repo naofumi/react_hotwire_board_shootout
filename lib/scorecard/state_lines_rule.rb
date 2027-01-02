@@ -851,13 +851,6 @@ module Scorecard
           hotwire: except(275, 276, 278, 279, 282, 288, 289, 290, 291, 292, 296, 299, 303, 307, 308, 309),
           reason: "Subscribes Hotwire to the store, holds field drafts, and writes store actions from control events. DOM paint lines that set input.value/disabled/checked/indeterminate/hidden or aria-pressed from derived display (direct equivalent of React JSX attribute bindings) are excepted. React does not run it."
         ),
-        "app/javascript/controllers/properties/mount_controller.js" => entry(
-          sha256: "8f16d9751d714d35183628ba83d1e8221d84eeae0735483ef01de721612a68b1",
-          react: exclude,
-          hotwire: exclude,
-          reason: "Boots the shared canvas host. Shared plumbing wiring, not panel state logic.",
-          borderline: true
-        ),
         "app/views/hotwire/properties/_panel.html.erb" => entry(
           sha256: "96578e316111aabb770733653bfb6ce4c6689cf0b1f398d0ff851e4a5adf676f",
           react: exclude,
@@ -866,7 +859,7 @@ module Scorecard
           borderline: true
         ),
         "app/views/hotwire/properties/documents/show.html.erb" => entry(
-          sha256: "7541bc40f0d70fa9cdbe294e404adbc634123a41201e0b9de281b74358254c10",
+          sha256: "b3d7c505709ff1957d391ac65bc34a0cefefae3a2a4ffd40338d5089a49a8e23",
           react: exclude,
           hotwire: exclude,
           reason: "Page shell and hydrate JSON. Route wiring."
@@ -899,14 +892,6 @@ module Scorecard
           hotwire_actions: except(178, 179, 181, 182, 185, 193, 194, 195, 196, 197, 201, 204, 208, 212, 213, 214),
           reason: "Subscribes hotwire-actions to the store, holds field drafts, and writes store actions from data-action handlers. DOM paint lines that set input.value/disabled/checked/indeterminate/hidden or aria-pressed from derived display are excepted. React and Hotwire do not run it."
         ),
-        "app/javascript/controllers/properties_actions/mount_controller.js" => entry(
-          sha256: "8f16d9751d714d35183628ba83d1e8221d84eeae0735483ef01de721612a68b1",
-          react: exclude,
-          hotwire: exclude,
-          hotwire_actions: exclude,
-          reason: "Boots the shared canvas host for the actions variant. Shared plumbing wiring, not panel state logic.",
-          borderline: true
-        ),
         "app/views/hotwire/actions/properties/_panel.html.erb" => entry(
           sha256: "6bed86d2beb9788ec190458266116c8a9dce977343c36bf209379eb378ebb836",
           react: exclude,
@@ -916,7 +901,7 @@ module Scorecard
           borderline: true
         ),
         "app/views/hotwire/actions/properties/documents/show.html.erb" => entry(
-          sha256: "32e560db124abc7bde42b57db8943e0322499ebe303aa5c422f857f3faf31579",
+          sha256: "09df5f0877990326b5bdbf49fa738f52b146e78cdfa19dbd4134e8bab1157f03",
           react: exclude,
           hotwire: exclude,
           hotwire_actions: exclude,
