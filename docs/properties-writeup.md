@@ -173,3 +173,40 @@ Both apps still met the full contract. Capability is not the gap. Cost under loa
 - **Implementation effort.** Not measured.
 - **Accessibility.** Not measured.
 - **Run order.** React ran before Hotwire at each step. They were not interleaved with a reversed pass.
+
+## 9. Addendum: data-action panel and scoped Stimulus
+
+After the round-three write-up above, two Hotwire variants were built and measured. Numbers in this section come only from [`docs/results-properties-variants.md`](https://github.com/naofumi/react_hotwire_board_shootout/blob/main/docs/results-properties-variants.md) (raw under `docs/results/properties-variants/raw/`). Before static files (bundle, state-lines, suite) were re-run at `5939974` after a provenance incident; see that doc's Provenance incident note. No new measurements were taken for this addendum.
+
+### data-action Stimulus panel (`hotwire-actions`, PR 60)
+
+The subscribe Hotwire twin still wires events in `connect` / `disconnect`: `app/javascript/controllers/properties/fields_controller.js` lines 57–96 attach focus / blur / keydown / change / click listeners by hand, and lines 114–142 tear them down. The actions twin declares the same events as Stimulus `data-action` attributes on the controls (`app/views/hotwire/actions/properties/_panel.html.erb`, e.g. lines 20, 40, 59, 71; action strings in `app/helpers/hotwire/actions/properties_helper.rb` lines 6–24). Its `connect` / `disconnect` keep only the store subscription and a canvas pointerdown blur (`app/javascript/controllers/properties_actions/fields_controller.js` lines 47–61). Store subscriptions still carry state flow on both twins.
+
+At `5939974` (after the actions panel, before scoping):
+
+| Measure | React | Hotwire (subscribe) | Hotwire-actions | Source |
+| --- | --- | --- | --- | --- |
+| `state_lines` | 414 | 387 | 313 | State lines / Before in [`docs/results-properties-variants.md`](https://github.com/naofumi/react_hotwire_board_shootout/blob/main/docs/results-properties-variants.md) |
+| `panel_code_lines` | 722 | 595 | 561 | same |
+| panel JS gzip bytes | 2507 | 3802 | 3165 | Bundle / Before |
+| vendor JS gzip bytes | 67721 | 39782 | 39782 | Bundle / Before |
+
+Hotwire-actions has fewer state lines and panel code lines than the subscribe Hotwire twin, and fewer panel JS gzip bytes (3165 against 3802). React still has the lowest panel JS (2507). Both Hotwire apps ship less vendor JS than React (39782 against 67721). Suite: all three 14/14.
+
+Drag panel fan-out, select-all, and field-edit: every Hotwire vs Hotwire-actions cell at `5939974` is within noise under the spread rule (Calls (a) under each latency section). Latency is about the same as the subscribe variant.
+
+### Stimulus scoped to the panel (PR 61, `549ac30`)
+
+Mechanism: with `Application.start()` on the document, Stimulus keeps document-wide MutationObservers. During a 500-shape drag the shared SVG renderer rewrites many attributes every move; those observers receive mutation records for that churn even when no `data-controller` / `data-action` attribute changes. Round three's diagnostics already showed that tax with the panel unmounted. PR 61 starts Stimulus on the panel element instead: `Application.start(panel)` in `app/javascript/properties.js` and `app/javascript/properties_actions.js` (lines 13–15), after `bootPropertiesPage` on the page root. Canvas attribute writes then fall outside the Stimulus root.
+
+Select-all cpu=4 before → after: Hotwire 37.6500244140625 → 19.8499755859375 (delta -17.800048828125); Hotwire-actions 40.800048828125 → 20.0999755859375 (delta -20.7000732421875). Field-edit shapes=500: Hotwire 14.2999267578125 → 9.7498779296875 (delta -4.550048828125); Hotwire-actions 14.5999755859375 → 8.6500244140625 (delta -5.949951171875). The range rule still calls every before→after pair within noise. Sample-overlap (toward the lower median) fully separates select-all cpu=4 on both Hotwire apps (20/20 after below before min; 20/20 before above after max) and mostly separates field-edit 500 (Hotwire 16/20 and 2/20; Hotwire-actions 16/20 and 7/20). React's same cells do not separate (select-all cpu=4: 1/20 and 1/20; field-edit 500: 1/20 and 2/20). Source: Select-all and Field edit Calls (b) in [`docs/results-properties-variants.md`](https://github.com/naofumi/react_hotwire_board_shootout/blob/main/docs/results-properties-variants.md).
+
+Frames at shapes=500 cpu=4 after scoping sit near each other on the mounted row (React p95 51.29999999999973 / slow 769; Hotwire 51.59999999999991 / 749; Hotwire-actions 51.200000000000045 / 753). That clustering is not a clean win story: React's own mounted p95 moved 35.0 → 51.29999999999973 and slow 719 → 769 between the before and after runs with no React code change, and printed p95 values cluster near frame-clock multiples around 35 and 51 ms (Frame p95 / slow-count notes). Under the frame call rule at `549ac30` shapes=500 cpu=4 mounted, React wins against Hotwire on p95; Hotwire-actions wins against React on p95. Unmounted at the same cell, React wins against both. Drag panel fan-out stays within noise for every before→after pair and every three-way pair at `549ac30` (Drag panel fan-out Calls (b) and (c)).
+
+### Framework cost vs design choice
+
+The document-wide Stimulus observer cost was a framework-default cost: Stimulus observes the whole document unless you pass a different root to `Application.start`. That default is removable with one line of configuration (`Application.start(panel)` instead of the document). The select-all / field-edit drops and the frame cluster above are the measured before/after under that change; they stay within noise under the range rule, with the overlap and frame-clock caveats already stated. This is a framework-default finding, not a Hotwire-architecture limit, and not a React loss. The data-action twin's shorter connect/disconnect and lower line / panel-JS counts are a code-shape choice in that twin.
+
+Winners as the variants scorecard prints them: React wins panel JS gzip bytes against both Hotwire variants (2507 vs 3802 / 3165 before; 2507 vs 3984 / 3348 after). Hotwire wins vendor JS (39782 against 67721). Hotwire-actions wins `state_lines` (313 against Hotwire 387 and React 414) and `panel_code_lines` (561 against 595 and 722). Drag fan-out is a tie. Select-all and field-edit stay within noise under the range rule; the overlap lines above are the second view.
+
+**not measured:** the shared canvas renderer rewrites unchanged attributes (same-value `setAttribute` calls still produce mutation records and cost); skipping unchanged writes is an untested idea that would touch shared code.
