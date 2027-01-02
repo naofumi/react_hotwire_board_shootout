@@ -1,0 +1,38 @@
+# command: bin/scorecard properties-suite --app=hotwire
+# cwd: /workspace/wt-5939974
+# commit: 5939974b05f84f8bcf2d21fee9aa4d01f8136152
+# start: 2027-01-02 10:30:52 JST
+# uptime before:  10:30:52 up 16:57,  0 users,  load average: 1.17, 1.11, 1.13
+# nproc: 8
+# ---- stdout ----
+command: bin/scorecard properties-suite --app=hotwire
+commit: 5939974b05f84f8bcf2d21fee9aa4d01f8136152
+machine: host=grok-bot-vm-414746930 uname=Linux 6.12.115+ x86_64
+worktree: clean
+node: v22.24.0
+ruby: ruby 3.3.14 (2026-11-19 revision f4c37f481b) [x86_64-linux]
+playwright: Version 1.65.2
+browser: chromium 159.0.8154.6
+scenario 1: pass
+scenario 2: pass
+scenario 3: pass
+scenario 4: pass
+scenario 5: pass
+scenario 6: pass
+scenario 7: pass
+scenario 8: pass
+scenario 9: pass
+scenario 10: pass
+scenario 11: pass
+scenario 12: pass
+scenario 13: pass
+scenario 14: pass
+playwright_exit: 0
+pass_rule: pass when every assertion attempt status is passed, otherwise fail
+# ---- stderr ----
+# ---- end ----
+# end: 2027-01-02 10:31:05 JST
+# exit code: 0
+# uptime after:  10:31:05 up 16:57,  0 users,  load average: 1.35, 1.15, 1.14
+# notes: none
+# worktree after: 

@@ -1,0 +1,32 @@
+# command: bin/scorecard properties-bundle --app=react
+# cwd: /workspace/wt-5939974
+# commit: 5939974b05f84f8bcf2d21fee9aa4d01f8136152
+# start: 2027-01-02 10:30:12 JST
+# uptime before:  10:30:12 up 16:56,  0 users,  load average: 0.74, 1.05, 1.11
+# nproc: 8
+# ---- stdout ----
+command: bin/scorecard properties-bundle --app=react
+commit: 5939974b05f84f8bcf2d21fee9aa4d01f8136152
+machine: host=grok-bot-vm-414746930 uname=Linux 6.12.115+ x86_64
+worktree: clean
+node: v22.24.0
+ruby: ruby 3.3.14 (2026-11-19 revision f4c37f481b) [x86_64-linux]
+playwright: Version 1.65.2
+browser: chromium 159.0.8154.6
+gzip: Zlib.gzip default compression of each shipped JS and CSS file; panel vs shared splits JS only (Vite source maps for React entry chunks, URL path rules for Hotwire); all page CSS is one total (no panel/shared CSS split)
+panel_js_gzip_bytes: 2507
+shared_js_gzip_bytes: 3854
+page_css_gzip_bytes: 1164
+vendor_js_gzip_bytes: 67721
+other_js_gzip_bytes: 0
+css asset http://127.0.0.1:3971/vite/assets/react-gbA3Khcg.css: 1164
+panel asset http://127.0.0.1:3971/vite/assets/react-D_qy6Jr1.js: 2507
+shared asset http://127.0.0.1:3971/vite/assets/react-D_qy6Jr1.js: 3854
+vendor asset http://127.0.0.1:3971/vite/assets/jsx-runtime-B--JYP1f.js: 67721
+# ---- stderr ----
+# ---- end ----
+# end: 2027-01-02 10:30:21 JST
+# exit code: 0
+# uptime after:  10:30:21 up 16:57,  0 users,  load average: 0.78, 1.05, 1.11
+# notes: none
+# worktree after: 

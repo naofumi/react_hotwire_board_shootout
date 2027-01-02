@@ -1,0 +1,19 @@
+recorded: 2027-01-02 08:48:46 JST
+hostname: grok-bot-vm-414746930
+Architecture:                            x86_64
+CPU(s):                                  8
+Model name:                              Intel(R) Xeon(R) Processor
+Hypervisor vendor:                       KVM
+Virtualization type:                     full
+nproc: 8
+               total        used        free      shared  buff/cache   available
+Mem:            15Gi       3.9Gi       5.5Gi       102Mi       6.6Gi        11Gi
+Swap:             0B          0B          0B
+os: Debian GNU/Linux 13 (trixie)
+debian_version: 13.8
+kernel: 6.12.115+
+node: v22.24.0
+ruby: ruby 3.3.14 (2026-11-19 revision f4c37f481b) [x86_64-linux]
+playwright: Version 1.65.2
+browser: Google Chrome for Testing 159.0.8154.6 
+commit: 5939974b05f84f8bcf2d21fee9aa4d01f8136152

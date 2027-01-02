@@ -1,0 +1,42 @@
+# command: bin/scorecard properties-state-lines --app=react
+# cwd: /workspace/wt-5939974
+# commit: 5939974b05f84f8bcf2d21fee9aa4d01f8136152
+# start: 2027-01-02 10:30:34 JST
+# uptime before:  10:30:34 up 16:57,  0 users,  load average: 0.91, 1.07, 1.11
+# nproc: 8
+# ---- stdout ----
+command: bin/scorecard properties-state-lines --app=react
+commit: 5939974b05f84f8bcf2d21fee9aa4d01f8136152
+machine: host=grok-bot-vm-414746930 uname=Linux 6.12.115+ x86_64
+worktree: clean
+node: v22.24.0
+ruby: ruby 3.3.14 (2026-11-19 revision f4c37f481b) [x86_64-linux]
+playwright: Version 1.65.2
+browser: chromium 159.0.8154.6
+rule: Count non-blank, non-comment source lines in the compared panel code whose job is subscribing to the store, deriving mixed/enable/visibility display state, holding field drafts, or writing store actions from control events. Scan only panel trees, symmetrically: React frontend/properties/** excluding tests; Hotwire app/javascript/controllers/properties/** excluding tests, app/views/hotwire/properties/**, and app/helpers/hotwire/properties_helper.rb; Hotwire actions (hotwire-actions) app/javascript/controllers/properties_actions/** excluding tests, app/views/hotwire/actions/properties/**, and app/helpers/hotwire/actions/properties_helper.rb when present. Do not count the shared store module, the shared canvas renderer, Rails seed/boot, CSS, tests, or route wiring. Do not count markup that only places data-testid hooks without conditional logic. Exclude frontend/shared/properties/ entirely. Control-list constants that only describe which controls to render (align/distribute/constraint/text-align lists of test ids, labels, and option values) are excluded on both sides; they describe markup, not state. Key maps that translate field names to store keys (STORE_KEYS, CONSTRAINT_STORE_KEYS, and the like) still count as state wiring. React panel components use line excepts for JSX render markup and attribute bindings; Hotwire uses line excepts for the direct-equivalent DOM paint lines that set input.value/disabled/checked/indeterminate/hidden or aria-pressed from already-derived display state. Each scanned source file is locked to the bytes this rule names. A whole-file include counts every code line in that file. A line include counts only the listed code lines. A line except skips listed paint/markup lines. If a scanned file is missing from this rule, or a locked file's bytes changed, state_lines is not measured.
+panel_code_lines: 722
+state_lines: 414
+counted frontend/properties/ConstraintToggle.tsx: 39
+counted frontend/properties/ConstraintToggle.tsx reason: Holds React constraint mixed/indeterminate display sync and writes setProperty from the control. Hotwire does not run it.
+counted frontend/properties/FontWeightField.tsx: 44
+counted frontend/properties/FontWeightField.tsx reason: Holds React font-weight commit and focus return. Hotwire does not run it.
+counted frontend/properties/PropertiesPanel.tsx: 23
+counted frontend/properties/PropertiesPanel.tsx reason: Holds React store subscription wiring and derived view calls. ALIGN_DISTRIBUTE_ACTIONS/TEXT_ALIGN_ACTIONS control-list constants and JSX render markup/attribute bindings are excepted (markup, not state). Hotwire excludes the same class of lists and DOM paint. Hotwire does not run it.
+counted frontend/properties/PropertyField.tsx: 76
+counted frontend/properties/PropertyField.tsx reason: Holds React field drafts and commits setProperty on Enter/blur. Hotwire does not run it.
+counted frontend/properties/selectionView.ts: 219
+counted frontend/properties/selectionView.ts reason: Derives React mixed/enable/visibility display state from the store. CONSTRAINT_FIELDS control-list constants are excepted (markup descriptors; Hotwire excludes the same class of lists). Hotwire does not run it.
+counted frontend/properties/usePropertiesStore.ts: 13
+counted frontend/properties/usePropertiesStore.ts reason: Subscribes React to the shared store via useSyncExternalStore. Hotwire does not run it.
+borderline app/helpers/hotwire/properties_helper.rb: exclude. Control-list constants that only feed markup loops (align/distribute/constraint/text-align). Same class as React ALIGN_DISTRIBUTE_ACTIONS/TEXT_ALIGN_ACTIONS/CONSTRAINT_FIELDS; excluded on both sides.
+borderline app/javascript/controllers/properties/mount_controller.js: exclude. Boots the shared canvas host. Shared plumbing wiring, not panel state logic.
+borderline app/views/hotwire/properties/_panel.html.erb: exclude. Markup that places data-testid hooks without panel state/update logic.
+borderline frontend/properties/PropertiesPanel.tsx: include. Holds React store subscription wiring and derived view calls. ALIGN_DISTRIBUTE_ACTIONS/TEXT_ALIGN_ACTIONS control-list constants and JSX render markup/attribute bindings are excepted (markup, not state). Hotwire excludes the same class of lists and DOM paint. Hotwire does not run it.
+borderline frontend/properties/mount.tsx: exclude. Boots the shared canvas and mounts the React root. Route and host wiring, not panel state logic.
+# ---- stderr ----
+# ---- end ----
+# end: 2027-01-02 10:30:36 JST
+# exit code: 0
+# uptime after:  10:30:36 up 16:57,  0 users,  load average: 0.91, 1.07, 1.11
+# notes: none
+# worktree after: 

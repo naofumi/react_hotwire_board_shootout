@@ -1,0 +1,79 @@
+start_jst	command	exit_code	output_file	end_jst
+2027-01-02 09:44:56 JST	bin/scorecard properties-bundle --app=react	0	properties-bundle-react.txt	2027-01-02 09:45:03 JST
+2027-01-02 09:45:03 JST	bin/scorecard properties-bundle --app=hotwire	0	properties-bundle-hotwire.txt	2027-01-02 09:45:09 JST
+2027-01-02 09:45:09 JST	bin/scorecard properties-bundle --app=hotwire-actions	0	properties-bundle-hotwire-actions.txt	2027-01-02 09:45:16 JST
+2027-01-02 09:45:16 JST	bin/scorecard properties-state-lines --app=react	0	properties-state-lines-react.txt	2027-01-02 09:45:18 JST
+2027-01-02 09:45:18 JST	bin/scorecard properties-state-lines --app=hotwire	0	properties-state-lines-hotwire.txt	2027-01-02 09:45:19 JST
+2027-01-02 09:45:19 JST	bin/scorecard properties-state-lines --app=hotwire-actions	0	properties-state-lines-hotwire-actions.txt	2027-01-02 09:45:21 JST
+2027-01-02 09:45:21 JST	bin/scorecard properties-suite --app=react	0	properties-suite-react.txt	2027-01-02 09:45:33 JST
+2027-01-02 09:45:33 JST	bin/scorecard properties-suite --app=hotwire	0	properties-suite-hotwire.txt	2027-01-02 09:45:44 JST
+2027-01-02 09:45:44 JST	bin/scorecard properties-suite --app=hotwire-actions	0	properties-suite-hotwire-actions.txt	2027-01-02 09:45:56 JST
+2027-01-02 09:45:56 JST	bin/scorecard properties-latency --app=react --interval=drag-fanout --shapes=1 --cpu=1 --runs=20	0	properties-latency-drag-fanout-s1-cpu1-react.txt	2027-01-02 09:46:25 JST
+2027-01-02 09:46:25 JST	bin/scorecard properties-latency --app=hotwire --interval=drag-fanout --shapes=1 --cpu=1 --runs=20	0	properties-latency-drag-fanout-s1-cpu1-hotwire.txt	2027-01-02 09:46:54 JST
+2027-01-02 09:46:54 JST	bin/scorecard properties-latency --app=hotwire-actions --interval=drag-fanout --shapes=1 --cpu=1 --runs=20	0	properties-latency-drag-fanout-s1-cpu1-hotwire-actions.txt	2027-01-02 09:47:23 JST
+2027-01-02 09:47:23 JST	bin/scorecard properties-latency --app=react --interval=drag-fanout --shapes=1 --cpu=4 --runs=20	0	properties-latency-drag-fanout-s1-cpu4-react.txt	2027-01-02 09:48:01 JST
+2027-01-02 09:48:01 JST	bin/scorecard properties-latency --app=hotwire --interval=drag-fanout --shapes=1 --cpu=4 --runs=20	0	properties-latency-drag-fanout-s1-cpu4-hotwire.txt	2027-01-02 09:48:38 JST
+2027-01-02 09:48:38 JST	bin/scorecard properties-latency --app=hotwire-actions --interval=drag-fanout --shapes=1 --cpu=4 --runs=20	0	properties-latency-drag-fanout-s1-cpu4-hotwire-actions.txt	2027-01-02 09:49:15 JST
+2027-01-02 09:49:15 JST	bin/scorecard properties-latency --app=react --interval=drag-fanout --shapes=50 --cpu=1 --runs=20	0	properties-latency-drag-fanout-s50-cpu1-react.txt	2027-01-02 09:49:44 JST
+2027-01-02 09:49:44 JST	bin/scorecard properties-latency --app=hotwire --interval=drag-fanout --shapes=50 --cpu=1 --runs=20	0	properties-latency-drag-fanout-s50-cpu1-hotwire.txt	2027-01-02 09:50:12 JST
+2027-01-02 09:50:12 JST	bin/scorecard properties-latency --app=hotwire-actions --interval=drag-fanout --shapes=50 --cpu=1 --runs=20	0	properties-latency-drag-fanout-s50-cpu1-hotwire-actions.txt	2027-01-02 09:50:41 JST
+2027-01-02 09:50:41 JST	bin/scorecard properties-latency --app=react --interval=drag-fanout --shapes=50 --cpu=4 --runs=20	0	properties-latency-drag-fanout-s50-cpu4-react.txt	2027-01-02 09:51:20 JST
+2027-01-02 09:51:20 JST	bin/scorecard properties-latency --app=hotwire --interval=drag-fanout --shapes=50 --cpu=4 --runs=20	0	properties-latency-drag-fanout-s50-cpu4-hotwire.txt	2027-01-02 09:51:59 JST
+2027-01-02 09:51:59 JST	bin/scorecard properties-latency --app=hotwire-actions --interval=drag-fanout --shapes=50 --cpu=4 --runs=20	0	properties-latency-drag-fanout-s50-cpu4-hotwire-actions.txt	2027-01-02 09:52:38 JST
+2027-01-02 09:52:38 JST	bin/scorecard properties-latency --app=react --interval=drag-fanout --shapes=500 --cpu=1 --runs=20	0	properties-latency-drag-fanout-s500-cpu1-react.txt	2027-01-02 09:53:04 JST
+2027-01-02 09:53:04 JST	bin/scorecard properties-latency --app=hotwire --interval=drag-fanout --shapes=500 --cpu=1 --runs=20	0	properties-latency-drag-fanout-s500-cpu1-hotwire.txt	2027-01-02 09:53:29 JST
+2027-01-02 09:53:29 JST	bin/scorecard properties-latency --app=hotwire-actions --interval=drag-fanout --shapes=500 --cpu=1 --runs=20	0	properties-latency-drag-fanout-s500-cpu1-hotwire-actions.txt	2027-01-02 09:53:55 JST
+2027-01-02 09:53:55 JST	bin/scorecard properties-latency --app=react --interval=drag-fanout --shapes=500 --cpu=4 --runs=20	0	properties-latency-drag-fanout-s500-cpu4-react.txt	2027-01-02 09:54:47 JST
+2027-01-02 09:54:47 JST	bin/scorecard properties-latency --app=hotwire --interval=drag-fanout --shapes=500 --cpu=4 --runs=20	0	properties-latency-drag-fanout-s500-cpu4-hotwire.txt	2027-01-02 09:55:41 JST
+2027-01-02 09:55:41 JST	bin/scorecard properties-latency --app=hotwire-actions --interval=drag-fanout --shapes=500 --cpu=4 --runs=20	0	properties-latency-drag-fanout-s500-cpu4-hotwire-actions.txt	2027-01-02 09:56:38 JST
+2027-01-02 09:56:38 JST	bin/scorecard properties-latency --app=react --interval=select-all --cpu=1 --runs=20	0	properties-latency-select-all-cpu1-react.txt	2027-01-02 09:56:57 JST
+2027-01-02 09:56:57 JST	bin/scorecard properties-latency --app=hotwire --interval=select-all --cpu=1 --runs=20	0	properties-latency-select-all-cpu1-hotwire.txt	2027-01-02 09:57:15 JST
+2027-01-02 09:57:15 JST	bin/scorecard properties-latency --app=hotwire-actions --interval=select-all --cpu=1 --runs=20	0	properties-latency-select-all-cpu1-hotwire-actions.txt	2027-01-02 09:57:34 JST
+2027-01-02 09:57:34 JST	bin/scorecard properties-latency --app=react --interval=select-all --cpu=4 --runs=20	0	properties-latency-select-all-cpu4-react.txt	2027-01-02 09:57:56 JST
+2027-01-02 09:58:11 JST	bin/scorecard properties-latency --app=hotwire --interval=select-all --cpu=4 --runs=20	0	properties-latency-select-all-cpu4-hotwire.txt	2027-01-02 09:58:32 JST
+2027-01-02 09:58:32 JST	bin/scorecard properties-latency --app=hotwire-actions --interval=select-all --cpu=4 --runs=20	0	properties-latency-select-all-cpu4-hotwire-actions.txt	2027-01-02 09:58:53 JST
+2027-01-02 09:58:53 JST	bin/scorecard properties-latency --app=react --interval=field-edit --shapes=1 --cpu=1 --runs=20	0	properties-latency-field-edit-s1-cpu1-react.txt	2027-01-02 09:59:11 JST
+2027-01-02 09:59:11 JST	bin/scorecard properties-latency --app=hotwire --interval=field-edit --shapes=1 --cpu=1 --runs=20	0	properties-latency-field-edit-s1-cpu1-hotwire.txt	2027-01-02 09:59:30 JST
+2027-01-02 09:59:30 JST	bin/scorecard properties-latency --app=hotwire-actions --interval=field-edit --shapes=1 --cpu=1 --runs=20	0	properties-latency-field-edit-s1-cpu1-hotwire-actions.txt	2027-01-02 09:59:48 JST
+2027-01-02 09:59:48 JST	bin/scorecard properties-latency --app=react --interval=field-edit --shapes=50 --cpu=1 --runs=20	0	properties-latency-field-edit-s50-cpu1-react.txt	2027-01-02 10:00:07 JST
+2027-01-02 10:00:07 JST	bin/scorecard properties-latency --app=hotwire --interval=field-edit --shapes=50 --cpu=1 --runs=20	0	properties-latency-field-edit-s50-cpu1-hotwire.txt	2027-01-02 10:00:26 JST
+2027-01-02 10:00:26 JST	bin/scorecard properties-latency --app=hotwire-actions --interval=field-edit --shapes=50 --cpu=1 --runs=20	0	properties-latency-field-edit-s50-cpu1-hotwire-actions.txt	2027-01-02 10:00:45 JST
+2027-01-02 10:01:00 JST	bin/scorecard properties-latency --app=react --interval=field-edit --shapes=500 --cpu=1 --runs=20	0	properties-latency-field-edit-s500-cpu1-react.txt	2027-01-02 10:01:19 JST
+2027-01-02 10:01:49 JST	bin/scorecard properties-latency --app=hotwire --interval=field-edit --shapes=500 --cpu=1 --runs=20	0	properties-latency-field-edit-s500-cpu1-hotwire.txt	2027-01-02 10:02:08 JST
+2027-01-02 10:02:08 JST	bin/scorecard properties-latency --app=hotwire-actions --interval=field-edit --shapes=500 --cpu=1 --runs=20	0	properties-latency-field-edit-s500-cpu1-hotwire-actions.txt	2027-01-02 10:02:28 JST
+2027-01-02 10:02:28 JST	bin/scorecard properties-frames --app=react --shapes=1 --cpu=1 --runs=20 --panel=mounted	0	properties-frames-s1-cpu1-mounted-react.txt	2027-01-02 10:03:02 JST
+2027-01-02 10:03:02 JST	bin/scorecard properties-frames --app=hotwire --shapes=1 --cpu=1 --runs=20 --panel=mounted	0	properties-frames-s1-cpu1-mounted-hotwire.txt	2027-01-02 10:03:37 JST
+2027-01-02 10:03:37 JST	bin/scorecard properties-frames --app=hotwire-actions --shapes=1 --cpu=1 --runs=20 --panel=mounted	0	properties-frames-s1-cpu1-mounted-hotwire-actions.txt	2027-01-02 10:04:12 JST
+2027-01-02 10:04:12 JST	bin/scorecard properties-frames --app=react --shapes=1 --cpu=1 --runs=20 --panel=unmounted	0	properties-frames-s1-cpu1-unmounted-react.txt	2027-01-02 10:04:47 JST
+2027-01-02 10:04:47 JST	bin/scorecard properties-frames --app=hotwire --shapes=1 --cpu=1 --runs=20 --panel=unmounted	0	properties-frames-s1-cpu1-unmounted-hotwire.txt	2027-01-02 10:05:22 JST
+2027-01-02 10:05:22 JST	bin/scorecard properties-frames --app=hotwire-actions --shapes=1 --cpu=1 --runs=20 --panel=unmounted	0	properties-frames-s1-cpu1-unmounted-hotwire-actions.txt	2027-01-02 10:05:58 JST
+2027-01-02 10:05:58 JST	bin/scorecard properties-frames --app=react --shapes=1 --cpu=4 --runs=20 --panel=mounted	0	properties-frames-s1-cpu4-mounted-react.txt	2027-01-02 10:06:47 JST
+2027-01-02 10:06:47 JST	bin/scorecard properties-frames --app=hotwire --shapes=1 --cpu=4 --runs=20 --panel=mounted	0	properties-frames-s1-cpu4-mounted-hotwire.txt	2027-01-02 10:07:33 JST
+2027-01-02 10:07:33 JST	bin/scorecard properties-frames --app=hotwire-actions --shapes=1 --cpu=4 --runs=20 --panel=mounted	0	properties-frames-s1-cpu4-mounted-hotwire-actions.txt	2027-01-02 10:08:20 JST
+2027-01-02 10:08:20 JST	bin/scorecard properties-frames --app=react --shapes=1 --cpu=4 --runs=20 --panel=unmounted	0	properties-frames-s1-cpu4-unmounted-react.txt	2027-01-02 10:09:04 JST
+2027-01-02 10:09:04 JST	bin/scorecard properties-frames --app=hotwire --shapes=1 --cpu=4 --runs=20 --panel=unmounted	0	properties-frames-s1-cpu4-unmounted-hotwire.txt	2027-01-02 10:09:47 JST
+2027-01-02 10:09:47 JST	bin/scorecard properties-frames --app=hotwire-actions --shapes=1 --cpu=4 --runs=20 --panel=unmounted	0	properties-frames-s1-cpu4-unmounted-hotwire-actions.txt	2027-01-02 10:10:31 JST
+2027-01-02 10:10:31 JST	bin/scorecard properties-frames --app=react --shapes=50 --cpu=1 --runs=20 --panel=mounted	0	properties-frames-s50-cpu1-mounted-react.txt	2027-01-02 10:11:07 JST
+2027-01-02 10:11:07 JST	bin/scorecard properties-frames --app=hotwire --shapes=50 --cpu=1 --runs=20 --panel=mounted	0	properties-frames-s50-cpu1-mounted-hotwire.txt	2027-01-02 10:11:42 JST
+2027-01-02 10:11:42 JST	bin/scorecard properties-frames --app=hotwire-actions --shapes=50 --cpu=1 --runs=20 --panel=mounted	0	properties-frames-s50-cpu1-mounted-hotwire-actions.txt	2027-01-02 10:12:17 JST
+2027-01-02 10:12:17 JST	bin/scorecard properties-frames --app=react --shapes=50 --cpu=1 --runs=20 --panel=unmounted	0	properties-frames-s50-cpu1-unmounted-react.txt	2027-01-02 10:12:51 JST
+2027-01-02 10:12:51 JST	bin/scorecard properties-frames --app=hotwire --shapes=50 --cpu=1 --runs=20 --panel=unmounted	0	properties-frames-s50-cpu1-unmounted-hotwire.txt	2027-01-02 10:13:23 JST
+2027-01-02 10:13:23 JST	bin/scorecard properties-frames --app=hotwire-actions --shapes=50 --cpu=1 --runs=20 --panel=unmounted	0	properties-frames-s50-cpu1-unmounted-hotwire-actions.txt	2027-01-02 10:13:53 JST
+2027-01-02 10:13:53 JST	bin/scorecard properties-frames --app=react --shapes=50 --cpu=4 --runs=20 --panel=mounted	0	properties-frames-s50-cpu4-mounted-react.txt	2027-01-02 10:14:43 JST
+2027-01-02 10:14:43 JST	bin/scorecard properties-frames --app=hotwire --shapes=50 --cpu=4 --runs=20 --panel=mounted	0	properties-frames-s50-cpu4-mounted-hotwire.txt	2027-01-02 10:15:33 JST
+2027-01-02 10:15:33 JST	bin/scorecard properties-frames --app=hotwire-actions --shapes=50 --cpu=4 --runs=20 --panel=mounted	0	properties-frames-s50-cpu4-mounted-hotwire-actions.txt	2027-01-02 10:16:23 JST
+2027-01-02 10:16:23 JST	bin/scorecard properties-frames --app=react --shapes=50 --cpu=4 --runs=20 --panel=unmounted	0	properties-frames-s50-cpu4-unmounted-react.txt	2027-01-02 10:17:08 JST
+2027-01-02 10:17:23 JST	bin/scorecard properties-frames --app=hotwire --shapes=50 --cpu=4 --runs=20 --panel=unmounted	0	properties-frames-s50-cpu4-unmounted-hotwire.txt	2027-01-02 10:18:09 JST
+2027-01-02 10:18:09 JST	bin/scorecard properties-frames --app=hotwire-actions --shapes=50 --cpu=4 --runs=20 --panel=unmounted	0	properties-frames-s50-cpu4-unmounted-hotwire-actions.txt	2027-01-02 10:18:54 JST
+2027-01-02 10:18:54 JST	bin/scorecard properties-frames --app=react --shapes=500 --cpu=1 --runs=20 --panel=mounted	0	properties-frames-s500-cpu1-mounted-react.txt	2027-01-02 10:19:22 JST
+2027-01-02 10:19:22 JST	bin/scorecard properties-frames --app=hotwire --shapes=500 --cpu=1 --runs=20 --panel=mounted	0	properties-frames-s500-cpu1-mounted-hotwire.txt	2027-01-02 10:19:51 JST
+2027-01-02 10:19:51 JST	bin/scorecard properties-frames --app=hotwire-actions --shapes=500 --cpu=1 --runs=20 --panel=mounted	0	properties-frames-s500-cpu1-mounted-hotwire-actions.txt	2027-01-02 10:20:20 JST
+2027-01-02 10:20:20 JST	bin/scorecard properties-frames --app=react --shapes=500 --cpu=1 --runs=20 --panel=unmounted	0	properties-frames-s500-cpu1-unmounted-react.txt	2027-01-02 10:20:48 JST
+2027-01-02 10:20:48 JST	bin/scorecard properties-frames --app=hotwire --shapes=500 --cpu=1 --runs=20 --panel=unmounted	0	properties-frames-s500-cpu1-unmounted-hotwire.txt	2027-01-02 10:21:15 JST
+2027-01-02 10:21:15 JST	bin/scorecard properties-frames --app=hotwire-actions --shapes=500 --cpu=1 --runs=20 --panel=unmounted	0	properties-frames-s500-cpu1-unmounted-hotwire-actions.txt	2027-01-02 10:21:42 JST
+2027-01-02 10:21:42 JST	bin/scorecard properties-frames --app=react --shapes=500 --cpu=4 --runs=20 --panel=mounted	0	properties-frames-s500-cpu4-mounted-react.txt	2027-01-02 10:22:54 JST
+2027-01-02 10:22:54 JST	bin/scorecard properties-frames --app=hotwire --shapes=500 --cpu=4 --runs=20 --panel=mounted	0	properties-frames-s500-cpu4-mounted-hotwire.txt	2027-01-02 10:24:07 JST
+2027-01-02 10:24:07 JST	bin/scorecard properties-frames --app=hotwire-actions --shapes=500 --cpu=4 --runs=20 --panel=mounted	0	properties-frames-s500-cpu4-mounted-hotwire-actions.txt	2027-01-02 10:25:19 JST
+2027-01-02 10:25:19 JST	bin/scorecard properties-frames --app=react --shapes=500 --cpu=4 --runs=20 --panel=unmounted	0	properties-frames-s500-cpu4-unmounted-react.txt	2027-01-02 10:26:26 JST
+2027-01-02 10:26:41 JST	bin/scorecard properties-frames --app=hotwire --shapes=500 --cpu=4 --runs=20 --panel=unmounted	0	properties-frames-s500-cpu4-unmounted-hotwire.txt	2027-01-02 10:27:50 JST
+2027-01-02 10:27:50 JST	bin/scorecard properties-frames --app=hotwire-actions --shapes=500 --cpu=4 --runs=20 --panel=unmounted	0	properties-frames-s500-cpu4-unmounted-hotwire-actions.txt	2027-01-02 10:28:55 JST

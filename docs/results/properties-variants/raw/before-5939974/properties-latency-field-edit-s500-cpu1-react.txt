@@ -1,0 +1,54 @@
+# command: bin/scorecard properties-latency --app=react --interval=field-edit --shapes=500 --cpu=1 --runs=20
+# cwd: /workspace/shootout-canvas-bench/repo
+# commit: 5939974b05f84f8bcf2d21fee9aa4d01f8136152
+# start: 2027-01-02 09:07:34 JST
+# uptime before:  09:07:34 up 15:34,  0 users,  load average: 1.18, 1.22, 1.11
+# nproc: 8
+# ---- stdout ----
+command: bin/scorecard properties-latency --app=react --interval=field-edit --shapes=500 --cpu=1 --runs=20
+commit: 5939974b05f84f8bcf2d21fee9aa4d01f8136152
+machine: host=grok-bot-vm-414746930 uname=Linux 6.12.115+ x86_64
+worktree: clean
+rails_env: test
+assets: bin/vite build
+nproc: 8
+uptime: 09:07:34 up 15:34,  0 users,  load average: 1.18, 1.22, 1.11
+node: v22.24.0
+ruby: ruby 3.3.14 (2026-11-19 revision f4c37f481b) [x86_64-linux]
+playwright: Version 1.65.2
+browser: chromium 159.0.8154.6
+field-edit interval: start keydown of Enter on prop-x after typing a new X with N selected shapes. end first animation frame where store, canvas shape attributes, and panel prop-x (bounds x when N>1) show the committed landing value.
+cpu_throttle_rate: 1
+runs: 20
+shapes: 500
+field-edit median ms: 8.5
+field-edit p95 ms: 17.199951171875
+field-edit failures: 0
+field-edit samples: 20
+field-edit sample 1: 13.10009765625
+field-edit sample 2: 8.699951171875
+field-edit sample 3: 17.7998046875
+field-edit sample 4: 10.199951171875
+field-edit sample 5: 17.199951171875
+field-edit sample 6: 17.10009765625
+field-edit sample 7: 15.099853515625
+field-edit sample 8: 15.699951171875
+field-edit sample 9: 7.800048828125
+field-edit sample 10: 7.0
+field-edit sample 11: 8.5
+field-edit sample 12: 11.39990234375
+field-edit sample 13: 8.199951171875
+field-edit sample 14: 8.199951171875
+field-edit sample 15: 8.5
+field-edit sample 16: 7.400146484375
+field-edit sample 17: 8.099853515625
+field-edit sample 18: 7.5
+field-edit sample 19: 7.7001953125
+field-edit sample 20: 8.199951171875
+# ---- stderr ----
+# ---- end ----
+# end: 2027-01-02 09:07:53 JST
+# exit code: 0
+# uptime after:  09:07:53 up 15:34,  0 users,  load average: 1.11, 1.21, 1.10
+# notes: waited 15 s for 1-min load to drop to <=1.5 (load at entry: 09:07:19 up 15:33,  0 users,  load average: 1.51, 1.29, 1.13). 
+# worktree after: 

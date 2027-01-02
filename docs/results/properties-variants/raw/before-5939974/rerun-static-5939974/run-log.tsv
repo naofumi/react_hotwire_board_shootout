@@ -1,0 +1,10 @@
+start_jst	command	exit_code	output_file	end_jst
+2027-01-02 10:30:12 JST	bin/scorecard properties-bundle --app=react	0	properties-bundle-react.txt	2027-01-02 10:30:21 JST
+2027-01-02 10:30:21 JST	bin/scorecard properties-bundle --app=hotwire	0	properties-bundle-hotwire.txt	2027-01-02 10:30:28 JST
+2027-01-02 10:30:28 JST	bin/scorecard properties-bundle --app=hotwire-actions	0	properties-bundle-hotwire-actions.txt	2027-01-02 10:30:34 JST
+2027-01-02 10:30:34 JST	bin/scorecard properties-state-lines --app=react	0	properties-state-lines-react.txt	2027-01-02 10:30:36 JST
+2027-01-02 10:30:36 JST	bin/scorecard properties-state-lines --app=hotwire	0	properties-state-lines-hotwire.txt	2027-01-02 10:30:38 JST
+2027-01-02 10:30:38 JST	bin/scorecard properties-state-lines --app=hotwire-actions	0	properties-state-lines-hotwire-actions.txt	2027-01-02 10:30:39 JST
+2027-01-02 10:30:39 JST	bin/scorecard properties-suite --app=react	0	properties-suite-react.txt	2027-01-02 10:30:52 JST
+2027-01-02 10:30:52 JST	bin/scorecard properties-suite --app=hotwire	0	properties-suite-hotwire.txt	2027-01-02 10:31:05 JST
+2027-01-02 10:31:05 JST	bin/scorecard properties-suite --app=hotwire-actions	0	properties-suite-hotwire-actions.txt	2027-01-02 10:31:16 JST

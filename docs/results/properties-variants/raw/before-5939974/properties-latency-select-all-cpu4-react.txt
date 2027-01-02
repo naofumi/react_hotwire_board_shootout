@@ -1,0 +1,53 @@
+# command: bin/scorecard properties-latency --app=react --interval=select-all --cpu=4 --runs=20
+# cwd: /workspace/shootout-canvas-bench/repo
+# commit: 5939974b05f84f8bcf2d21fee9aa4d01f8136152
+# start: 2027-01-02 09:03:54 JST
+# uptime before:  09:03:54 up 15:30,  0 users,  load average: 0.99, 1.21, 1.08
+# nproc: 8
+# ---- stdout ----
+command: bin/scorecard properties-latency --app=react --interval=select-all --cpu=4 --runs=20
+commit: 5939974b05f84f8bcf2d21fee9aa4d01f8136152
+machine: host=grok-bot-vm-414746930 uname=Linux 6.12.115+ x86_64
+worktree: clean
+rails_env: test
+assets: bin/vite build
+nproc: 8
+uptime: 09:03:55 up 15:30,  0 users,  load average: 0.99, 1.21, 1.08
+node: v22.24.0
+ruby: ruby 3.3.14 (2026-11-19 revision f4c37f481b) [x86_64-linux]
+playwright: Version 1.65.2
+browser: chromium 159.0.8154.6
+select-all interval: start setPropertiesSelectionForTest selecting all stress shapes. end first animation frame where panel bounds/mixed/concrete values and enable/visibility match the store.
+cpu_throttle_rate: 4
+runs: 20
+select-all median ms: 21.050048828125
+select-all p95 ms: 35.7001953125
+select-all failures: 0
+select-all samples: 20
+select-all sample 1: 25.10009765625
+select-all sample 2: 20.39990234375
+select-all sample 3: 19.800048828125
+select-all sample 4: 29.5
+select-all sample 5: 23.099853515625
+select-all sample 6: 18.5
+select-all sample 7: 20.60009765625
+select-all sample 8: 18.89990234375
+select-all sample 9: 20.5
+select-all sample 10: 17.800048828125
+select-all sample 11: 22.599853515625
+select-all sample 12: 36.60009765625
+select-all sample 13: 23.599853515625
+select-all sample 14: 25.39990234375
+select-all sample 15: 23.800048828125
+select-all sample 16: 35.7001953125
+select-all sample 17: 18.7001953125
+select-all sample 18: 20.900146484375
+select-all sample 19: 21.199951171875
+select-all sample 20: 19.5
+# ---- stderr ----
+# ---- end ----
+# end: 2027-01-02 09:04:15 JST
+# exit code: 0
+# uptime after:  09:04:15 up 15:30,  0 users,  load average: 1.27, 1.25, 1.09
+# notes: none
+# worktree after: 

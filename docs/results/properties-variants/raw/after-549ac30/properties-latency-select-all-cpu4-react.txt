@@ -1,0 +1,53 @@
+# command: bin/scorecard properties-latency --app=react --interval=select-all --cpu=4 --runs=20
+# cwd: /workspace/shootout-canvas-bench/repo
+# commit: 549ac30e1bdb9f9197bf1006ef54bb0563ca45b1
+# start: 2027-01-02 09:57:34 JST
+# uptime before:  09:57:34 up 16:24,  0 users,  load average: 1.20, 1.12, 1.05
+# nproc: 8
+# ---- stdout ----
+command: bin/scorecard properties-latency --app=react --interval=select-all --cpu=4 --runs=20
+commit: 549ac30e1bdb9f9197bf1006ef54bb0563ca45b1
+machine: host=grok-bot-vm-414746930 uname=Linux 6.12.115+ x86_64
+worktree: clean
+rails_env: test
+assets: bin/vite build
+nproc: 8
+uptime: 09:57:34 up 16:24,  0 users,  load average: 1.20, 1.12, 1.05
+node: v22.24.0
+ruby: ruby 3.3.14 (2026-11-19 revision f4c37f481b) [x86_64-linux]
+playwright: Version 1.65.2
+browser: chromium 159.0.8154.6
+select-all interval: start setPropertiesSelectionForTest selecting all stress shapes. end first animation frame where panel bounds/mixed/concrete values and enable/visibility match the store.
+cpu_throttle_rate: 4
+runs: 20
+select-all median ms: 22.0999755859375
+select-all p95 ms: 36.10009765625
+select-all failures: 0
+select-all samples: 20
+select-all sample 1: 36.10009765625
+select-all sample 2: 21.2001953125
+select-all sample 3: 18.2998046875
+select-all sample 4: 22.900146484375
+select-all sample 5: 38.89990234375
+select-all sample 6: 21.60009765625
+select-all sample 7: 25.099853515625
+select-all sample 8: 21.599853515625
+select-all sample 9: 25.2998046875
+select-all sample 10: 19.199951171875
+select-all sample 11: 30.099853515625
+select-all sample 12: 23.800048828125
+select-all sample 13: 25.89990234375
+select-all sample 14: 21.60009765625
+select-all sample 15: 21.89990234375
+select-all sample 16: 21.0
+select-all sample 17: 21.7998046875
+select-all sample 18: 21.10009765625
+select-all sample 19: 22.300048828125
+select-all sample 20: 25.39990234375
+# ---- stderr ----
+# ---- end ----
+# end: 2027-01-02 09:57:56 JST
+# exit code: 0
+# uptime after:  09:57:56 up 16:24,  0 users,  load average: 1.73, 1.24, 1.10
+# notes: none
+# worktree after: 
