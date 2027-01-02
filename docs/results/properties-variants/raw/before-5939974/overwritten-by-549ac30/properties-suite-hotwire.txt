@@ -1,0 +1,7 @@
+# command: bin/scorecard properties-suite --app=hotwire
+# cwd: /workspace/shootout-canvas-bench/repo
+# commit: 549ac30e1bdb9f9197bf1006ef54bb0563ca45b1
+# start: 2027-01-02 09:44:17 JST
+# uptime before:  09:44:17 up 16:10,  0 users,  load average: 1.42, 0.96, 1.05
+# nproc: 8
+# ---- stdout ----

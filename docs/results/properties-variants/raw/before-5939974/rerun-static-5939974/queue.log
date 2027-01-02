@@ -1,0 +1,10 @@
+properties-bundle-react exit=0 start=2027-01-02 10:30:12 JST end=2027-01-02 10:30:21 JST notes=none
+properties-bundle-hotwire exit=0 start=2027-01-02 10:30:21 JST end=2027-01-02 10:30:28 JST notes=none
+properties-bundle-hotwire-actions exit=0 start=2027-01-02 10:30:28 JST end=2027-01-02 10:30:34 JST notes=none
+properties-state-lines-react exit=0 start=2027-01-02 10:30:34 JST end=2027-01-02 10:30:36 JST notes=none
+properties-state-lines-hotwire exit=0 start=2027-01-02 10:30:36 JST end=2027-01-02 10:30:38 JST notes=none
+properties-state-lines-hotwire-actions exit=0 start=2027-01-02 10:30:38 JST end=2027-01-02 10:30:39 JST notes=none
+properties-suite-react exit=0 start=2027-01-02 10:30:39 JST end=2027-01-02 10:30:52 JST notes=none
+properties-suite-hotwire exit=0 start=2027-01-02 10:30:52 JST end=2027-01-02 10:31:05 JST notes=none
+properties-suite-hotwire-actions exit=0 start=2027-01-02 10:31:05 JST end=2027-01-02 10:31:16 JST notes=none
+ALLDONE

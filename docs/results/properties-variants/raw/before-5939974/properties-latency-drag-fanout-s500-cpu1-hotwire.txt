@@ -1,0 +1,208 @@
+# command: bin/scorecard properties-latency --app=hotwire --interval=drag-fanout --shapes=500 --cpu=1 --runs=20
+# cwd: /workspace/shootout-canvas-bench/repo
+# commit: 5939974b05f84f8bcf2d21fee9aa4d01f8136152
+# start: 2027-01-02 08:59:07 JST
+# uptime before:  08:59:07 up 15:25,  0 users,  load average: 1.30, 1.27, 1.03
+# nproc: 8
+# ---- stdout ----
+command: bin/scorecard properties-latency --app=hotwire --interval=drag-fanout --shapes=500 --cpu=1 --runs=20
+commit: 5939974b05f84f8bcf2d21fee9aa4d01f8136152
+machine: host=grok-bot-vm-414746930 uname=Linux 6.12.115+ x86_64
+worktree: clean
+rails_env: test
+assets: bin/vite build
+nproc: 8
+uptime: 08:59:07 up 15:25,  0 users,  load average: 1.30, 1.27, 1.03
+node: v22.24.0
+ruby: ruby 3.3.14 (2026-11-19 revision f4c37f481b) [x86_64-linux]
+playwright: Version 1.65.2
+browser: chromium 159.0.8154.6
+drag-fanout interval: start each store geometry write during a drag of N selected stress shapes. end first animation frame where prop-x/y/width/height match store bounds or single-shape geometry and every other panel field matches mixed/concrete/enable/visibility.
+cpu_throttle_rate: 1
+runs: 20
+shapes: 500
+drag-fanout median ms: 7.89990234375
+drag-fanout p95 ms: 10.300048828125
+drag-fanout failures: 0
+drag-fanout samples: 174
+drag-fanout sample 1: 7.599853515625
+drag-fanout sample 2: 5.800048828125
+drag-fanout sample 3: 5.39990234375
+drag-fanout sample 4: 7.0
+drag-fanout sample 5: 7.89990234375
+drag-fanout sample 6: 7.5
+drag-fanout sample 7: 8.400146484375
+drag-fanout sample 8: 7.300048828125
+drag-fanout sample 9: 8.0
+drag-fanout sample 10: 7.800048828125
+drag-fanout sample 11: 9.900146484375
+drag-fanout sample 12: 9.10009765625
+drag-fanout sample 13: 8.300048828125
+drag-fanout sample 14: 8.099853515625
+drag-fanout sample 15: 7.5
+drag-fanout sample 16: 8.800048828125
+drag-fanout sample 17: 8.300048828125
+drag-fanout sample 18: 8.199951171875
+drag-fanout sample 19: 7.800048828125
+drag-fanout sample 20: 8.89990234375
+drag-fanout sample 21: 8.5
+drag-fanout sample 22: 7.5
+drag-fanout sample 23: 7.400146484375
+drag-fanout sample 24: 8.39990234375
+drag-fanout sample 25: 11.199951171875
+drag-fanout sample 26: 7.5
+drag-fanout sample 27: 9.300048828125
+drag-fanout sample 28: 8.199951171875
+drag-fanout sample 29: 7.10009765625
+drag-fanout sample 30: 7.0
+drag-fanout sample 31: 8.7998046875
+drag-fanout sample 32: 7.300048828125
+drag-fanout sample 33: 8.599853515625
+drag-fanout sample 34: 7.300048828125
+drag-fanout sample 35: 9.39990234375
+drag-fanout sample 36: 7.699951171875
+drag-fanout sample 37: 7.60009765625
+drag-fanout sample 38: 8.800048828125
+drag-fanout sample 39: 6.800048828125
+drag-fanout sample 40: 9.5
+drag-fanout sample 41: 9.400146484375
+drag-fanout sample 42: 9.599853515625
+drag-fanout sample 43: 8.0
+drag-fanout sample 44: 6.099853515625
+drag-fanout sample 45: 8.199951171875
+drag-fanout sample 46: 8.800048828125
+drag-fanout sample 47: 9.0
+drag-fanout sample 48: 10.5
+drag-fanout sample 49: 8.10009765625
+drag-fanout sample 50: 7.800048828125
+drag-fanout sample 51: 8.800048828125
+drag-fanout sample 52: 6.800048828125
+drag-fanout sample 53: 6.5
+drag-fanout sample 54: 9.0
+drag-fanout sample 55: 8.800048828125
+drag-fanout sample 56: 6.900146484375
+drag-fanout sample 57: 8.699951171875
+drag-fanout sample 58: 7.2998046875
+drag-fanout sample 59: 8.5
+drag-fanout sample 60: 7.400146484375
+drag-fanout sample 61: 9.199951171875
+drag-fanout sample 62: 8.60009765625
+drag-fanout sample 63: 8.300048828125
+drag-fanout sample 64: 6.900146484375
+drag-fanout sample 65: 8.60009765625
+drag-fanout sample 66: 8.0
+drag-fanout sample 67: 8.0
+drag-fanout sample 68: 10.800048828125
+drag-fanout sample 69: 13.900146484375
+drag-fanout sample 70: 7.900146484375
+drag-fanout sample 71: 8.2001953125
+drag-fanout sample 72: 7.60009765625
+drag-fanout sample 73: 6.599853515625
+drag-fanout sample 74: 7.10009765625
+drag-fanout sample 75: 5.60009765625
+drag-fanout sample 76: 6.5
+drag-fanout sample 77: 6.60009765625
+drag-fanout sample 78: 5.300048828125
+drag-fanout sample 79: 7.39990234375
+drag-fanout sample 80: 5.60009765625
+drag-fanout sample 81: 8.2001953125
+drag-fanout sample 82: 8.5
+drag-fanout sample 83: 9.10009765625
+drag-fanout sample 84: 5.2998046875
+drag-fanout sample 85: 8.099853515625
+drag-fanout sample 86: 7.5
+drag-fanout sample 87: 7.300048828125
+drag-fanout sample 88: 7.699951171875
+drag-fanout sample 89: 6.900146484375
+drag-fanout sample 90: 7.199951171875
+drag-fanout sample 91: 7.10009765625
+drag-fanout sample 92: 7.0
+drag-fanout sample 93: 8.400146484375
+drag-fanout sample 94: 7.5
+drag-fanout sample 95: 8.39990234375
+drag-fanout sample 96: 8.599853515625
+drag-fanout sample 97: 10.300048828125
+drag-fanout sample 98: 8.39990234375
+drag-fanout sample 99: 9.699951171875
+drag-fanout sample 100: 5.60009765625
+drag-fanout sample 101: 7.900146484375
+drag-fanout sample 102: 8.300048828125
+drag-fanout sample 103: 7.60009765625
+drag-fanout sample 104: 7.300048828125
+drag-fanout sample 105: 7.89990234375
+drag-fanout sample 106: 7.199951171875
+drag-fanout sample 107: 6.599853515625
+drag-fanout sample 108: 7.800048828125
+drag-fanout sample 109: 7.800048828125
+drag-fanout sample 110: 9.5
+drag-fanout sample 111: 8.0
+drag-fanout sample 112: 7.599853515625
+drag-fanout sample 113: 8.39990234375
+drag-fanout sample 114: 5.699951171875
+drag-fanout sample 115: 7.0
+drag-fanout sample 116: 7.10009765625
+drag-fanout sample 117: 7.39990234375
+drag-fanout sample 118: 8.0
+drag-fanout sample 119: 7.900146484375
+drag-fanout sample 120: 7.5
+drag-fanout sample 121: 7.300048828125
+drag-fanout sample 122: 7.89990234375
+drag-fanout sample 123: 8.5
+drag-fanout sample 124: 9.10009765625
+drag-fanout sample 125: 7.5
+drag-fanout sample 126: 7.60009765625
+drag-fanout sample 127: 7.60009765625
+drag-fanout sample 128: 6.800048828125
+drag-fanout sample 129: 7.10009765625
+drag-fanout sample 130: 6.5
+drag-fanout sample 131: 9.400146484375
+drag-fanout sample 132: 7.10009765625
+drag-fanout sample 133: 9.5
+drag-fanout sample 134: 5.0
+drag-fanout sample 135: 7.89990234375
+drag-fanout sample 136: 5.10009765625
+drag-fanout sample 137: 8.0
+drag-fanout sample 138: 7.60009765625
+drag-fanout sample 139: 7.89990234375
+drag-fanout sample 140: 8.400146484375
+drag-fanout sample 141: 9.300048828125
+drag-fanout sample 142: 7.5
+drag-fanout sample 143: 7.599853515625
+drag-fanout sample 144: 7.300048828125
+drag-fanout sample 145: 8.099853515625
+drag-fanout sample 146: 8.699951171875
+drag-fanout sample 147: 11.199951171875
+drag-fanout sample 148: 11.199951171875
+drag-fanout sample 149: 8.800048828125
+drag-fanout sample 150: 8.0
+drag-fanout sample 151: 7.39990234375
+drag-fanout sample 152: 7.599853515625
+drag-fanout sample 153: 8.0
+drag-fanout sample 154: 8.2001953125
+drag-fanout sample 155: 13.900146484375
+drag-fanout sample 156: 7.800048828125
+drag-fanout sample 157: 7.900146484375
+drag-fanout sample 158: 7.800048828125
+drag-fanout sample 159: 7.5
+drag-fanout sample 160: 8.0
+drag-fanout sample 161: 7.400146484375
+drag-fanout sample 162: 8.699951171875
+drag-fanout sample 163: 10.300048828125
+drag-fanout sample 164: 7.89990234375
+drag-fanout sample 165: 9.60009765625
+drag-fanout sample 166: 8.400146484375
+drag-fanout sample 167: 7.699951171875
+drag-fanout sample 168: 11.599853515625
+drag-fanout sample 169: 7.800048828125
+drag-fanout sample 170: 7.199951171875
+drag-fanout sample 171: 5.5
+drag-fanout sample 172: 6.7998046875
+drag-fanout sample 173: 7.300048828125
+drag-fanout sample 174: 8.0
+# ---- stderr ----
+# ---- end ----
+# end: 2027-01-02 08:59:35 JST
+# exit code: 0
+# uptime after:  08:59:35 up 15:26,  0 users,  load average: 1.39, 1.29, 1.04
+# notes: none
+# worktree after: 

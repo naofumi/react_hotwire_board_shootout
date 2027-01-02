@@ -1,0 +1,101 @@
+# command: bin/scorecard properties-latency --app=react --interval=drag-fanout --shapes=500 --cpu=1 --runs=20
+# cwd: /workspace/shootout-canvas-bench/repo
+# commit: 549ac30e1bdb9f9197bf1006ef54bb0563ca45b1
+# start: 2027-01-02 09:52:38 JST
+# uptime before:  09:52:38 up 16:19,  0 users,  load average: 1.38, 1.09, 1.04
+# nproc: 8
+# ---- stdout ----
+command: bin/scorecard properties-latency --app=react --interval=drag-fanout --shapes=500 --cpu=1 --runs=20
+commit: 549ac30e1bdb9f9197bf1006ef54bb0563ca45b1
+machine: host=grok-bot-vm-414746930 uname=Linux 6.12.115+ x86_64
+worktree: clean
+rails_env: test
+assets: bin/vite build
+nproc: 8
+uptime: 09:52:38 up 16:19,  0 users,  load average: 1.38, 1.09, 1.04
+node: v22.24.0
+ruby: ruby 3.3.14 (2026-11-19 revision f4c37f481b) [x86_64-linux]
+playwright: Version 1.65.2
+browser: chromium 159.0.8154.6
+drag-fanout interval: start each store geometry write during a drag of N selected stress shapes. end first animation frame where prop-x/y/width/height match store bounds or single-shape geometry and every other panel field matches mixed/concrete/enable/visibility.
+cpu_throttle_rate: 1
+runs: 20
+shapes: 500
+drag-fanout median ms: 8.400146484375
+drag-fanout p95 ms: 13.800048828125
+drag-fanout failures: 0
+drag-fanout samples: 67
+drag-fanout sample 1: 12.89990234375
+drag-fanout sample 2: 18.10009765625
+drag-fanout sample 3: 6.89990234375
+drag-fanout sample 4: 7.7001953125
+drag-fanout sample 5: 7.300048828125
+drag-fanout sample 6: 13.800048828125
+drag-fanout sample 7: 7.5
+drag-fanout sample 8: 15.10009765625
+drag-fanout sample 9: 7.10009765625
+drag-fanout sample 10: 6.300048828125
+drag-fanout sample 11: 6.699951171875
+drag-fanout sample 12: 10.300048828125
+drag-fanout sample 13: 8.7001953125
+drag-fanout sample 14: 9.900146484375
+drag-fanout sample 15: 13.699951171875
+drag-fanout sample 16: 8.599853515625
+drag-fanout sample 17: 7.0
+drag-fanout sample 18: 8.400146484375
+drag-fanout sample 19: 11.300048828125
+drag-fanout sample 20: 7.300048828125
+drag-fanout sample 21: 12.0
+drag-fanout sample 22: 8.400146484375
+drag-fanout sample 23: 8.800048828125
+drag-fanout sample 24: 7.800048828125
+drag-fanout sample 25: 7.0
+drag-fanout sample 26: 7.2998046875
+drag-fanout sample 27: 8.599853515625
+drag-fanout sample 28: 8.10009765625
+drag-fanout sample 29: 7.39990234375
+drag-fanout sample 30: 7.300048828125
+drag-fanout sample 31: 7.300048828125
+drag-fanout sample 32: 8.5
+drag-fanout sample 33: 9.599853515625
+drag-fanout sample 34: 6.5
+drag-fanout sample 35: 6.0
+drag-fanout sample 36: 7.7001953125
+drag-fanout sample 37: 7.800048828125
+drag-fanout sample 38: 7.5
+drag-fanout sample 39: 7.10009765625
+drag-fanout sample 40: 7.0
+drag-fanout sample 41: 10.5
+drag-fanout sample 42: 9.300048828125
+drag-fanout sample 43: 8.900146484375
+drag-fanout sample 44: 7.0
+drag-fanout sample 45: 7.400146484375
+drag-fanout sample 46: 7.599853515625
+drag-fanout sample 47: 7.5
+drag-fanout sample 48: 12.699951171875
+drag-fanout sample 49: 10.89990234375
+drag-fanout sample 50: 6.7998046875
+drag-fanout sample 51: 10.5
+drag-fanout sample 52: 8.199951171875
+drag-fanout sample 53: 13.2998046875
+drag-fanout sample 54: 7.300048828125
+drag-fanout sample 55: 12.39990234375
+drag-fanout sample 56: 7.60009765625
+drag-fanout sample 57: 10.800048828125
+drag-fanout sample 58: 9.800048828125
+drag-fanout sample 59: 13.199951171875
+drag-fanout sample 60: 8.60009765625
+drag-fanout sample 61: 16.39990234375
+drag-fanout sample 62: 7.0
+drag-fanout sample 63: 10.699951171875
+drag-fanout sample 64: 9.5
+drag-fanout sample 65: 11.0
+drag-fanout sample 66: 11.900146484375
+drag-fanout sample 67: 13.300048828125
+# ---- stderr ----
+# ---- end ----
+# end: 2027-01-02 09:53:04 JST
+# exit code: 0
+# uptime after:  09:53:04 up 16:19,  0 users,  load average: 0.97, 1.01, 1.02
+# notes: none
+# worktree after: 

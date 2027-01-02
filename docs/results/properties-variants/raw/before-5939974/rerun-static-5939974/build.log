@@ -1,0 +1,139 @@
+2027-01-02 10:29:57 JST
+RAILS_ENV=test bin/vite build
+Building with Vite ⚡️
+vite v8.4.1 building client environment for test...
+transforming...
+✓ 54 modules transformed.
+rendering chunks...
+computing gzip size...
+public/vite-test/.vite/manifest-assets.json         0.00 kB │ gzip:  0.02 kB
+public/vite-test/.vite/manifest.json                0.95 kB │ gzip:  0.29 kB
+public/vite-test/assets/application-BnbbkJHX.css    1.67 kB │ gzip:  0.78 kB
+public/vite-test/assets/canvas-DpxVWQzZ.css         2.87 kB │ gzip:  1.01 kB
+public/vite-test/assets/react-gbA3Khcg.css          4.49 kB │ gzip:  1.15 kB
+public/vite-test/assets/react-CLNqG8rO.js          22.31 kB │ gzip:  6.37 kB
+public/vite-test/assets/canvas-B7KDwfjF.js         29.10 kB │ gzip:  8.84 kB
+public/vite-test/assets/application-U9y1lQfx.js    52.84 kB │ gzip: 18.07 kB
+public/vite-test/assets/jsx-runtime-BMfH_xPB.js   218.75 kB │ gzip: 68.38 kB
+
+✓ built in 380ms
+Build with Vite complete: /workspace/wt-5939974/public/vite-test
+exit=0
+RAILS_ENV=production SECRET_KEY_BASE=<same as scorecard> bin/rails assets:precompile
+Writing application-e8dc057d.css
+Writing properties-647187ef.css
+Writing hotwire-f00f7225.css
+Writing hotwire_canvas-0fb9b21f.css
+Writing CardDetail-67ae16b7.tsx
+Writing drag-def25cb0.ts
+Writing properties/PropertyField-afb3eefb.tsx
+Writing properties/react-41837af9.ts
+Writing properties/PropertiesPanel-83d05661.tsx
+Writing properties/usePropertiesStore-6456622f.ts
+Writing properties/selectionView.test-85fbce4d.ts
+Writing properties/FontWeightField-82bddca5.tsx
+Writing properties/panel-4f6b764a.css
+Writing properties/mount-a8b9dbe7.tsx
+Writing properties/shared-properties.d-48f8d2b4.ts
+Writing properties/ConstraintToggle-65cceaa9.tsx
+Writing properties/selectionView-d3111254.ts
+Writing css.d-c1e11101.ts
+Writing App-59a8092f.tsx
+Writing state-c2fc42a5.ts
+Writing entrypoints/application-8d35c0e8.tsx
+Writing api-3a55d09c.ts
+Writing order.test-2ff48cca.ts
+Writing board-fcae05b8.css
+Writing boardModel-d68c5d02.ts
+Writing state.test-c29571fe.ts
+Writing canvas/ResizeHandles-8426ea9b.tsx
+Writing canvas/ShapeNode-a4dc64f5.tsx
+Writing canvas/saveState-252cda21.ts
+Writing canvas/saveState.test-c3d90fd3.ts
+Writing canvas/PropertiesPanel-37cb729b.tsx
+Writing canvas/api.test-1e3a5f23.ts
+Writing canvas/documentOps-76fbbf40.ts
+Writing canvas/documentOps.test-85f771e0.ts
+Writing canvas/camera.test-20da9aad.ts
+Writing canvas/render.test-3f77f537.ts
+Writing canvas/canvas-51e69bb6.tsx
+Writing canvas/camera-16c9dc71.ts
+Writing canvas/selection.test-0fcea248.ts
+Writing canvas/api-12163b3a.ts
+Writing canvas/geometry.test-7f79f79f.ts
+Writing canvas/selection-c3d90f37.ts
+Writing canvas/geometry-5019862c.ts
+Writing canvas/LayersPanel-68a58b78.tsx
+Writing canvas/CanvasViewport-6129eeeb.tsx
+Writing canvas/canvas-22a97688.css
+Writing canvas/types-9daf009f.ts
+Writing canvas/Toolbar-22f31c7e.tsx
+Writing canvas/CanvasPage-d638f239.tsx
+Writing types-1e3d8d54.ts
+Writing shared/properties/boot-e59aaab1.js
+Writing shared/properties/store-ae85da57.js
+Writing shared/properties/geometry-5d073d13.js
+Writing shared/properties/renderer-d2c16121.js
+Writing shared/properties_store.test-9117cec7.js
+Writing properties-ccb95b4e.js
+Writing properties_actions-22faf3d7.js
+Writing canvas-98749119.js
+Writing controllers/board_controller-ab172d6b.js
+Writing controllers/properties/display.test-cd7d6e1f.js
+Writing controllers/properties/display-40202a9d.js
+Writing controllers/properties/mount_controller-2af2da77.js
+Writing controllers/properties/fields_controller-ac1fcdc2.js
+Writing controllers/index-96f84ef8.js
+Writing controllers/properties_actions/display.test-cd7d6e1f.js
+Writing controllers/properties_actions/display-9ec12c7a.js
+Writing controllers/properties_actions/mount_controller-2af2da77.js
+Writing controllers/properties_actions/fields_controller-d4e4bb22.js
+Writing controllers/canvas/document_session.test-87303c39.js
+Writing controllers/canvas/tools_controller-71daf8a8.js
+Writing controllers/canvas/selection_controller-e30205df.js
+Writing controllers/canvas/geometry-4af14cd6.js
+Writing controllers/canvas/properties_controller-e2244770.js
+Writing controllers/canvas/layers_controller-0e87ca5d.js
+Writing controllers/canvas/document_session-ed356c53.js
+Writing controllers/canvas/camera_controller-481156b2.js
+Writing controllers/application-df50873a.js
+Writing controllers/card_detail_controller-3636be1d.js
+Writing application-078f7bdf.js
+Writing stimulus-d59b3b7f.js
+Writing stimulus.min-2395e199.js.map
+Writing stimulus-autoloader-9d447422.js
+Writing stimulus-loading-1fc53fe7.js
+Writing stimulus.min-4b1e420e.js
+Writing stimulus-importmap-autoloader-64cc03e1.js
+Writing turbo.min-9fd88cd5.js
+Writing turbo.min-5eb167c2.js.map
+Writing turbo-736fb387.js
+Writing rails-ujs-20eaf715.js
+Writing rails-ujs.esm-e925103b.js
+npm warn reify Removing non-directory /workspace/wt-5939974/node_modules
+
+added 54 packages, and audited 55 packages in 1s
+
+15 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+Building with Vite ⚡️
+vite v8.4.1 building client environment for production...
+transforming...
+✓ 54 modules transformed.
+rendering chunks...
+computing gzip size...
+public/vite/.vite/manifest-assets.json         0.00 kB │ gzip:  0.02 kB
+public/vite/.vite/manifest.json                0.95 kB │ gzip:  0.28 kB
+public/vite/assets/application-BnbbkJHX.css    1.67 kB │ gzip:  0.78 kB
+public/vite/assets/canvas-DpxVWQzZ.css         2.87 kB │ gzip:  1.01 kB
+public/vite/assets/react-gbA3Khcg.css          4.49 kB │ gzip:  1.15 kB
+public/vite/assets/react-D_qy6Jr1.js          22.35 kB │ gzip:  6.41 kB │ map:    87.41 kB
+public/vite/assets/canvas-BB4WfsaM.js         29.14 kB │ gzip:  8.87 kB │ map:   128.22 kB
+public/vite/assets/application-BvZlv40K.js    52.89 kB │ gzip: 18.10 kB │ map:   507.41 kB
+public/vite/assets/jsx-runtime-B--JYP1f.js   218.80 kB │ gzip: 68.43 kB │ map: 1,054.72 kB
+
+✓ built in 130ms
+Build with Vite complete: /workspace/wt-5939974/public/vite
+exit=0

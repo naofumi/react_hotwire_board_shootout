@@ -1,0 +1,54 @@
+# command: bin/scorecard properties-latency --app=hotwire-actions --interval=field-edit --shapes=50 --cpu=1 --runs=20
+# cwd: /workspace/shootout-canvas-bench/repo
+# commit: 549ac30e1bdb9f9197bf1006ef54bb0563ca45b1
+# start: 2027-01-02 10:00:26 JST
+# uptime before:  10:00:26 up 16:27,  0 users,  load average: 1.20, 1.15, 1.08
+# nproc: 8
+# ---- stdout ----
+command: bin/scorecard properties-latency --app=hotwire-actions --interval=field-edit --shapes=50 --cpu=1 --runs=20
+commit: 549ac30e1bdb9f9197bf1006ef54bb0563ca45b1
+machine: host=grok-bot-vm-414746930 uname=Linux 6.12.115+ x86_64
+worktree: clean
+rails_env: test
+assets: bin/vite build
+nproc: 8
+uptime: 10:00:26 up 16:27,  0 users,  load average: 1.20, 1.15, 1.08
+node: v22.24.0
+ruby: ruby 3.3.14 (2026-11-19 revision f4c37f481b) [x86_64-linux]
+playwright: Version 1.65.2
+browser: chromium 159.0.8154.6
+field-edit interval: start keydown of Enter on prop-x after typing a new X with N selected shapes. end first animation frame where store, canvas shape attributes, and panel prop-x (bounds x when N>1) show the committed landing value.
+cpu_throttle_rate: 1
+runs: 20
+shapes: 50
+field-edit median ms: 3.449951171875
+field-edit p95 ms: 17.699951171875
+field-edit failures: 0
+field-edit samples: 20
+field-edit sample 1: 15.60009765625
+field-edit sample 2: 2.900146484375
+field-edit sample 3: 3.300048828125
+field-edit sample 4: 3.5
+field-edit sample 5: 3.89990234375
+field-edit sample 6: 3.300048828125
+field-edit sample 7: 3.599853515625
+field-edit sample 8: 2.699951171875
+field-edit sample 9: 3.199951171875
+field-edit sample 10: 4.300048828125
+field-edit sample 11: 3.0
+field-edit sample 12: 16.900146484375
+field-edit sample 13: 3.199951171875
+field-edit sample 14: 3.39990234375
+field-edit sample 15: 4.300048828125
+field-edit sample 16: 16.0
+field-edit sample 17: 3.10009765625
+field-edit sample 18: 17.699951171875
+field-edit sample 19: 3.199951171875
+field-edit sample 20: 17.89990234375
+# ---- stderr ----
+# ---- end ----
+# end: 2027-01-02 10:00:45 JST
+# exit code: 0
+# uptime after:  10:00:45 up 16:27,  0 users,  load average: 1.68, 1.27, 1.12
+# notes: none
+# worktree after: 

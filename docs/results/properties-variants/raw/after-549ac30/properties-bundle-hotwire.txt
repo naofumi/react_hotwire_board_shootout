@@ -1,0 +1,38 @@
+# command: bin/scorecard properties-bundle --app=hotwire
+# cwd: /workspace/shootout-canvas-bench/repo
+# commit: 549ac30e1bdb9f9197bf1006ef54bb0563ca45b1
+# start: 2027-01-02 09:45:03 JST
+# uptime before:  09:45:03 up 16:11,  0 users,  load average: 1.02, 0.92, 1.03
+# nproc: 8
+# ---- stdout ----
+command: bin/scorecard properties-bundle --app=hotwire
+commit: 549ac30e1bdb9f9197bf1006ef54bb0563ca45b1
+machine: host=grok-bot-vm-414746930 uname=Linux 6.12.115+ x86_64
+worktree: clean
+node: v22.24.0
+ruby: ruby 3.3.14 (2026-11-19 revision f4c37f481b) [x86_64-linux]
+playwright: Version 1.65.2
+browser: chromium 159.0.8154.6
+gzip: Zlib.gzip default compression of each shipped JS and CSS file; panel vs shared splits JS only (Vite source maps for React entry chunks, URL path rules for Hotwire); all page CSS is one total (no panel/shared CSS split)
+panel_js_gzip_bytes: 3984
+shared_js_gzip_bytes: 7653
+page_css_gzip_bytes: 933
+vendor_js_gzip_bytes: 39782
+other_js_gzip_bytes: 0
+css asset http://127.0.0.1:3971/assets/properties-647187ef.css: 933
+panel asset http://127.0.0.1:3971/assets/controllers/properties/display-40202a9d.js: 1606
+panel asset http://127.0.0.1:3971/assets/controllers/properties/fields_controller-ac1fcdc2.js: 2033
+panel asset http://127.0.0.1:3971/assets/properties-d09608ab.js: 345
+shared asset http://127.0.0.1:3971/assets/shared/properties/boot-e59aaab1.js: 523
+shared asset http://127.0.0.1:3971/assets/shared/properties/geometry-5d073d13.js: 912
+shared asset http://127.0.0.1:3971/assets/shared/properties/renderer-d2c16121.js: 3465
+shared asset http://127.0.0.1:3971/assets/shared/properties/store-ae85da57.js: 2753
+vendor asset http://127.0.0.1:3971/assets/stimulus.min-4b1e420e.js: 11072
+vendor asset http://127.0.0.1:3971/assets/turbo.min-9fd88cd5.js: 28710
+# ---- stderr ----
+# ---- end ----
+# end: 2027-01-02 09:45:09 JST
+# exit code: 0
+# uptime after:  09:45:09 up 16:11,  0 users,  load average: 1.02, 0.92, 1.03
+# notes: none
+# worktree after: 

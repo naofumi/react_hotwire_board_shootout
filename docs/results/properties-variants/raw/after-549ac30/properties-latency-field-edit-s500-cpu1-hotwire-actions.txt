@@ -1,0 +1,54 @@
+# command: bin/scorecard properties-latency --app=hotwire-actions --interval=field-edit --shapes=500 --cpu=1 --runs=20
+# cwd: /workspace/shootout-canvas-bench/repo
+# commit: 549ac30e1bdb9f9197bf1006ef54bb0563ca45b1
+# start: 2027-01-02 10:02:08 JST
+# uptime before:  10:02:08 up 16:28,  0 users,  load average: 1.33, 1.27, 1.13
+# nproc: 8
+# ---- stdout ----
+command: bin/scorecard properties-latency --app=hotwire-actions --interval=field-edit --shapes=500 --cpu=1 --runs=20
+commit: 549ac30e1bdb9f9197bf1006ef54bb0563ca45b1
+machine: host=grok-bot-vm-414746930 uname=Linux 6.12.115+ x86_64
+worktree: clean
+rails_env: test
+assets: bin/vite build
+nproc: 8
+uptime: 10:02:09 up 16:28,  0 users,  load average: 1.33, 1.27, 1.13
+node: v22.24.0
+ruby: ruby 3.3.14 (2026-11-19 revision f4c37f481b) [x86_64-linux]
+playwright: Version 1.65.2
+browser: chromium 159.0.8154.6
+field-edit interval: start keydown of Enter on prop-x after typing a new X with N selected shapes. end first animation frame where store, canvas shape attributes, and panel prop-x (bounds x when N>1) show the committed landing value.
+cpu_throttle_rate: 1
+runs: 20
+shapes: 500
+field-edit median ms: 8.6500244140625
+field-edit p95 ms: 13.0
+field-edit failures: 0
+field-edit samples: 20
+field-edit sample 1: 15.89990234375
+field-edit sample 2: 10.300048828125
+field-edit sample 3: 10.699951171875
+field-edit sample 4: 9.39990234375
+field-edit sample 5: 12.10009765625
+field-edit sample 6: 8.60009765625
+field-edit sample 7: 13.0
+field-edit sample 8: 7.800048828125
+field-edit sample 9: 8.300048828125
+field-edit sample 10: 8.0
+field-edit sample 11: 8.10009765625
+field-edit sample 12: 7.7998046875
+field-edit sample 13: 9.699951171875
+field-edit sample 14: 8.60009765625
+field-edit sample 15: 8.5
+field-edit sample 16: 8.699951171875
+field-edit sample 17: 9.0
+field-edit sample 18: 8.5
+field-edit sample 19: 8.10009765625
+field-edit sample 20: 11.900146484375
+# ---- stderr ----
+# ---- end ----
+# end: 2027-01-02 10:02:28 JST
+# exit code: 0
+# uptime after:  10:02:28 up 16:29,  0 users,  load average: 1.11, 1.22, 1.12
+# notes: none
+# worktree after: 

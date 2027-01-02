@@ -1,0 +1,38 @@
+# command: bin/scorecard properties-suite --app=hotwire
+# cwd: /workspace/shootout-canvas-bench/repo
+# commit: 549ac30e1bdb9f9197bf1006ef54bb0563ca45b1
+# start: 2027-01-02 09:45:33 JST
+# uptime before:  09:45:33 up 16:12,  0 users,  load average: 1.23, 0.98, 1.05
+# nproc: 8
+# ---- stdout ----
+command: bin/scorecard properties-suite --app=hotwire
+commit: 549ac30e1bdb9f9197bf1006ef54bb0563ca45b1
+machine: host=grok-bot-vm-414746930 uname=Linux 6.12.115+ x86_64
+worktree: clean
+node: v22.24.0
+ruby: ruby 3.3.14 (2026-11-19 revision f4c37f481b) [x86_64-linux]
+playwright: Version 1.65.2
+browser: chromium 159.0.8154.6
+scenario 1: pass
+scenario 2: pass
+scenario 3: pass
+scenario 4: pass
+scenario 5: pass
+scenario 6: pass
+scenario 7: pass
+scenario 8: pass
+scenario 9: pass
+scenario 10: pass
+scenario 11: pass
+scenario 12: pass
+scenario 13: pass
+scenario 14: pass
+playwright_exit: 0
+pass_rule: pass when every assertion attempt status is passed, otherwise fail
+# ---- stderr ----
+# ---- end ----
+# end: 2027-01-02 09:45:44 JST
+# exit code: 0
+# uptime after:  09:45:44 up 16:12,  0 users,  load average: 1.28, 1.00, 1.05
+# notes: none
+# worktree after: 
