@@ -15,10 +15,8 @@ pin "controllers/canvas/layers_controller", to: "controllers/canvas/layers_contr
 pin "controllers/canvas/properties_controller", to: "controllers/canvas/properties_controller.js", preload: "canvas"
 pin "controllers/canvas/geometry", to: "controllers/canvas/geometry.js", preload: "canvas"
 pin "controllers/canvas/document_session", to: "controllers/canvas/document_session.js", preload: "canvas"
-pin "controllers/properties/mount_controller", to: "controllers/properties/mount_controller.js", preload: "properties"
 pin "controllers/properties/fields_controller", to: "controllers/properties/fields_controller.js", preload: "properties"
 pin "controllers/properties/display", to: "controllers/properties/display.js", preload: "properties"
-pin "controllers/properties_actions/mount_controller", to: "controllers/properties_actions/mount_controller.js", preload: "properties_actions"
 pin "controllers/properties_actions/fields_controller", to: "controllers/properties_actions/fields_controller.js", preload: "properties_actions"
 pin "controllers/properties_actions/display", to: "controllers/properties_actions/display.js", preload: "properties_actions"
 # One shared source tree: frontend/shared/properties (also Vite-aliased as shared/properties).

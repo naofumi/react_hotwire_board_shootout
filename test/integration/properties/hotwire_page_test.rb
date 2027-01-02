@@ -14,7 +14,7 @@ class Properties::HotwirePageTest < ActionDispatch::IntegrationTest
     assert_select "body.properties-page", count: 0
     assert_select "[data-testid=properties-root].properties-page:not([data-controller])"
     assert_select "[data-testid=properties-canvas]"
-    assert_select "[data-testid=properties-panel][data-controller=?]", "properties--mount properties--fields"
+    assert_select "[data-testid=properties-panel][data-controller=?]", "properties--fields"
     assert_select "[data-testid=prop-x]"
     assert_select "[data-testid=prop-corner-radius]"
     assert_select "[data-testid=prop-fill]"
@@ -56,7 +56,6 @@ class Properties::HotwirePageTest < ActionDispatch::IntegrationTest
 
     assert_response :success
     assert_includes modulepreloads(response.body), matching_asset(response.body, "properties")
-    assert_includes modulepreloads(response.body), matching_asset(response.body, "controllers/properties/mount_controller")
     assert_includes modulepreloads(response.body), matching_asset(response.body, "controllers/properties/fields_controller")
     assert_includes modulepreloads(response.body), matching_asset(response.body, "controllers/properties/display")
     assert_includes modulepreloads(response.body), matching_asset(response.body, "shared/properties/boot")
@@ -78,7 +77,6 @@ class Properties::HotwirePageTest < ActionDispatch::IntegrationTest
     assert_no_match %r{import "properties"}, response.body
     assert_includes modulepreloads(response.body), matching_asset(response.body, "controllers/board_controller")
     assert_not_includes modulepreloads(response.body), matching_asset(response.body, "properties")
-    assert_not_includes modulepreloads(response.body), matching_asset(response.body, "controllers/properties/mount_controller")
     assert_select "main[data-controller=?]", "board"
   end
 
