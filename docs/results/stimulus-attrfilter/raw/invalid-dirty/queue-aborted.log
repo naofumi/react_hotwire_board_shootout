@@ -1,0 +1,2 @@
+select-all-cpu1-rep1-stock-react cond=react-control(stimulus-stock) exit=0 start=2027-01-02 18:24:25 JST end=2027-01-02 18:24:43 JST proof=url=/assets/stimulus.min-4b1e420e.js sha256=65673dff8b9041eb1d415c9648f261b64e59031f8dab3fb9ed60b820a10058eb attributeFilter_count=0
+select-all-cpu1-rep1-stock-hotwire cond=stock exit=0 start=2027-01-02 18:24:43 JST end=2027-01-02 18:25:01 JST proof=url=/assets/stimulus.min-4b1e420e.js sha256=65673dff8b9041eb1d415c9648f261b64e59031f8dab3fb9ed60b820a10058eb attributeFilter_count=0

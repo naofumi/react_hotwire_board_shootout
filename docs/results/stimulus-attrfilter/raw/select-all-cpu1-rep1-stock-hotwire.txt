@@ -1,0 +1,56 @@
+# command: bin/scorecard properties-latency --app=hotwire --interval=select-all --cpu=1 --runs=20
+# condition: stock
+# cwd: /workspace/stimulus-attrfilter/wt
+# commit: 5939974b05f84f8bcf2d21fee9aa4d01f8136152
+# vendor stimulus: absent
+# start: 2027-01-02 18:25:40 JST
+# uptime before:  18:25:40 up 18:10,  0 users,  load average: 0.75, 0.95, 0.81
+# nproc: 8
+# ---- stdout ----
+command: bin/scorecard properties-latency --app=hotwire --interval=select-all --cpu=1 --runs=20
+commit: 5939974b05f84f8bcf2d21fee9aa4d01f8136152
+machine: host=grok-bot-vm-414746930 uname=Linux 6.12.115+ x86_64
+worktree: clean
+rails_env: test
+assets: bin/vite build
+nproc: 8
+uptime: 18:25:40 up 18:10,  0 users,  load average: 0.75, 0.95, 0.81
+node: v22.24.0
+ruby: ruby 3.3.14 (2026-11-19 revision f4c37f481b) [x86_64-linux]
+playwright: Version 1.65.2
+browser: chromium 159.0.8154.6
+select-all interval: start setPropertiesSelectionForTest selecting all stress shapes. end first animation frame where panel bounds/mixed/concrete values and enable/visibility match the store.
+cpu_throttle_rate: 1
+runs: 20
+select-all median ms: 14.4000244140625
+select-all p95 ms: 17.2001953125
+select-all failures: 0
+select-all samples: 20
+select-all sample 1: 11.89990234375
+select-all sample 2: 13.89990234375
+select-all sample 3: 14.099853515625
+select-all sample 4: 13.199951171875
+select-all sample 5: 9.0
+select-all sample 6: 16.7998046875
+select-all sample 7: 16.5
+select-all sample 8: 14.89990234375
+select-all sample 9: 7.89990234375
+select-all sample 10: 13.89990234375
+select-all sample 11: 16.39990234375
+select-all sample 12: 16.300048828125
+select-all sample 13: 17.300048828125
+select-all sample 14: 14.699951171875
+select-all sample 15: 17.2001953125
+select-all sample 16: 8.800048828125
+select-all sample 17: 15.0
+select-all sample 18: 14.0
+select-all sample 19: 14.10009765625
+select-all sample 20: 16.5
+# ---- stderr ----
+# ---- end ----
+# end: 2027-01-02 18:25:57 JST
+# exit code: 0
+# uptime after:  18:25:57 up 18:10,  0 users,  load average: 0.67, 0.92, 0.80
+# notes: none
+# served stimulus during run: url=/assets/stimulus.min-4b1e420e.js sha256=65673dff8b9041eb1d415c9648f261b64e59031f8dab3fb9ed60b820a10058eb attributeFilter_count=0
+# worktree after: 

@@ -1,0 +1,1442 @@
+[
+  {
+    "condition": "patched",
+    "rep": 1,
+    "app": "react",
+    "mode": "mounted",
+    "panelPresent": true,
+    "stimUrl": [],
+    "stimulusObservers": 0,
+    "stimulusRecords": 0,
+    "stimulusCallbacks": 0,
+    "observers": [
+      {
+        "creator": "playwright",
+        "target": "#document",
+        "opts": {
+          "childList": true
+        },
+        "records": 0,
+        "callbacks": 0,
+        "attrs": {},
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at InjectedScript._setupGlobalListenersRemovalDetection (<anonymous>:8222:5) |     at new InjectedScript (<anonymous>:7143:10)"
+      }
+    ]
+  },
+  {
+    "condition": "patched",
+    "rep": 1,
+    "app": "react",
+    "mode": "unmounted",
+    "panelPresent": false,
+    "stimUrl": [],
+    "stimulusObservers": 0,
+    "stimulusRecords": 0,
+    "stimulusCallbacks": 0,
+    "observers": [
+      {
+        "creator": "playwright",
+        "target": "#document",
+        "opts": {
+          "childList": true
+        },
+        "records": 0,
+        "callbacks": 0,
+        "attrs": {},
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at InjectedScript._setupGlobalListenersRemovalDetection (<anonymous>:8222:5) |     at new InjectedScript (<anonymous>:7143:10)"
+      }
+    ]
+  },
+  {
+    "condition": "patched",
+    "rep": 1,
+    "app": "hotwire",
+    "mode": "mounted",
+    "panelPresent": true,
+    "stimUrl": [
+      "http://127.0.0.1:3971/assets/stimulus.min-9bc97667.js"
+    ],
+    "stimulusObservers": 7,
+    "stimulusRecords": 0,
+    "stimulusCallbacks": 0,
+    "observers": [
+      {
+        "creator": "stimulus",
+        "target": "HTML",
+        "opts": {
+          "attributes": true,
+          "childList": true,
+          "subtree": true,
+          "attributeFilter": [
+            "data-controller"
+          ]
+        },
+        "records": 0,
+        "callbacks": 0,
+        "attrs": {},
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at new f (http://127.0.0.1:3971/assets/stimulus.min-9bc97667.js:4:5595) |     at new b (http://127.0.0.1:3971/assets/stimulus.min-9bc97667.js:4:7744)"
+      },
+      {
+        "creator": "stimulus",
+        "target": "DIV[properties-root]",
+        "opts": {
+          "attributes": true,
+          "attributeOldValue": true
+        },
+        "records": 0,
+        "callbacks": 0,
+        "attrs": {},
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at new k (http://127.0.0.1:3971/assets/stimulus.min-9bc97667.js:4:11489) |     at new C (http://127.0.0.1:3971/assets/stimulus.min-9bc97667.js:4:18883)"
+      },
+      {
+        "creator": "stimulus",
+        "target": "DIV[properties-root]",
+        "opts": {
+          "attributes": true,
+          "childList": true,
+          "subtree": true,
+          "attributeFilter": [
+            "data-action"
+          ]
+        },
+        "records": 0,
+        "callbacks": 0,
+        "attrs": {},
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at new f (http://127.0.0.1:3971/assets/stimulus.min-9bc97667.js:4:5595) |     at new b (http://127.0.0.1:3971/assets/stimulus.min-9bc97667.js:4:7744)"
+      },
+      {
+        "creator": "stimulus",
+        "target": "DIV[properties-root]",
+        "opts": {
+          "attributes": true,
+          "childList": true,
+          "subtree": true,
+          "attributeFilter": [
+            "data-properties--mount-target"
+          ]
+        },
+        "records": 0,
+        "callbacks": 0,
+        "attrs": {},
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at new f (http://127.0.0.1:3971/assets/stimulus.min-9bc97667.js:4:5595) |     at new b (http://127.0.0.1:3971/assets/stimulus.min-9bc97667.js:4:7744)"
+      },
+      {
+        "creator": "stimulus",
+        "target": "ASIDE[properties-panel]",
+        "opts": {
+          "attributes": true,
+          "attributeOldValue": true
+        },
+        "records": 0,
+        "callbacks": 0,
+        "attrs": {},
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at new k (http://127.0.0.1:3971/assets/stimulus.min-9bc97667.js:4:11489) |     at new C (http://127.0.0.1:3971/assets/stimulus.min-9bc97667.js:4:18883)"
+      },
+      {
+        "creator": "stimulus",
+        "target": "ASIDE[properties-panel]",
+        "opts": {
+          "attributes": true,
+          "childList": true,
+          "subtree": true,
+          "attributeFilter": [
+            "data-action"
+          ]
+        },
+        "records": 0,
+        "callbacks": 0,
+        "attrs": {},
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at new f (http://127.0.0.1:3971/assets/stimulus.min-9bc97667.js:4:5595) |     at new b (http://127.0.0.1:3971/assets/stimulus.min-9bc97667.js:4:7744)"
+      },
+      {
+        "creator": "stimulus",
+        "target": "ASIDE[properties-panel]",
+        "opts": {
+          "attributes": true,
+          "childList": true,
+          "subtree": true,
+          "attributeFilter": [
+            "data-properties--fields-target"
+          ]
+        },
+        "records": 0,
+        "callbacks": 0,
+        "attrs": {},
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at new f (http://127.0.0.1:3971/assets/stimulus.min-9bc97667.js:4:5595) |     at new b (http://127.0.0.1:3971/assets/stimulus.min-9bc97667.js:4:7744)"
+      },
+      {
+        "creator": "playwright",
+        "target": "#document",
+        "opts": {
+          "childList": true
+        },
+        "records": 0,
+        "callbacks": 0,
+        "attrs": {},
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at InjectedScript._setupGlobalListenersRemovalDetection (<anonymous>:8222:5) |     at new InjectedScript (<anonymous>:7143:10)"
+      }
+    ]
+  },
+  {
+    "condition": "patched",
+    "rep": 1,
+    "app": "hotwire",
+    "mode": "unmounted",
+    "panelPresent": false,
+    "stimUrl": [
+      "http://127.0.0.1:3971/assets/stimulus.min-9bc97667.js"
+    ],
+    "stimulusObservers": 4,
+    "stimulusRecords": 0,
+    "stimulusCallbacks": 0,
+    "observers": [
+      {
+        "creator": "stimulus",
+        "target": "HTML",
+        "opts": {
+          "attributes": true,
+          "childList": true,
+          "subtree": true,
+          "attributeFilter": [
+            "data-controller"
+          ]
+        },
+        "records": 0,
+        "callbacks": 0,
+        "attrs": {},
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at new f (http://127.0.0.1:3971/assets/stimulus.min-9bc97667.js:4:5595) |     at new b (http://127.0.0.1:3971/assets/stimulus.min-9bc97667.js:4:7744)"
+      },
+      {
+        "creator": "stimulus",
+        "target": "DIV[properties-root]",
+        "opts": {
+          "attributes": true,
+          "attributeOldValue": true
+        },
+        "records": 0,
+        "callbacks": 0,
+        "attrs": {},
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at new k (http://127.0.0.1:3971/assets/stimulus.min-9bc97667.js:4:11489) |     at new C (http://127.0.0.1:3971/assets/stimulus.min-9bc97667.js:4:18883)"
+      },
+      {
+        "creator": "stimulus",
+        "target": "DIV[properties-root]",
+        "opts": {
+          "attributes": true,
+          "childList": true,
+          "subtree": true,
+          "attributeFilter": [
+            "data-action"
+          ]
+        },
+        "records": 0,
+        "callbacks": 0,
+        "attrs": {},
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at new f (http://127.0.0.1:3971/assets/stimulus.min-9bc97667.js:4:5595) |     at new b (http://127.0.0.1:3971/assets/stimulus.min-9bc97667.js:4:7744)"
+      },
+      {
+        "creator": "stimulus",
+        "target": "DIV[properties-root]",
+        "opts": {
+          "attributes": true,
+          "childList": true,
+          "subtree": true,
+          "attributeFilter": [
+            "data-properties--mount-target"
+          ]
+        },
+        "records": 0,
+        "callbacks": 0,
+        "attrs": {},
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at new f (http://127.0.0.1:3971/assets/stimulus.min-9bc97667.js:4:5595) |     at new b (http://127.0.0.1:3971/assets/stimulus.min-9bc97667.js:4:7744)"
+      },
+      {
+        "creator": "playwright",
+        "target": "#document",
+        "opts": {
+          "childList": true
+        },
+        "records": 0,
+        "callbacks": 0,
+        "attrs": {},
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at InjectedScript._setupGlobalListenersRemovalDetection (<anonymous>:8222:5) |     at new InjectedScript (<anonymous>:7143:10)"
+      }
+    ]
+  },
+  {
+    "condition": "patched",
+    "rep": 1,
+    "app": "hotwire_actions",
+    "mode": "mounted",
+    "panelPresent": true,
+    "stimUrl": [
+      "http://127.0.0.1:3971/assets/stimulus.min-9bc97667.js"
+    ],
+    "stimulusObservers": 7,
+    "stimulusRecords": 0,
+    "stimulusCallbacks": 0,
+    "observers": [
+      {
+        "creator": "stimulus",
+        "target": "HTML",
+        "opts": {
+          "attributes": true,
+          "childList": true,
+          "subtree": true,
+          "attributeFilter": [
+            "data-controller"
+          ]
+        },
+        "records": 0,
+        "callbacks": 0,
+        "attrs": {},
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at new f (http://127.0.0.1:3971/assets/stimulus.min-9bc97667.js:4:5595) |     at new b (http://127.0.0.1:3971/assets/stimulus.min-9bc97667.js:4:7744)"
+      },
+      {
+        "creator": "stimulus",
+        "target": "DIV[properties-root]",
+        "opts": {
+          "attributes": true,
+          "attributeOldValue": true
+        },
+        "records": 0,
+        "callbacks": 0,
+        "attrs": {},
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at new k (http://127.0.0.1:3971/assets/stimulus.min-9bc97667.js:4:11489) |     at new C (http://127.0.0.1:3971/assets/stimulus.min-9bc97667.js:4:18883)"
+      },
+      {
+        "creator": "stimulus",
+        "target": "DIV[properties-root]",
+        "opts": {
+          "attributes": true,
+          "childList": true,
+          "subtree": true,
+          "attributeFilter": [
+            "data-action"
+          ]
+        },
+        "records": 0,
+        "callbacks": 0,
+        "attrs": {},
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at new f (http://127.0.0.1:3971/assets/stimulus.min-9bc97667.js:4:5595) |     at new b (http://127.0.0.1:3971/assets/stimulus.min-9bc97667.js:4:7744)"
+      },
+      {
+        "creator": "stimulus",
+        "target": "DIV[properties-root]",
+        "opts": {
+          "attributes": true,
+          "childList": true,
+          "subtree": true,
+          "attributeFilter": [
+            "data-properties-actions--mount-target"
+          ]
+        },
+        "records": 0,
+        "callbacks": 0,
+        "attrs": {},
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at new f (http://127.0.0.1:3971/assets/stimulus.min-9bc97667.js:4:5595) |     at new b (http://127.0.0.1:3971/assets/stimulus.min-9bc97667.js:4:7744)"
+      },
+      {
+        "creator": "stimulus",
+        "target": "ASIDE[properties-panel]",
+        "opts": {
+          "attributes": true,
+          "attributeOldValue": true
+        },
+        "records": 0,
+        "callbacks": 0,
+        "attrs": {},
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at new k (http://127.0.0.1:3971/assets/stimulus.min-9bc97667.js:4:11489) |     at new C (http://127.0.0.1:3971/assets/stimulus.min-9bc97667.js:4:18883)"
+      },
+      {
+        "creator": "stimulus",
+        "target": "ASIDE[properties-panel]",
+        "opts": {
+          "attributes": true,
+          "childList": true,
+          "subtree": true,
+          "attributeFilter": [
+            "data-action"
+          ]
+        },
+        "records": 0,
+        "callbacks": 0,
+        "attrs": {},
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at new f (http://127.0.0.1:3971/assets/stimulus.min-9bc97667.js:4:5595) |     at new b (http://127.0.0.1:3971/assets/stimulus.min-9bc97667.js:4:7744)"
+      },
+      {
+        "creator": "stimulus",
+        "target": "ASIDE[properties-panel]",
+        "opts": {
+          "attributes": true,
+          "childList": true,
+          "subtree": true,
+          "attributeFilter": [
+            "data-properties-actions--fields-target"
+          ]
+        },
+        "records": 0,
+        "callbacks": 0,
+        "attrs": {},
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at new f (http://127.0.0.1:3971/assets/stimulus.min-9bc97667.js:4:5595) |     at new b (http://127.0.0.1:3971/assets/stimulus.min-9bc97667.js:4:7744)"
+      },
+      {
+        "creator": "playwright",
+        "target": "#document",
+        "opts": {
+          "childList": true
+        },
+        "records": 0,
+        "callbacks": 0,
+        "attrs": {},
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at InjectedScript._setupGlobalListenersRemovalDetection (<anonymous>:8222:5) |     at new InjectedScript (<anonymous>:7143:10)"
+      }
+    ]
+  },
+  {
+    "condition": "patched",
+    "rep": 1,
+    "app": "hotwire_actions",
+    "mode": "unmounted",
+    "panelPresent": false,
+    "stimUrl": [
+      "http://127.0.0.1:3971/assets/stimulus.min-9bc97667.js"
+    ],
+    "stimulusObservers": 4,
+    "stimulusRecords": 0,
+    "stimulusCallbacks": 0,
+    "observers": [
+      {
+        "creator": "stimulus",
+        "target": "HTML",
+        "opts": {
+          "attributes": true,
+          "childList": true,
+          "subtree": true,
+          "attributeFilter": [
+            "data-controller"
+          ]
+        },
+        "records": 0,
+        "callbacks": 0,
+        "attrs": {},
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at new f (http://127.0.0.1:3971/assets/stimulus.min-9bc97667.js:4:5595) |     at new b (http://127.0.0.1:3971/assets/stimulus.min-9bc97667.js:4:7744)"
+      },
+      {
+        "creator": "stimulus",
+        "target": "DIV[properties-root]",
+        "opts": {
+          "attributes": true,
+          "attributeOldValue": true
+        },
+        "records": 0,
+        "callbacks": 0,
+        "attrs": {},
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at new k (http://127.0.0.1:3971/assets/stimulus.min-9bc97667.js:4:11489) |     at new C (http://127.0.0.1:3971/assets/stimulus.min-9bc97667.js:4:18883)"
+      },
+      {
+        "creator": "stimulus",
+        "target": "DIV[properties-root]",
+        "opts": {
+          "attributes": true,
+          "childList": true,
+          "subtree": true,
+          "attributeFilter": [
+            "data-action"
+          ]
+        },
+        "records": 0,
+        "callbacks": 0,
+        "attrs": {},
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at new f (http://127.0.0.1:3971/assets/stimulus.min-9bc97667.js:4:5595) |     at new b (http://127.0.0.1:3971/assets/stimulus.min-9bc97667.js:4:7744)"
+      },
+      {
+        "creator": "stimulus",
+        "target": "DIV[properties-root]",
+        "opts": {
+          "attributes": true,
+          "childList": true,
+          "subtree": true,
+          "attributeFilter": [
+            "data-properties-actions--mount-target"
+          ]
+        },
+        "records": 0,
+        "callbacks": 0,
+        "attrs": {},
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at new f (http://127.0.0.1:3971/assets/stimulus.min-9bc97667.js:4:5595) |     at new b (http://127.0.0.1:3971/assets/stimulus.min-9bc97667.js:4:7744)"
+      },
+      {
+        "creator": "playwright",
+        "target": "#document",
+        "opts": {
+          "childList": true
+        },
+        "records": 0,
+        "callbacks": 0,
+        "attrs": {},
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at InjectedScript._setupGlobalListenersRemovalDetection (<anonymous>:8222:5) |     at new InjectedScript (<anonymous>:7143:10)"
+      }
+    ]
+  },
+  {
+    "condition": "patched",
+    "rep": 2,
+    "app": "react",
+    "mode": "mounted",
+    "panelPresent": true,
+    "stimUrl": [],
+    "stimulusObservers": 0,
+    "stimulusRecords": 0,
+    "stimulusCallbacks": 0,
+    "observers": [
+      {
+        "creator": "playwright",
+        "target": "#document",
+        "opts": {
+          "childList": true
+        },
+        "records": 0,
+        "callbacks": 0,
+        "attrs": {},
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at InjectedScript._setupGlobalListenersRemovalDetection (<anonymous>:8222:5) |     at new InjectedScript (<anonymous>:7143:10)"
+      }
+    ]
+  },
+  {
+    "condition": "patched",
+    "rep": 2,
+    "app": "react",
+    "mode": "unmounted",
+    "panelPresent": false,
+    "stimUrl": [],
+    "stimulusObservers": 0,
+    "stimulusRecords": 0,
+    "stimulusCallbacks": 0,
+    "observers": [
+      {
+        "creator": "playwright",
+        "target": "#document",
+        "opts": {
+          "childList": true
+        },
+        "records": 0,
+        "callbacks": 0,
+        "attrs": {},
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at InjectedScript._setupGlobalListenersRemovalDetection (<anonymous>:8222:5) |     at new InjectedScript (<anonymous>:7143:10)"
+      }
+    ]
+  },
+  {
+    "condition": "patched",
+    "rep": 2,
+    "app": "hotwire",
+    "mode": "mounted",
+    "panelPresent": true,
+    "stimUrl": [
+      "http://127.0.0.1:3971/assets/stimulus.min-9bc97667.js"
+    ],
+    "stimulusObservers": 7,
+    "stimulusRecords": 0,
+    "stimulusCallbacks": 0,
+    "observers": [
+      {
+        "creator": "stimulus",
+        "target": "HTML",
+        "opts": {
+          "attributes": true,
+          "childList": true,
+          "subtree": true,
+          "attributeFilter": [
+            "data-controller"
+          ]
+        },
+        "records": 0,
+        "callbacks": 0,
+        "attrs": {},
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at new f (http://127.0.0.1:3971/assets/stimulus.min-9bc97667.js:4:5595) |     at new b (http://127.0.0.1:3971/assets/stimulus.min-9bc97667.js:4:7744)"
+      },
+      {
+        "creator": "stimulus",
+        "target": "DIV[properties-root]",
+        "opts": {
+          "attributes": true,
+          "attributeOldValue": true
+        },
+        "records": 0,
+        "callbacks": 0,
+        "attrs": {},
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at new k (http://127.0.0.1:3971/assets/stimulus.min-9bc97667.js:4:11489) |     at new C (http://127.0.0.1:3971/assets/stimulus.min-9bc97667.js:4:18883)"
+      },
+      {
+        "creator": "stimulus",
+        "target": "DIV[properties-root]",
+        "opts": {
+          "attributes": true,
+          "childList": true,
+          "subtree": true,
+          "attributeFilter": [
+            "data-action"
+          ]
+        },
+        "records": 0,
+        "callbacks": 0,
+        "attrs": {},
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at new f (http://127.0.0.1:3971/assets/stimulus.min-9bc97667.js:4:5595) |     at new b (http://127.0.0.1:3971/assets/stimulus.min-9bc97667.js:4:7744)"
+      },
+      {
+        "creator": "stimulus",
+        "target": "DIV[properties-root]",
+        "opts": {
+          "attributes": true,
+          "childList": true,
+          "subtree": true,
+          "attributeFilter": [
+            "data-properties--mount-target"
+          ]
+        },
+        "records": 0,
+        "callbacks": 0,
+        "attrs": {},
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at new f (http://127.0.0.1:3971/assets/stimulus.min-9bc97667.js:4:5595) |     at new b (http://127.0.0.1:3971/assets/stimulus.min-9bc97667.js:4:7744)"
+      },
+      {
+        "creator": "stimulus",
+        "target": "ASIDE[properties-panel]",
+        "opts": {
+          "attributes": true,
+          "attributeOldValue": true
+        },
+        "records": 0,
+        "callbacks": 0,
+        "attrs": {},
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at new k (http://127.0.0.1:3971/assets/stimulus.min-9bc97667.js:4:11489) |     at new C (http://127.0.0.1:3971/assets/stimulus.min-9bc97667.js:4:18883)"
+      },
+      {
+        "creator": "stimulus",
+        "target": "ASIDE[properties-panel]",
+        "opts": {
+          "attributes": true,
+          "childList": true,
+          "subtree": true,
+          "attributeFilter": [
+            "data-action"
+          ]
+        },
+        "records": 0,
+        "callbacks": 0,
+        "attrs": {},
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at new f (http://127.0.0.1:3971/assets/stimulus.min-9bc97667.js:4:5595) |     at new b (http://127.0.0.1:3971/assets/stimulus.min-9bc97667.js:4:7744)"
+      },
+      {
+        "creator": "stimulus",
+        "target": "ASIDE[properties-panel]",
+        "opts": {
+          "attributes": true,
+          "childList": true,
+          "subtree": true,
+          "attributeFilter": [
+            "data-properties--fields-target"
+          ]
+        },
+        "records": 0,
+        "callbacks": 0,
+        "attrs": {},
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at new f (http://127.0.0.1:3971/assets/stimulus.min-9bc97667.js:4:5595) |     at new b (http://127.0.0.1:3971/assets/stimulus.min-9bc97667.js:4:7744)"
+      },
+      {
+        "creator": "playwright",
+        "target": "#document",
+        "opts": {
+          "childList": true
+        },
+        "records": 0,
+        "callbacks": 0,
+        "attrs": {},
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at InjectedScript._setupGlobalListenersRemovalDetection (<anonymous>:8222:5) |     at new InjectedScript (<anonymous>:7143:10)"
+      }
+    ]
+  },
+  {
+    "condition": "patched",
+    "rep": 2,
+    "app": "hotwire",
+    "mode": "unmounted",
+    "panelPresent": false,
+    "stimUrl": [
+      "http://127.0.0.1:3971/assets/stimulus.min-9bc97667.js"
+    ],
+    "stimulusObservers": 4,
+    "stimulusRecords": 0,
+    "stimulusCallbacks": 0,
+    "observers": [
+      {
+        "creator": "stimulus",
+        "target": "HTML",
+        "opts": {
+          "attributes": true,
+          "childList": true,
+          "subtree": true,
+          "attributeFilter": [
+            "data-controller"
+          ]
+        },
+        "records": 0,
+        "callbacks": 0,
+        "attrs": {},
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at new f (http://127.0.0.1:3971/assets/stimulus.min-9bc97667.js:4:5595) |     at new b (http://127.0.0.1:3971/assets/stimulus.min-9bc97667.js:4:7744)"
+      },
+      {
+        "creator": "stimulus",
+        "target": "DIV[properties-root]",
+        "opts": {
+          "attributes": true,
+          "attributeOldValue": true
+        },
+        "records": 0,
+        "callbacks": 0,
+        "attrs": {},
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at new k (http://127.0.0.1:3971/assets/stimulus.min-9bc97667.js:4:11489) |     at new C (http://127.0.0.1:3971/assets/stimulus.min-9bc97667.js:4:18883)"
+      },
+      {
+        "creator": "stimulus",
+        "target": "DIV[properties-root]",
+        "opts": {
+          "attributes": true,
+          "childList": true,
+          "subtree": true,
+          "attributeFilter": [
+            "data-action"
+          ]
+        },
+        "records": 0,
+        "callbacks": 0,
+        "attrs": {},
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at new f (http://127.0.0.1:3971/assets/stimulus.min-9bc97667.js:4:5595) |     at new b (http://127.0.0.1:3971/assets/stimulus.min-9bc97667.js:4:7744)"
+      },
+      {
+        "creator": "stimulus",
+        "target": "DIV[properties-root]",
+        "opts": {
+          "attributes": true,
+          "childList": true,
+          "subtree": true,
+          "attributeFilter": [
+            "data-properties--mount-target"
+          ]
+        },
+        "records": 0,
+        "callbacks": 0,
+        "attrs": {},
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at new f (http://127.0.0.1:3971/assets/stimulus.min-9bc97667.js:4:5595) |     at new b (http://127.0.0.1:3971/assets/stimulus.min-9bc97667.js:4:7744)"
+      },
+      {
+        "creator": "playwright",
+        "target": "#document",
+        "opts": {
+          "childList": true
+        },
+        "records": 0,
+        "callbacks": 0,
+        "attrs": {},
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at InjectedScript._setupGlobalListenersRemovalDetection (<anonymous>:8222:5) |     at new InjectedScript (<anonymous>:7143:10)"
+      }
+    ]
+  },
+  {
+    "condition": "patched",
+    "rep": 2,
+    "app": "hotwire_actions",
+    "mode": "mounted",
+    "panelPresent": true,
+    "stimUrl": [
+      "http://127.0.0.1:3971/assets/stimulus.min-9bc97667.js"
+    ],
+    "stimulusObservers": 7,
+    "stimulusRecords": 0,
+    "stimulusCallbacks": 0,
+    "observers": [
+      {
+        "creator": "stimulus",
+        "target": "HTML",
+        "opts": {
+          "attributes": true,
+          "childList": true,
+          "subtree": true,
+          "attributeFilter": [
+            "data-controller"
+          ]
+        },
+        "records": 0,
+        "callbacks": 0,
+        "attrs": {},
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at new f (http://127.0.0.1:3971/assets/stimulus.min-9bc97667.js:4:5595) |     at new b (http://127.0.0.1:3971/assets/stimulus.min-9bc97667.js:4:7744)"
+      },
+      {
+        "creator": "stimulus",
+        "target": "DIV[properties-root]",
+        "opts": {
+          "attributes": true,
+          "attributeOldValue": true
+        },
+        "records": 0,
+        "callbacks": 0,
+        "attrs": {},
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at new k (http://127.0.0.1:3971/assets/stimulus.min-9bc97667.js:4:11489) |     at new C (http://127.0.0.1:3971/assets/stimulus.min-9bc97667.js:4:18883)"
+      },
+      {
+        "creator": "stimulus",
+        "target": "DIV[properties-root]",
+        "opts": {
+          "attributes": true,
+          "childList": true,
+          "subtree": true,
+          "attributeFilter": [
+            "data-action"
+          ]
+        },
+        "records": 0,
+        "callbacks": 0,
+        "attrs": {},
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at new f (http://127.0.0.1:3971/assets/stimulus.min-9bc97667.js:4:5595) |     at new b (http://127.0.0.1:3971/assets/stimulus.min-9bc97667.js:4:7744)"
+      },
+      {
+        "creator": "stimulus",
+        "target": "DIV[properties-root]",
+        "opts": {
+          "attributes": true,
+          "childList": true,
+          "subtree": true,
+          "attributeFilter": [
+            "data-properties-actions--mount-target"
+          ]
+        },
+        "records": 0,
+        "callbacks": 0,
+        "attrs": {},
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at new f (http://127.0.0.1:3971/assets/stimulus.min-9bc97667.js:4:5595) |     at new b (http://127.0.0.1:3971/assets/stimulus.min-9bc97667.js:4:7744)"
+      },
+      {
+        "creator": "stimulus",
+        "target": "ASIDE[properties-panel]",
+        "opts": {
+          "attributes": true,
+          "attributeOldValue": true
+        },
+        "records": 0,
+        "callbacks": 0,
+        "attrs": {},
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at new k (http://127.0.0.1:3971/assets/stimulus.min-9bc97667.js:4:11489) |     at new C (http://127.0.0.1:3971/assets/stimulus.min-9bc97667.js:4:18883)"
+      },
+      {
+        "creator": "stimulus",
+        "target": "ASIDE[properties-panel]",
+        "opts": {
+          "attributes": true,
+          "childList": true,
+          "subtree": true,
+          "attributeFilter": [
+            "data-action"
+          ]
+        },
+        "records": 0,
+        "callbacks": 0,
+        "attrs": {},
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at new f (http://127.0.0.1:3971/assets/stimulus.min-9bc97667.js:4:5595) |     at new b (http://127.0.0.1:3971/assets/stimulus.min-9bc97667.js:4:7744)"
+      },
+      {
+        "creator": "stimulus",
+        "target": "ASIDE[properties-panel]",
+        "opts": {
+          "attributes": true,
+          "childList": true,
+          "subtree": true,
+          "attributeFilter": [
+            "data-properties-actions--fields-target"
+          ]
+        },
+        "records": 0,
+        "callbacks": 0,
+        "attrs": {},
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at new f (http://127.0.0.1:3971/assets/stimulus.min-9bc97667.js:4:5595) |     at new b (http://127.0.0.1:3971/assets/stimulus.min-9bc97667.js:4:7744)"
+      },
+      {
+        "creator": "playwright",
+        "target": "#document",
+        "opts": {
+          "childList": true
+        },
+        "records": 0,
+        "callbacks": 0,
+        "attrs": {},
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at InjectedScript._setupGlobalListenersRemovalDetection (<anonymous>:8222:5) |     at new InjectedScript (<anonymous>:7143:10)"
+      }
+    ]
+  },
+  {
+    "condition": "patched",
+    "rep": 2,
+    "app": "hotwire_actions",
+    "mode": "unmounted",
+    "panelPresent": false,
+    "stimUrl": [
+      "http://127.0.0.1:3971/assets/stimulus.min-9bc97667.js"
+    ],
+    "stimulusObservers": 4,
+    "stimulusRecords": 0,
+    "stimulusCallbacks": 0,
+    "observers": [
+      {
+        "creator": "stimulus",
+        "target": "HTML",
+        "opts": {
+          "attributes": true,
+          "childList": true,
+          "subtree": true,
+          "attributeFilter": [
+            "data-controller"
+          ]
+        },
+        "records": 0,
+        "callbacks": 0,
+        "attrs": {},
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at new f (http://127.0.0.1:3971/assets/stimulus.min-9bc97667.js:4:5595) |     at new b (http://127.0.0.1:3971/assets/stimulus.min-9bc97667.js:4:7744)"
+      },
+      {
+        "creator": "stimulus",
+        "target": "DIV[properties-root]",
+        "opts": {
+          "attributes": true,
+          "attributeOldValue": true
+        },
+        "records": 0,
+        "callbacks": 0,
+        "attrs": {},
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at new k (http://127.0.0.1:3971/assets/stimulus.min-9bc97667.js:4:11489) |     at new C (http://127.0.0.1:3971/assets/stimulus.min-9bc97667.js:4:18883)"
+      },
+      {
+        "creator": "stimulus",
+        "target": "DIV[properties-root]",
+        "opts": {
+          "attributes": true,
+          "childList": true,
+          "subtree": true,
+          "attributeFilter": [
+            "data-action"
+          ]
+        },
+        "records": 0,
+        "callbacks": 0,
+        "attrs": {},
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at new f (http://127.0.0.1:3971/assets/stimulus.min-9bc97667.js:4:5595) |     at new b (http://127.0.0.1:3971/assets/stimulus.min-9bc97667.js:4:7744)"
+      },
+      {
+        "creator": "stimulus",
+        "target": "DIV[properties-root]",
+        "opts": {
+          "attributes": true,
+          "childList": true,
+          "subtree": true,
+          "attributeFilter": [
+            "data-properties-actions--mount-target"
+          ]
+        },
+        "records": 0,
+        "callbacks": 0,
+        "attrs": {},
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at new f (http://127.0.0.1:3971/assets/stimulus.min-9bc97667.js:4:5595) |     at new b (http://127.0.0.1:3971/assets/stimulus.min-9bc97667.js:4:7744)"
+      },
+      {
+        "creator": "playwright",
+        "target": "#document",
+        "opts": {
+          "childList": true
+        },
+        "records": 0,
+        "callbacks": 0,
+        "attrs": {},
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at InjectedScript._setupGlobalListenersRemovalDetection (<anonymous>:8222:5) |     at new InjectedScript (<anonymous>:7143:10)"
+      }
+    ]
+  },
+  {
+    "condition": "patched",
+    "rep": 3,
+    "app": "react",
+    "mode": "mounted",
+    "panelPresent": true,
+    "stimUrl": [],
+    "stimulusObservers": 0,
+    "stimulusRecords": 0,
+    "stimulusCallbacks": 0,
+    "observers": [
+      {
+        "creator": "playwright",
+        "target": "#document",
+        "opts": {
+          "childList": true
+        },
+        "records": 0,
+        "callbacks": 0,
+        "attrs": {},
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at InjectedScript._setupGlobalListenersRemovalDetection (<anonymous>:8222:5) |     at new InjectedScript (<anonymous>:7143:10)"
+      }
+    ]
+  },
+  {
+    "condition": "patched",
+    "rep": 3,
+    "app": "react",
+    "mode": "unmounted",
+    "panelPresent": false,
+    "stimUrl": [],
+    "stimulusObservers": 0,
+    "stimulusRecords": 0,
+    "stimulusCallbacks": 0,
+    "observers": [
+      {
+        "creator": "playwright",
+        "target": "#document",
+        "opts": {
+          "childList": true
+        },
+        "records": 0,
+        "callbacks": 0,
+        "attrs": {},
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at InjectedScript._setupGlobalListenersRemovalDetection (<anonymous>:8222:5) |     at new InjectedScript (<anonymous>:7143:10)"
+      }
+    ]
+  },
+  {
+    "condition": "patched",
+    "rep": 3,
+    "app": "hotwire",
+    "mode": "mounted",
+    "panelPresent": true,
+    "stimUrl": [
+      "http://127.0.0.1:3971/assets/stimulus.min-9bc97667.js"
+    ],
+    "stimulusObservers": 7,
+    "stimulusRecords": 0,
+    "stimulusCallbacks": 0,
+    "observers": [
+      {
+        "creator": "stimulus",
+        "target": "HTML",
+        "opts": {
+          "attributes": true,
+          "childList": true,
+          "subtree": true,
+          "attributeFilter": [
+            "data-controller"
+          ]
+        },
+        "records": 0,
+        "callbacks": 0,
+        "attrs": {},
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at new f (http://127.0.0.1:3971/assets/stimulus.min-9bc97667.js:4:5595) |     at new b (http://127.0.0.1:3971/assets/stimulus.min-9bc97667.js:4:7744)"
+      },
+      {
+        "creator": "stimulus",
+        "target": "DIV[properties-root]",
+        "opts": {
+          "attributes": true,
+          "attributeOldValue": true
+        },
+        "records": 0,
+        "callbacks": 0,
+        "attrs": {},
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at new k (http://127.0.0.1:3971/assets/stimulus.min-9bc97667.js:4:11489) |     at new C (http://127.0.0.1:3971/assets/stimulus.min-9bc97667.js:4:18883)"
+      },
+      {
+        "creator": "stimulus",
+        "target": "DIV[properties-root]",
+        "opts": {
+          "attributes": true,
+          "childList": true,
+          "subtree": true,
+          "attributeFilter": [
+            "data-action"
+          ]
+        },
+        "records": 0,
+        "callbacks": 0,
+        "attrs": {},
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at new f (http://127.0.0.1:3971/assets/stimulus.min-9bc97667.js:4:5595) |     at new b (http://127.0.0.1:3971/assets/stimulus.min-9bc97667.js:4:7744)"
+      },
+      {
+        "creator": "stimulus",
+        "target": "DIV[properties-root]",
+        "opts": {
+          "attributes": true,
+          "childList": true,
+          "subtree": true,
+          "attributeFilter": [
+            "data-properties--mount-target"
+          ]
+        },
+        "records": 0,
+        "callbacks": 0,
+        "attrs": {},
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at new f (http://127.0.0.1:3971/assets/stimulus.min-9bc97667.js:4:5595) |     at new b (http://127.0.0.1:3971/assets/stimulus.min-9bc97667.js:4:7744)"
+      },
+      {
+        "creator": "stimulus",
+        "target": "ASIDE[properties-panel]",
+        "opts": {
+          "attributes": true,
+          "attributeOldValue": true
+        },
+        "records": 0,
+        "callbacks": 0,
+        "attrs": {},
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at new k (http://127.0.0.1:3971/assets/stimulus.min-9bc97667.js:4:11489) |     at new C (http://127.0.0.1:3971/assets/stimulus.min-9bc97667.js:4:18883)"
+      },
+      {
+        "creator": "stimulus",
+        "target": "ASIDE[properties-panel]",
+        "opts": {
+          "attributes": true,
+          "childList": true,
+          "subtree": true,
+          "attributeFilter": [
+            "data-action"
+          ]
+        },
+        "records": 0,
+        "callbacks": 0,
+        "attrs": {},
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at new f (http://127.0.0.1:3971/assets/stimulus.min-9bc97667.js:4:5595) |     at new b (http://127.0.0.1:3971/assets/stimulus.min-9bc97667.js:4:7744)"
+      },
+      {
+        "creator": "stimulus",
+        "target": "ASIDE[properties-panel]",
+        "opts": {
+          "attributes": true,
+          "childList": true,
+          "subtree": true,
+          "attributeFilter": [
+            "data-properties--fields-target"
+          ]
+        },
+        "records": 0,
+        "callbacks": 0,
+        "attrs": {},
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at new f (http://127.0.0.1:3971/assets/stimulus.min-9bc97667.js:4:5595) |     at new b (http://127.0.0.1:3971/assets/stimulus.min-9bc97667.js:4:7744)"
+      },
+      {
+        "creator": "playwright",
+        "target": "#document",
+        "opts": {
+          "childList": true
+        },
+        "records": 0,
+        "callbacks": 0,
+        "attrs": {},
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at InjectedScript._setupGlobalListenersRemovalDetection (<anonymous>:8222:5) |     at new InjectedScript (<anonymous>:7143:10)"
+      }
+    ]
+  },
+  {
+    "condition": "patched",
+    "rep": 3,
+    "app": "hotwire",
+    "mode": "unmounted",
+    "panelPresent": false,
+    "stimUrl": [
+      "http://127.0.0.1:3971/assets/stimulus.min-9bc97667.js"
+    ],
+    "stimulusObservers": 4,
+    "stimulusRecords": 0,
+    "stimulusCallbacks": 0,
+    "observers": [
+      {
+        "creator": "stimulus",
+        "target": "HTML",
+        "opts": {
+          "attributes": true,
+          "childList": true,
+          "subtree": true,
+          "attributeFilter": [
+            "data-controller"
+          ]
+        },
+        "records": 0,
+        "callbacks": 0,
+        "attrs": {},
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at new f (http://127.0.0.1:3971/assets/stimulus.min-9bc97667.js:4:5595) |     at new b (http://127.0.0.1:3971/assets/stimulus.min-9bc97667.js:4:7744)"
+      },
+      {
+        "creator": "stimulus",
+        "target": "DIV[properties-root]",
+        "opts": {
+          "attributes": true,
+          "attributeOldValue": true
+        },
+        "records": 0,
+        "callbacks": 0,
+        "attrs": {},
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at new k (http://127.0.0.1:3971/assets/stimulus.min-9bc97667.js:4:11489) |     at new C (http://127.0.0.1:3971/assets/stimulus.min-9bc97667.js:4:18883)"
+      },
+      {
+        "creator": "stimulus",
+        "target": "DIV[properties-root]",
+        "opts": {
+          "attributes": true,
+          "childList": true,
+          "subtree": true,
+          "attributeFilter": [
+            "data-action"
+          ]
+        },
+        "records": 0,
+        "callbacks": 0,
+        "attrs": {},
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at new f (http://127.0.0.1:3971/assets/stimulus.min-9bc97667.js:4:5595) |     at new b (http://127.0.0.1:3971/assets/stimulus.min-9bc97667.js:4:7744)"
+      },
+      {
+        "creator": "stimulus",
+        "target": "DIV[properties-root]",
+        "opts": {
+          "attributes": true,
+          "childList": true,
+          "subtree": true,
+          "attributeFilter": [
+            "data-properties--mount-target"
+          ]
+        },
+        "records": 0,
+        "callbacks": 0,
+        "attrs": {},
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at new f (http://127.0.0.1:3971/assets/stimulus.min-9bc97667.js:4:5595) |     at new b (http://127.0.0.1:3971/assets/stimulus.min-9bc97667.js:4:7744)"
+      },
+      {
+        "creator": "playwright",
+        "target": "#document",
+        "opts": {
+          "childList": true
+        },
+        "records": 0,
+        "callbacks": 0,
+        "attrs": {},
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at InjectedScript._setupGlobalListenersRemovalDetection (<anonymous>:8222:5) |     at new InjectedScript (<anonymous>:7143:10)"
+      }
+    ]
+  },
+  {
+    "condition": "patched",
+    "rep": 3,
+    "app": "hotwire_actions",
+    "mode": "mounted",
+    "panelPresent": true,
+    "stimUrl": [
+      "http://127.0.0.1:3971/assets/stimulus.min-9bc97667.js"
+    ],
+    "stimulusObservers": 7,
+    "stimulusRecords": 0,
+    "stimulusCallbacks": 0,
+    "observers": [
+      {
+        "creator": "stimulus",
+        "target": "HTML",
+        "opts": {
+          "attributes": true,
+          "childList": true,
+          "subtree": true,
+          "attributeFilter": [
+            "data-controller"
+          ]
+        },
+        "records": 0,
+        "callbacks": 0,
+        "attrs": {},
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at new f (http://127.0.0.1:3971/assets/stimulus.min-9bc97667.js:4:5595) |     at new b (http://127.0.0.1:3971/assets/stimulus.min-9bc97667.js:4:7744)"
+      },
+      {
+        "creator": "stimulus",
+        "target": "DIV[properties-root]",
+        "opts": {
+          "attributes": true,
+          "attributeOldValue": true
+        },
+        "records": 0,
+        "callbacks": 0,
+        "attrs": {},
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at new k (http://127.0.0.1:3971/assets/stimulus.min-9bc97667.js:4:11489) |     at new C (http://127.0.0.1:3971/assets/stimulus.min-9bc97667.js:4:18883)"
+      },
+      {
+        "creator": "stimulus",
+        "target": "DIV[properties-root]",
+        "opts": {
+          "attributes": true,
+          "childList": true,
+          "subtree": true,
+          "attributeFilter": [
+            "data-action"
+          ]
+        },
+        "records": 0,
+        "callbacks": 0,
+        "attrs": {},
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at new f (http://127.0.0.1:3971/assets/stimulus.min-9bc97667.js:4:5595) |     at new b (http://127.0.0.1:3971/assets/stimulus.min-9bc97667.js:4:7744)"
+      },
+      {
+        "creator": "stimulus",
+        "target": "DIV[properties-root]",
+        "opts": {
+          "attributes": true,
+          "childList": true,
+          "subtree": true,
+          "attributeFilter": [
+            "data-properties-actions--mount-target"
+          ]
+        },
+        "records": 0,
+        "callbacks": 0,
+        "attrs": {},
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at new f (http://127.0.0.1:3971/assets/stimulus.min-9bc97667.js:4:5595) |     at new b (http://127.0.0.1:3971/assets/stimulus.min-9bc97667.js:4:7744)"
+      },
+      {
+        "creator": "stimulus",
+        "target": "ASIDE[properties-panel]",
+        "opts": {
+          "attributes": true,
+          "attributeOldValue": true
+        },
+        "records": 0,
+        "callbacks": 0,
+        "attrs": {},
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at new k (http://127.0.0.1:3971/assets/stimulus.min-9bc97667.js:4:11489) |     at new C (http://127.0.0.1:3971/assets/stimulus.min-9bc97667.js:4:18883)"
+      },
+      {
+        "creator": "stimulus",
+        "target": "ASIDE[properties-panel]",
+        "opts": {
+          "attributes": true,
+          "childList": true,
+          "subtree": true,
+          "attributeFilter": [
+            "data-action"
+          ]
+        },
+        "records": 0,
+        "callbacks": 0,
+        "attrs": {},
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at new f (http://127.0.0.1:3971/assets/stimulus.min-9bc97667.js:4:5595) |     at new b (http://127.0.0.1:3971/assets/stimulus.min-9bc97667.js:4:7744)"
+      },
+      {
+        "creator": "stimulus",
+        "target": "ASIDE[properties-panel]",
+        "opts": {
+          "attributes": true,
+          "childList": true,
+          "subtree": true,
+          "attributeFilter": [
+            "data-properties-actions--fields-target"
+          ]
+        },
+        "records": 0,
+        "callbacks": 0,
+        "attrs": {},
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at new f (http://127.0.0.1:3971/assets/stimulus.min-9bc97667.js:4:5595) |     at new b (http://127.0.0.1:3971/assets/stimulus.min-9bc97667.js:4:7744)"
+      },
+      {
+        "creator": "playwright",
+        "target": "#document",
+        "opts": {
+          "childList": true
+        },
+        "records": 0,
+        "callbacks": 0,
+        "attrs": {},
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at InjectedScript._setupGlobalListenersRemovalDetection (<anonymous>:8222:5) |     at new InjectedScript (<anonymous>:7143:10)"
+      }
+    ]
+  },
+  {
+    "condition": "patched",
+    "rep": 3,
+    "app": "hotwire_actions",
+    "mode": "unmounted",
+    "panelPresent": false,
+    "stimUrl": [
+      "http://127.0.0.1:3971/assets/stimulus.min-9bc97667.js"
+    ],
+    "stimulusObservers": 4,
+    "stimulusRecords": 0,
+    "stimulusCallbacks": 0,
+    "observers": [
+      {
+        "creator": "stimulus",
+        "target": "HTML",
+        "opts": {
+          "attributes": true,
+          "childList": true,
+          "subtree": true,
+          "attributeFilter": [
+            "data-controller"
+          ]
+        },
+        "records": 0,
+        "callbacks": 0,
+        "attrs": {},
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at new f (http://127.0.0.1:3971/assets/stimulus.min-9bc97667.js:4:5595) |     at new b (http://127.0.0.1:3971/assets/stimulus.min-9bc97667.js:4:7744)"
+      },
+      {
+        "creator": "stimulus",
+        "target": "DIV[properties-root]",
+        "opts": {
+          "attributes": true,
+          "attributeOldValue": true
+        },
+        "records": 0,
+        "callbacks": 0,
+        "attrs": {},
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at new k (http://127.0.0.1:3971/assets/stimulus.min-9bc97667.js:4:11489) |     at new C (http://127.0.0.1:3971/assets/stimulus.min-9bc97667.js:4:18883)"
+      },
+      {
+        "creator": "stimulus",
+        "target": "DIV[properties-root]",
+        "opts": {
+          "attributes": true,
+          "childList": true,
+          "subtree": true,
+          "attributeFilter": [
+            "data-action"
+          ]
+        },
+        "records": 0,
+        "callbacks": 0,
+        "attrs": {},
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at new f (http://127.0.0.1:3971/assets/stimulus.min-9bc97667.js:4:5595) |     at new b (http://127.0.0.1:3971/assets/stimulus.min-9bc97667.js:4:7744)"
+      },
+      {
+        "creator": "stimulus",
+        "target": "DIV[properties-root]",
+        "opts": {
+          "attributes": true,
+          "childList": true,
+          "subtree": true,
+          "attributeFilter": [
+            "data-properties-actions--mount-target"
+          ]
+        },
+        "records": 0,
+        "callbacks": 0,
+        "attrs": {},
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at new f (http://127.0.0.1:3971/assets/stimulus.min-9bc97667.js:4:5595) |     at new b (http://127.0.0.1:3971/assets/stimulus.min-9bc97667.js:4:7744)"
+      },
+      {
+        "creator": "playwright",
+        "target": "#document",
+        "opts": {
+          "childList": true
+        },
+        "records": 0,
+        "callbacks": 0,
+        "attrs": {},
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at InjectedScript._setupGlobalListenersRemovalDetection (<anonymous>:8222:5) |     at new InjectedScript (<anonymous>:7143:10)"
+      }
+    ]
+  }
+]

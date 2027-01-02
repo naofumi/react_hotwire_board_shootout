@@ -1,0 +1,57 @@
+# command: bin/scorecard properties-latency --app=hotwire-actions --interval=field-edit --shapes=500 --cpu=1 --runs=20
+# condition: patched
+# cwd: /workspace/stimulus-attrfilter/wt
+# commit: 5939974b05f84f8bcf2d21fee9aa4d01f8136152
+# vendor stimulus: c8a6a76b061b394736bb12c927c8c19ec51cde2e568e9705d756df352d339209  vendor/javascript/stimulus.min.js
+# start: 2027-01-02 18:37:26 JST
+# uptime before:  18:37:26 up 18:21,  0 users,  load average: 1.17, 1.09, 0.99
+# nproc: 8
+# ---- stdout ----
+command: bin/scorecard properties-latency --app=hotwire-actions --interval=field-edit --shapes=500 --cpu=1 --runs=20
+commit: 5939974b05f84f8bcf2d21fee9aa4d01f8136152
+machine: host=grok-bot-vm-414746930 uname=Linux 6.12.115+ x86_64
+worktree: clean
+rails_env: test
+assets: bin/vite build
+nproc: 8
+uptime: 18:37:26 up 18:21,  0 users,  load average: 1.17, 1.09, 0.99
+node: v22.24.0
+ruby: ruby 3.3.14 (2026-11-19 revision f4c37f481b) [x86_64-linux]
+playwright: Version 1.65.2
+browser: chromium 159.0.8154.6
+field-edit interval: start keydown of Enter on prop-x after typing a new X with N selected shapes. end first animation frame where store, canvas shape attributes, and panel prop-x (bounds x when N>1) show the committed landing value.
+cpu_throttle_rate: 1
+runs: 20
+shapes: 500
+field-edit median ms: 9.35009765625
+field-edit p95 ms: 14.199951171875
+field-edit failures: 0
+field-edit samples: 20
+field-edit sample 1: 16.39990234375
+field-edit sample 2: 8.900146484375
+field-edit sample 3: 12.60009765625
+field-edit sample 4: 9.599853515625
+field-edit sample 5: 8.10009765625
+field-edit sample 6: 9.2001953125
+field-edit sample 7: 8.199951171875
+field-edit sample 8: 8.5
+field-edit sample 9: 10.099853515625
+field-edit sample 10: 8.300048828125
+field-edit sample 11: 12.599853515625
+field-edit sample 12: 8.300048828125
+field-edit sample 13: 9.199951171875
+field-edit sample 14: 8.60009765625
+field-edit sample 15: 9.5
+field-edit sample 16: 8.5
+field-edit sample 17: 12.10009765625
+field-edit sample 18: 12.7001953125
+field-edit sample 19: 14.199951171875
+field-edit sample 20: 10.099853515625
+# ---- stderr ----
+# ---- end ----
+# end: 2027-01-02 18:37:45 JST
+# exit code: 0
+# uptime after:  18:37:45 up 18:22,  0 users,  load average: 1.04, 1.06, 0.98
+# notes: none
+# served stimulus during run: url=/assets/stimulus.min-9bc97667.js sha256=c40af13a09dd44b59f60b0c44de755ecf68b92fbad9613dc2c934ed78f9ffdd6 attributeFilter_count=1
+# worktree after: 
