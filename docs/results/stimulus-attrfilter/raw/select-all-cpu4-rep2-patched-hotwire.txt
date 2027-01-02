@@ -1,0 +1,56 @@
+# command: bin/scorecard properties-latency --app=hotwire --interval=select-all --cpu=4 --runs=20
+# condition: patched
+# cwd: /workspace/stimulus-attrfilter/wt
+# commit: 5939974b05f84f8bcf2d21fee9aa4d01f8136152
+# vendor stimulus: c8a6a76b061b394736bb12c927c8c19ec51cde2e568e9705d756df352d339209  vendor/javascript/stimulus.min.js
+# start: 2027-01-02 18:33:14 JST
+# uptime before:  18:33:14 up 18:17,  0 users,  load average: 1.41, 1.22, 0.98
+# nproc: 8
+# ---- stdout ----
+command: bin/scorecard properties-latency --app=hotwire --interval=select-all --cpu=4 --runs=20
+commit: 5939974b05f84f8bcf2d21fee9aa4d01f8136152
+machine: host=grok-bot-vm-414746930 uname=Linux 6.12.115+ x86_64
+worktree: clean
+rails_env: test
+assets: bin/vite build
+nproc: 8
+uptime: 18:33:15 up 18:17,  0 users,  load average: 1.41, 1.22, 0.98
+node: v22.24.0
+ruby: ruby 3.3.14 (2026-11-19 revision f4c37f481b) [x86_64-linux]
+playwright: Version 1.65.2
+browser: chromium 159.0.8154.6
+select-all interval: start setPropertiesSelectionForTest selecting all stress shapes. end first animation frame where panel bounds/mixed/concrete values and enable/visibility match the store.
+cpu_throttle_rate: 4
+runs: 20
+select-all median ms: 21.89990234375
+select-all p95 ms: 36.7001953125
+select-all failures: 0
+select-all samples: 20
+select-all sample 1: 26.199951171875
+select-all sample 2: 19.39990234375
+select-all sample 3: 30.0
+select-all sample 4: 36.7001953125
+select-all sample 5: 22.89990234375
+select-all sample 6: 23.0
+select-all sample 7: 22.2998046875
+select-all sample 8: 19.199951171875
+select-all sample 9: 20.89990234375
+select-all sample 10: 18.7998046875
+select-all sample 11: 22.400146484375
+select-all sample 12: 26.0
+select-all sample 13: 21.099853515625
+select-all sample 14: 19.7998046875
+select-all sample 15: 19.800048828125
+select-all sample 16: 27.599853515625
+select-all sample 17: 42.0
+select-all sample 18: 20.39990234375
+select-all sample 19: 21.5
+select-all sample 20: 21.5
+# ---- stderr ----
+# ---- end ----
+# end: 2027-01-02 18:33:36 JST
+# exit code: 0
+# uptime after:  18:33:36 up 18:18,  0 users,  load average: 1.29, 1.20, 0.98
+# notes: none
+# served stimulus during run: url=/assets/stimulus.min-9bc97667.js sha256=c40af13a09dd44b59f60b0c44de755ecf68b92fbad9613dc2c934ed78f9ffdd6 attributeFilter_count=1
+# worktree after: 

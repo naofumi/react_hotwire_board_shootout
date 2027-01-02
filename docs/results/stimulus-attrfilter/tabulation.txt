@@ -1,0 +1,186 @@
+=== select-all-cpu1
+  react            stock    rep1: printed median 4.800048828125 p95 8.800048828125 samples 20 failures 0 min 4.199951171875 max 14.900146484375
+  react            stock    rep2: printed median 5.199951171875 p95 11.89990234375 samples 20 failures 0 min 4.39990234375 max 16.0
+  react            patched  rep1: printed median 7.25 p95 16.300048828125 samples 20 failures 0 min 4.39990234375 max 16.5
+  react            patched  rep2: printed median 6.5999755859375 p95 16.5 samples 20 failures 0 min 4.300048828125 max 17.5
+  hotwire          stock    rep1: printed median 14.4000244140625 p95 17.2001953125 samples 20 failures 0 min 7.89990234375 max 17.300048828125
+  hotwire          stock    rep2: printed median 12.699951171875 p95 16.10009765625 samples 20 failures 0 min 7.900146484375 max 16.5
+  hotwire          patched  rep1: printed median 14.25 p95 17.300048828125 samples 20 failures 0 min 4.10009765625 max 17.5
+  hotwire          patched  rep2: printed median 12.1500244140625 p95 17.5 samples 20 failures 0 min 4.2001953125 max 17.5
+  hotwire-actions  stock    rep1: printed median 14.2498779296875 p95 16.699951171875 samples 20 failures 0 min 7.89990234375 max 16.900146484375
+  hotwire-actions  stock    rep2: printed median 14.2000732421875 p95 17.400146484375 samples 20 failures 0 min 8.800048828125 max 17.699951171875
+  hotwire-actions  patched  rep1: printed median 5.9500732421875 p95 16.5 samples 20 failures 0 min 4.300048828125 max 16.800048828125
+  hotwire-actions  patched  rep2: printed median 14.300048828125 p95 17.39990234375 samples 20 failures 0 min 4.39990234375 max 17.599853515625
+  hotwire stock vs patched [rep1]: stock median 14.4000244140625 patched median 14.25000000000 gap 0.1500244140625; stock range 9.400146484375 patched range 13.39990234375 wider 13.39990234375; within noise. overlap toward lower median: patched below stock min 7.89990234375 = 6/20; stock above patched max 17.5 = 0/20
+  hotwire stock vs patched [rep2]: stock median 12.699951171875 patched median 12.1500244140625 gap 0.5499267578125; stock range 8.599853515625 patched range 13.2998046875 wider 13.2998046875; within noise. overlap toward lower median: patched below stock min 7.900146484375 = 7/20; stock above patched max 17.5 = 0/20
+  hotwire stock vs patched [pooled]: stock median 14.0999755859375 patched median 13.0 gap 1.0999755859375; stock range 9.400146484375 patched range 13.39990234375 wider 13.39990234375; within noise. overlap toward lower median: patched below stock min 7.89990234375 = 13/40; stock above patched max 17.5 = 0/40
+  hotwire-actions stock vs patched [rep1]: stock median 14.2498779296875 patched median 5.9500732421875 gap 8.2998046875000; stock range 9.000244140625 patched range 12.500000000000 wider 12.500000000000; within noise. overlap toward lower median: patched below stock min 7.89990234375 = 11/20; stock above patched max 16.800048828125 = 1/20
+  hotwire-actions stock vs patched [rep2]: stock median 14.2000732421875 patched median 14.300048828125 gap 0.0999755859375; stock range 8.899902343750 patched range 13.199951171875 wider 13.199951171875; within noise. overlap toward lower median: stock below patched min 4.39990234375 = 0/20; patched above stock max 17.699951171875 = 0/20
+  hotwire-actions stock vs patched [pooled]: stock median 14.2498779296875 patched median 13.2999267578125 gap 0.9499511718750; stock range 9.800048828125 patched range 13.299804687500 wider 13.299804687500; within noise. overlap toward lower median: patched below stock min 7.89990234375 = 16/40; stock above patched max 17.599853515625 = 1/40
+  react vs hotwire-stock [rep1]: react median 4.800048828125 hotwire median 14.4000244140625 gap 9.5999755859375; wider 10.700195312500; within noise. overlap: react below hotwire-stock min = 18/20; hotwire-stock above react max = 8/20
+  react vs hotwire-actions-stock [rep1]: react median 4.800048828125 hotwire-actions median 14.2498779296875 gap 9.4498291015625; wider 10.700195312500; within noise. overlap: react below hotwire-actions-stock min = 18/20; hotwire-actions-stock above react max = 6/20
+  react vs hotwire-patched [rep1]: react median 7.25000000000 hotwire median 14.25000000000 gap 7.00000000000; wider 13.39990234375; within noise. overlap: react below hotwire-patched min = 0/20; hotwire-patched above react max = 4/20
+  react vs hotwire-actions-patched [rep1]: react median 7.25000000000 hotwire-actions median 5.9500732421875 gap 1.2999267578125; wider 12.500000000000; within noise. overlap: hotwire-actions-patched below react min = 1/20; react above hotwire-actions-patched max = 0/20
+  react control stock-blocks vs patched-blocks [rep1]: 4.800048828125 vs 7.25000000000 gap 2.449951171875 wider 12.10009765625 within noise
+  react vs hotwire-stock [rep2]: react median 5.199951171875 hotwire median 12.699951171875 gap 7.500000000000; wider 11.60009765625; within noise. overlap: react below hotwire-stock min = 17/20; hotwire-stock above react max = 2/20
+  react vs hotwire-actions-stock [rep2]: react median 5.199951171875 hotwire-actions median 14.2000732421875 gap 9.0001220703125; wider 11.60009765625; within noise. overlap: react below hotwire-actions-stock min = 18/20; hotwire-actions-stock above react max = 7/20
+  react vs hotwire-patched [rep2]: react median 6.5999755859375 hotwire median 12.1500244140625 gap 5.5500488281250; wider 13.2998046875; within noise. overlap: react below hotwire-patched min = 0/20; hotwire-patched above react max = 0/20
+  react vs hotwire-actions-patched [rep2]: react median 6.5999755859375 hotwire-actions median 14.300048828125 gap 7.7000732421875; wider 13.199951171875; within noise. overlap: react below hotwire-actions-patched min = 1/20; hotwire-actions-patched above react max = 1/20
+  react control stock-blocks vs patched-blocks [rep2]: 5.199951171875 vs 6.5999755859375 gap 1.4000244140625 wider 13.199951171875 within noise
+  react vs hotwire-stock [pooled]: react median 5.0999755859375 hotwire median 14.0999755859375 gap 9.0000000000000; wider 11.800048828125; within noise. overlap: react below hotwire-stock min = 35/40; hotwire-stock above react max = 9/40
+  react vs hotwire-actions-stock [pooled]: react median 5.0999755859375 hotwire-actions median 14.2498779296875 gap 9.1499023437500; wider 11.800048828125; within noise. overlap: react below hotwire-actions-stock min = 35/40; hotwire-actions-stock above react max = 10/40
+  react vs hotwire-patched [pooled]: react median 7.00000000000 hotwire median 13.0 gap 6.00000000000; wider 13.39990234375; within noise. overlap: react below hotwire-patched min = 0/40; hotwire-patched above react max = 0/40
+  react vs hotwire-actions-patched [pooled]: react median 7.00000000000 hotwire-actions median 13.2999267578125 gap 6.2999267578125; wider 13.299804687500; within noise. overlap: react below hotwire-actions-patched min = 0/40; hotwire-actions-patched above react max = 1/40
+  react control stock-blocks vs patched-blocks [pooled]: 5.0999755859375 vs 7.00000000000 gap 1.9000244140625 wider 13.199951171875 within noise
+=== select-all-cpu4
+  react            stock    rep1: printed median 20.3499755859375 p95 31.199951171875 samples 20 failures 0 min 18.10009765625 max 31.2998046875
+  react            stock    rep2: printed median 22.150146484375 p95 29.89990234375 samples 20 failures 0 min 18.89990234375 max 32.199951171875
+  react            patched  rep1: printed median 19.2999267578125 p95 24.400146484375 samples 20 failures 0 min 17.800048828125 max 28.39990234375
+  react            patched  rep2: printed median 20.75 p95 37.800048828125 samples 20 failures 0 min 18.400146484375 max 41.800048828125
+  hotwire          stock    rep1: printed median 39.300048828125 p95 53.199951171875 samples 20 failures 0 min 32.800048828125 max 66.099853515625
+  hotwire          stock    rep2: printed median 39.10009765625 p95 67.300048828125 samples 20 failures 0 min 32.400146484375 max 70.7001953125
+  hotwire          patched  rep1: printed median 20.6500244140625 p95 29.7001953125 samples 20 failures 0 min 17.89990234375 max 32.5
+  hotwire          patched  rep2: printed median 21.89990234375 p95 36.7001953125 samples 20 failures 0 min 18.7998046875 max 42.0
+  hotwire-actions  stock    rep1: printed median 40.85009765625 p95 47.300048828125 samples 20 failures 0 min 34.300048828125 max 66.199951171875
+  hotwire-actions  stock    rep2: printed median 43.0 p95 65.099853515625 samples 20 failures 0 min 37.0 max 70.599853515625
+  hotwire-actions  patched  rep1: printed median 21.6500244140625 p95 30.39990234375 samples 20 failures 0 min 18.7998046875 max 39.0
+  hotwire-actions  patched  rep2: printed median 21.3499755859375 p95 33.699951171875 samples 20 failures 0 min 19.2001953125 max 34.699951171875
+  hotwire stock vs patched [rep1]: stock median 39.300048828125 patched median 20.6500244140625 gap 18.6500244140625; stock range 33.299804687500 patched range 14.60009765625 wider 33.299804687500; within noise. overlap toward lower median: patched below stock min 32.800048828125 = 20/20; stock above patched max 32.5 = 20/20
+  hotwire stock vs patched [rep2]: stock median 39.100097656250 patched median 21.89990234375 gap 17.200195312500; stock range 38.300048828125 patched range 23.2001953125 wider 38.300048828125; within noise. overlap toward lower median: patched below stock min 32.400146484375 = 18/20; stock above patched max 42.0 = 7/20
+  hotwire stock vs patched [pooled]: stock median 39.100097656250 patched median 21.300048828125 gap 17.800048828125; stock range 38.300048828125 patched range 24.10009765625 wider 38.300048828125; within noise. overlap toward lower median: patched below stock min 32.400146484375 = 37/40; stock above patched max 42.0 = 16/40
+  hotwire-actions stock vs patched [rep1]: stock median 40.850097656250 patched median 21.6500244140625 gap 19.2000732421875; stock range 31.899902343750 patched range 20.2001953125 wider 31.899902343750; within noise. overlap toward lower median: patched below stock min 34.300048828125 = 19/20; stock above patched max 39.0 = 11/20
+  hotwire-actions stock vs patched [rep2]: stock median 43.0000000000 patched median 21.3499755859375 gap 21.6500244140625; stock range 33.599853515625 patched range 15.499755859375 wider 33.599853515625; within noise. overlap toward lower median: patched below stock min 37.0 = 20/20; stock above patched max 34.699951171875 = 20/20
+  hotwire-actions stock vs patched [pooled]: stock median 42.5499267578125 patched median 21.4500732421875 gap 21.0998535156250; stock range 36.299804687500 patched range 20.2001953125 wider 36.299804687500; within noise. overlap toward lower median: patched below stock min 34.300048828125 = 38/40; stock above patched max 39.0 = 28/40
+  react vs hotwire-stock [rep1]: react median 20.3499755859375 hotwire median 39.300048828125 gap 18.9500732421875; wider 33.299804687500; within noise. overlap: react below hotwire-stock min = 20/20; hotwire-stock above react max = 20/20
+  react vs hotwire-actions-stock [rep1]: react median 20.3499755859375 hotwire-actions median 40.850097656250 gap 20.5001220703125; wider 31.899902343750; within noise. overlap: react below hotwire-actions-stock min = 20/20; hotwire-actions-stock above react max = 20/20
+  react vs hotwire-patched [rep1]: react median 19.2999267578125 hotwire median 20.6500244140625 gap 1.3500976562500; wider 14.60009765625; within noise. overlap: react below hotwire-patched min = 1/20; hotwire-patched above react max = 2/20
+  react vs hotwire-actions-patched [rep1]: react median 19.2999267578125 hotwire-actions median 21.6500244140625 gap 2.3500976562500; wider 20.2001953125; within noise. overlap: react below hotwire-actions-patched min = 8/20; hotwire-actions-patched above react max = 4/20
+  react control stock-blocks vs patched-blocks [rep1]: 20.3499755859375 vs 19.2999267578125 gap 1.0500488281250 wider 13.19970703125 within noise
+  react vs hotwire-stock [rep2]: react median 22.150146484375 hotwire median 39.100097656250 gap 16.949951171875; wider 38.300048828125; within noise. overlap: react below hotwire-stock min = 20/20; hotwire-stock above react max = 20/20
+  react vs hotwire-actions-stock [rep2]: react median 22.150146484375 hotwire-actions median 43.0000000000 gap 20.849853515625; wider 33.599853515625; within noise. overlap: react below hotwire-actions-stock min = 20/20; hotwire-actions-stock above react max = 20/20
+  react vs hotwire-patched [rep2]: react median 20.750000000000 hotwire median 21.89990234375 gap 1.149902343750; wider 23.399902343750; within noise. overlap: react below hotwire-patched min = 1/20; hotwire-patched above react max = 1/20
+  react vs hotwire-actions-patched [rep2]: react median 20.750000000000 hotwire-actions median 21.3499755859375 gap 0.5999755859375; wider 23.399902343750; within noise. overlap: react below hotwire-actions-patched min = 1/20; hotwire-actions-patched above react max = 0/20
+  react control stock-blocks vs patched-blocks [rep2]: 22.150146484375 vs 20.750000000000 gap 1.400146484375 wider 23.399902343750 within noise
+  react vs hotwire-stock [pooled]: react median 21.4500732421875 hotwire median 39.100097656250 gap 17.6500244140625; wider 38.300048828125; within noise. overlap: react below hotwire-stock min = 40/40; hotwire-stock above react max = 40/40
+  react vs hotwire-actions-stock [pooled]: react median 21.4500732421875 hotwire-actions median 42.5499267578125 gap 21.0998535156250; wider 36.299804687500; within noise. overlap: react below hotwire-actions-stock min = 40/40; hotwire-actions-stock above react max = 40/40
+  react vs hotwire-patched [pooled]: react median 20.4000244140625 hotwire median 21.300048828125 gap 0.9000244140625; wider 24.10009765625; within noise. overlap: react below hotwire-patched min = 1/40; hotwire-patched above react max = 1/40
+  react vs hotwire-actions-patched [pooled]: react median 20.4000244140625 hotwire-actions median 21.4500732421875 gap 1.0500488281250; wider 24.000000000000; within noise. overlap: react below hotwire-actions-patched min = 9/40; hotwire-actions-patched above react max = 0/40
+  react control stock-blocks vs patched-blocks [pooled]: 21.4500732421875 vs 20.4000244140625 gap 1.0500488281250 wider 24.000000000000 within noise
+=== field-edit-s500-cpu1
+  react            stock    rep1: printed median 8.199951171875 p95 10.5 samples 20 failures 0 min 7.0 max 14.599853515625
+  react            stock    rep2: printed median 8.0 p95 12.099853515625 samples 20 failures 0 min 7.099853515625 max 13.800048828125
+  react            patched  rep1: printed median 8.35009765625 p95 15.5 samples 20 failures 0 min 7.39990234375 max 16.60009765625
+  react            patched  rep2: printed median 8.7999267578125 p95 15.699951171875 samples 20 failures 0 min 7.39990234375 max 16.10009765625
+  hotwire          stock    rep1: printed median 13.0501708984375 p95 18.699951171875 samples 20 failures 0 min 11.800048828125 max 21.0
+  hotwire          stock    rep2: printed median 14.7001953125 p95 20.60009765625 samples 20 failures 0 min 11.5 max 28.300048828125
+  hotwire          patched  rep1: printed median 8.7498779296875 p95 13.599853515625 samples 20 failures 0 min 7.699951171875 max 16.199951171875
+  hotwire          patched  rep2: printed median 8.949951171875 p95 16.0 samples 20 failures 0 min 7.900146484375 max 16.699951171875
+  hotwire-actions  stock    rep1: printed median 13.3499755859375 p95 17.800048828125 samples 20 failures 0 min 11.60009765625 max 21.10009765625
+  hotwire-actions  stock    rep2: printed median 13.3499755859375 p95 18.7001953125 samples 20 failures 0 min 11.199951171875 max 19.60009765625
+  hotwire-actions  patched  rep1: printed median 8.64990234375 p95 9.89990234375 samples 20 failures 0 min 7.800048828125 max 14.199951171875
+  hotwire-actions  patched  rep2: printed median 9.35009765625 p95 14.199951171875 samples 20 failures 0 min 8.10009765625 max 16.39990234375
+  hotwire stock vs patched [rep1]: stock median 13.0501708984375 patched median 8.7498779296875 gap 4.3002929687500; stock range 9.199951171875 patched range 8.500000000000 wider 9.199951171875; within noise. overlap toward lower median: patched below stock min 11.800048828125 = 17/20; stock above patched max 16.199951171875 = 3/20
+  hotwire stock vs patched [rep2]: stock median 14.7001953125 patched median 8.949951171875 gap 5.750244140625; stock range 16.800048828125 patched range 8.799804687500 wider 16.800048828125; within noise. overlap toward lower median: patched below stock min 11.5 = 15/20; stock above patched max 16.699951171875 = 5/20
+  hotwire stock vs patched [pooled]: stock median 13.750000000000 patched median 8.8499755859375 gap 4.9000244140625; stock range 16.800048828125 patched range 9.000000000000 wider 16.800048828125; within noise. overlap toward lower median: patched below stock min 11.5 = 32/40; stock above patched max 16.699951171875 = 7/40
+  hotwire-actions stock vs patched [rep1]: stock median 13.3499755859375 patched median 8.649902343750 gap 4.7000732421875; stock range 9.50000000000 patched range 6.399902343750 wider 9.50000000000; within noise. overlap toward lower median: patched below stock min 11.60009765625 = 19/20; stock above patched max 14.199951171875 = 8/20
+  hotwire-actions stock vs patched [rep2]: stock median 13.3499755859375 patched median 9.35009765625 gap 3.9998779296875; stock range 8.400146484375 patched range 8.29980468750 wider 8.400146484375; within noise. overlap toward lower median: patched below stock min 11.199951171875 = 14/20; stock above patched max 16.39990234375 = 3/20
+  hotwire-actions stock vs patched [pooled]: stock median 13.3499755859375 patched median 8.9000244140625 gap 4.4499511718750; stock range 9.900146484375 patched range 8.599853515625 wider 9.900146484375; within noise. overlap toward lower median: patched below stock min 11.199951171875 = 33/40; stock above patched max 16.39990234375 = 7/40
+  react vs hotwire-stock [rep1]: react median 8.199951171875 hotwire median 13.0501708984375 gap 4.8502197265625; wider 9.199951171875; within noise. overlap: react below hotwire-stock min = 19/20; hotwire-stock above react max = 6/20
+  react vs hotwire-actions-stock [rep1]: react median 8.199951171875 hotwire-actions median 13.3499755859375 gap 5.1500244140625; wider 9.50000000000; within noise. overlap: react below hotwire-actions-stock min = 19/20; hotwire-actions-stock above react max = 7/20
+  react vs hotwire-patched [rep1]: react median 8.350097656250 hotwire median 8.7498779296875 gap 0.3997802734375; wider 9.20019531250; within noise. overlap: react below hotwire-patched min = 3/20; hotwire-patched above react max = 0/20
+  react vs hotwire-actions-patched [rep1]: react median 8.350097656250 hotwire-actions median 8.649902343750 gap 0.299804687500; wider 9.20019531250; within noise. overlap: react below hotwire-actions-patched min = 4/20; hotwire-actions-patched above react max = 0/20
+  react control stock-blocks vs patched-blocks [rep1]: 8.199951171875 vs 8.350097656250 gap 0.150146484375 wider 9.20019531250 within noise
+  react vs hotwire-stock [rep2]: react median 8.00000000000 hotwire median 14.7001953125 gap 6.70019531250; wider 16.800048828125; within noise. overlap: react below hotwire-stock min = 18/20; hotwire-stock above react max = 13/20
+  react vs hotwire-actions-stock [rep2]: react median 8.00000000000 hotwire-actions median 13.3499755859375 gap 5.3499755859375; wider 8.400146484375; within noise. overlap: react below hotwire-actions-stock min = 18/20; hotwire-actions-stock above react max = 6/20
+  react vs hotwire-patched [rep2]: react median 8.7999267578125 hotwire median 8.949951171875 gap 0.1500244140625; wider 8.799804687500; within noise. overlap: react below hotwire-patched min = 6/20; hotwire-patched above react max = 1/20
+  react vs hotwire-actions-patched [rep2]: react median 8.7999267578125 hotwire-actions median 9.35009765625 gap 0.5501708984375; wider 8.70019531250; within noise. overlap: react below hotwire-actions-patched min = 6/20; hotwire-actions-patched above react max = 1/20
+  react control stock-blocks vs patched-blocks [rep2]: 8.00000000000 vs 8.7999267578125 gap 0.7999267578125 wider 8.70019531250 within noise
+  react vs hotwire-stock [pooled]: react median 8.1500244140625 hotwire median 13.750000000000 gap 5.5999755859375; wider 16.800048828125; within noise. overlap: react below hotwire-stock min = 37/40; hotwire-stock above react max = 18/40
+  react vs hotwire-actions-stock [pooled]: react median 8.1500244140625 hotwire-actions median 13.3499755859375 gap 5.1999511718750; wider 9.900146484375; within noise. overlap: react below hotwire-actions-stock min = 37/40; hotwire-actions-stock above react max = 13/40
+  react vs hotwire-patched [pooled]: react median 8.4000244140625 hotwire median 8.8499755859375 gap 0.4499511718750; wider 9.20019531250; within noise. overlap: react below hotwire-patched min = 4/40; hotwire-patched above react max = 1/40
+  react vs hotwire-actions-patched [pooled]: react median 8.4000244140625 hotwire-actions median 8.9000244140625 gap 0.5000000000000; wider 9.20019531250; within noise. overlap: react below hotwire-actions-patched min = 9/40; hotwire-actions-patched above react max = 0/40
+  react control stock-blocks vs patched-blocks [pooled]: 8.1500244140625 vs 8.4000244140625 gap 0.2500000000000 wider 9.20019531250 within noise
+=== drag-fanout-s500-cpu4
+  react            stock    rep1: printed median 25.199951171875 p95 33.0 samples 480 failures 0 min 18.800048828125 max 46.300048828125
+  react            stock    rep2: printed median 26.5 p95 40.699951171875 samples 480 failures 0 min 20.0 max 49.5
+  react            patched  rep1: printed median 25.699951171875 p95 44.800048828125 samples 480 failures 0 min 19.0 max 73.89990234375
+  react            patched  rep2: printed median 22.800048828125 p95 35.300048828125 samples 480 failures 0 min 13.900146484375 max 46.800048828125
+  hotwire          stock    rep1: printed median 27.2000732421875 p95 40.400146484375 samples 480 failures 0 min 19.2001953125 max 52.0
+  hotwire          stock    rep2: printed median 26.75 p95 39.900146484375 samples 480 failures 0 min 19.10009765625 max 74.0
+  hotwire          patched  rep1: printed median 24.10009765625 p95 32.300048828125 samples 480 failures 0 min 18.10009765625 max 45.199951171875
+  hotwire          patched  rep2: printed median 24.5 p95 41.300048828125 samples 480 failures 0 min 12.7001953125 max 58.0
+  hotwire-actions  stock    rep1: printed median 26.400146484375 p95 36.60009765625 samples 481 failures 0 min 14.10009765625 max 46.900146484375
+  hotwire-actions  stock    rep2: printed median 26.7000732421875 p95 35.300048828125 samples 480 failures 0 min 18.60009765625 max 55.60009765625
+  hotwire-actions  patched  rep1: printed median 24.800048828125 p95 31.300048828125 samples 480 failures 0 min 18.800048828125 max 43.599853515625
+  hotwire-actions  patched  rep2: printed median 25.800048828125 p95 39.300048828125 samples 481 failures 0 min 10.699951171875 max 48.099853515625
+  hotwire stock vs patched [rep1]: stock median 27.2000732421875 patched median 24.10009765625 gap 3.0999755859375; stock range 32.7998046875 patched range 27.099853515625 wider 32.7998046875; within noise. overlap toward lower median: patched below stock min 19.2001953125 = 6/480; stock above patched max 45.199951171875 = 12/480
+  hotwire stock vs patched [rep2]: stock median 26.7500000000 patched median 24.5 gap 2.2500000000; stock range 54.89990234375 patched range 45.2998046875 wider 54.89990234375; within noise. overlap toward lower median: patched below stock min 19.10009765625 = 4/480; stock above patched max 58.0 = 1/480
+  hotwire stock vs patched [pooled]: stock median 27.0 patched median 24.300048828125 gap 2.699951171875; stock range 54.89990234375 patched range 45.2998046875 wider 54.89990234375; within noise. overlap toward lower median: patched below stock min 19.10009765625 = 7/960; stock above patched max 58.0 = 1/960
+  hotwire-actions stock vs patched [rep1]: stock median 26.400146484375 patched median 24.800048828125 gap 1.600097656250; stock range 32.800048828125 patched range 24.799804687500 wider 32.800048828125; within noise. overlap toward lower median: patched below stock min 14.10009765625 = 0/480; stock above patched max 43.599853515625 = 5/481
+  hotwire-actions stock vs patched [rep2]: stock median 26.7000732421875 patched median 25.800048828125 gap 0.9000244140625; stock range 37.00000000000 patched range 37.399902343750 wider 37.399902343750; within noise. overlap toward lower median: patched below stock min 18.60009765625 = 2/481; stock above patched max 48.099853515625 = 2/480
+  hotwire-actions stock vs patched [pooled]: stock median 26.599853515625 patched median 25.199951171875 gap 1.399902343750; stock range 41.50000000000 patched range 37.399902343750 wider 41.50000000000; within noise. overlap toward lower median: patched below stock min 14.10009765625 = 1/961; stock above patched max 48.099853515625 = 2/961
+  react vs hotwire-stock [rep1]: react median 25.199951171875 hotwire median 27.2000732421875 gap 2.0001220703125; wider 32.7998046875; within noise. overlap: react below hotwire-stock min = 5/480; hotwire-stock above react max = 9/480
+  react vs hotwire-actions-stock [rep1]: react median 25.199951171875 hotwire-actions median 26.400146484375 gap 1.200195312500; wider 32.800048828125; within noise. overlap: react below hotwire-actions-stock min = 0/480; hotwire-actions-stock above react max = 1/481
+  react vs hotwire-patched [rep1]: react median 25.699951171875 hotwire median 24.10009765625 gap 1.599853515625; wider 54.89990234375; within noise. overlap: hotwire-patched below react min = 3/480; react above hotwire-patched max = 22/480
+  react vs hotwire-actions-patched [rep1]: react median 25.699951171875 hotwire-actions median 24.800048828125 gap 0.899902343750; wider 54.89990234375; within noise. overlap: hotwire-actions-patched below react min = 3/480; react above hotwire-actions-patched max = 27/480
+  react control stock-blocks vs patched-blocks [rep1]: 25.199951171875 vs 25.699951171875 gap 0.500000000000 wider 54.89990234375 within noise
+  react vs hotwire-stock [rep2]: react median 26.5 hotwire median 26.7500000000 gap 0.2500000000; wider 54.89990234375; within noise. overlap: react below hotwire-stock min = 0/480; hotwire-stock above react max = 3/480
+  react vs hotwire-actions-stock [rep2]: react median 26.5 hotwire-actions median 26.7000732421875 gap 0.2000732421875; wider 37.00000000000; within noise. overlap: react below hotwire-actions-stock min = 0/480; hotwire-actions-stock above react max = 1/480
+  react vs hotwire-patched [rep2]: react median 22.800048828125 hotwire median 24.5 gap 1.699951171875; wider 45.2998046875; within noise. overlap: react below hotwire-patched min = 0/480; hotwire-patched above react max = 9/480
+  react vs hotwire-actions-patched [rep2]: react median 22.800048828125 hotwire-actions median 25.800048828125 gap 3.000000000000; wider 37.399902343750; within noise. overlap: react below hotwire-actions-patched min = 0/480; hotwire-actions-patched above react max = 3/481
+  react control stock-blocks vs patched-blocks [rep2]: 26.5 vs 22.800048828125 gap 3.699951171875 wider 32.899902343750 within noise
+  react vs hotwire-stock [pooled]: react median 25.7000732421875 hotwire median 27.0 gap 1.2999267578125; wider 54.89990234375; within noise. overlap: react below hotwire-stock min = 5/960; hotwire-stock above react max = 6/960
+  react vs hotwire-actions-stock [pooled]: react median 25.7000732421875 hotwire-actions median 26.599853515625 gap 0.8997802734375; wider 41.50000000000; within noise. overlap: react below hotwire-actions-stock min = 0/960; hotwire-actions-stock above react max = 1/961
+  react vs hotwire-patched [pooled]: react median 24.3499755859375 hotwire median 24.300048828125 gap 0.0499267578125; wider 59.999755859375; within noise. overlap: hotwire-patched below react min = 2/960; react above hotwire-patched max = 5/960
+  react vs hotwire-actions-patched [pooled]: react median 24.3499755859375 hotwire-actions median 25.199951171875 gap 0.8499755859375; wider 59.999755859375; within noise. overlap: react below hotwire-actions-patched min = 0/960; hotwire-actions-patched above react max = 0/961
+  react control stock-blocks vs patched-blocks [pooled]: 25.7000732421875 vs 24.3499755859375 gap 1.3500976562500 wider 59.999755859375 within noise
+=== frames-s500-cpu4-mounted
+  react            stock    rep1: median 17.199999999999818 p95 34.799999999999955 slow 627 completed 20 failures 0
+  react            stock    rep2: median 17.100000000000364 p95 34.59999999999991 slow 410 completed 20 failures 0
+  react            patched  rep1: median 17.199999999999818 p95 34.799999999999955 slow 563 completed 20 failures 0
+  react            patched  rep2: median 17.199999999999818 p95 34.799999999999955 slow 634 completed 20 failures 0
+  hotwire          stock    rep1: median 17.200000000000273 p95 52.5 slow 780 completed 20 failures 0
+  hotwire          stock    rep2: median 17.200000000000273 p95 52.399999999999636 slow 781 completed 20 failures 0
+  hotwire          patched  rep1: median 17.299999999999955 p95 34.80000000000018 slow 645 completed 20 failures 0
+  hotwire          patched  rep2: median 17.200000000000273 p95 35.0 slow 722 completed 20 failures 0
+  hotwire-actions  stock    rep1: median 17.299999999999955 p95 52.299999999999955 slow 780 completed 20 failures 0
+  hotwire-actions  stock    rep2: median 17.200000000000045 p95 52.399999999999864 slow 780 completed 20 failures 0
+  hotwire-actions  patched  rep1: median 17.299999999999955 p95 34.899999999999636 slow 624 completed 20 failures 0
+  hotwire-actions  patched  rep2: median 17.300000000000068 p95 35.0 slow 695 completed 20 failures 0
+  hotwire stock vs patched rep1: p95 52.5 vs 34.80000000000018 (gap 17.69999999999982); slow 780 vs 645 (gap 135); medians 17.200000000000273 vs 17.299999999999955; call: patched lower p95
+  hotwire stock vs patched rep2: p95 52.399999999999636 vs 35.0 (gap 17.399999999999636); slow 781 vs 722 (gap 59); medians 17.200000000000273 vs 17.200000000000273; call: patched lower p95
+  hotwire-actions stock vs patched rep1: p95 52.299999999999955 vs 34.899999999999636 (gap 17.400000000000319); slow 780 vs 624 (gap 156); medians 17.299999999999955 vs 17.299999999999955; call: patched lower p95
+  hotwire-actions stock vs patched rep2: p95 52.399999999999864 vs 35.0 (gap 17.399999999999864); slow 780 vs 695 (gap 85); medians 17.200000000000045 vs 17.300000000000068; call: outside rule bands
+  react vs hotwire-stock rep1: p95 34.799999999999955 vs 52.5 (gap 17.700000000000045); slow 627 vs 780 (gap 153); medians 17.199999999999818 vs 17.200000000000273; call: react lower p95
+  react vs hotwire-actions-stock rep1: p95 34.799999999999955 vs 52.299999999999955 (gap 17.500000000000000); slow 627 vs 780 (gap 153); medians 17.199999999999818 vs 17.299999999999955; call: react lower p95
+  react vs hotwire-patched rep1: p95 34.799999999999955 vs 34.80000000000018 (gap 2.25E-13); slow 563 vs 645 (gap 82); medians 17.199999999999818 vs 17.299999999999955; call: react lower p95
+  react vs hotwire-actions-patched rep1: p95 34.799999999999955 vs 34.899999999999636 (gap 0.099999999999681); slow 563 vs 624 (gap 61); medians 17.199999999999818 vs 17.299999999999955; call: react lower p95
+  react vs hotwire-stock rep2: p95 34.59999999999991 vs 52.399999999999636 (gap 17.799999999999726); slow 410 vs 781 (gap 371); medians 17.100000000000364 vs 17.200000000000273; call: react lower p95
+  react vs hotwire-actions-stock rep2: p95 34.59999999999991 vs 52.399999999999864 (gap 17.799999999999954); slow 410 vs 780 (gap 370); medians 17.100000000000364 vs 17.200000000000045; call: react lower p95
+  react vs hotwire-patched rep2: p95 34.799999999999955 vs 35.0 (gap 0.200000000000045); slow 634 vs 722 (gap 88); medians 17.199999999999818 vs 17.200000000000273; call: react lower p95
+  react vs hotwire-actions-patched rep2: p95 34.799999999999955 vs 35.0 (gap 0.200000000000045); slow 634 vs 695 (gap 61); medians 17.199999999999818 vs 17.300000000000068; call: outside rule bands
+=== frames-s500-cpu4-unmounted
+  react            stock    rep1: median 17.09999999999991 p95 34.100000000000136 slow 163 completed 20 failures 0
+  react            stock    rep2: median 17.09999999999991 p95 34.19999999999982 slow 154 completed 20 failures 0
+  react            patched  rep1: median 17.100000000000023 p95 34.600000000000136 slow 276 completed 20 failures 0
+  react            patched  rep2: median 17.100000000000023 p95 34.5 slow 275 completed 20 failures 0
+  hotwire          stock    rep1: median 17.199999999999818 p95 52.200000000000045 slow 781 completed 20 failures 0
+  hotwire          stock    rep2: median 17.100000000000364 p95 52.09999999999991 slow 780 completed 20 failures 0
+  hotwire          patched  rep1: median 17.0 p95 34.700000000000045 slow 354 completed 20 failures 0
+  hotwire          patched  rep2: median 17.0 p95 34.80000000000018 slow 437 completed 20 failures 0
+  hotwire-actions  stock    rep1: median 17.100000000000136 p95 53.5 slow 780 completed 20 failures 0
+  hotwire-actions  stock    rep2: median 17.09999999999991 p95 52.200000000000045 slow 781 completed 20 failures 0
+  hotwire-actions  patched  rep1: median 17.0 p95 34.5 slow 321 completed 20 failures 0
+  hotwire-actions  patched  rep2: median 17.0 p95 34.90000000000009 slow 531 completed 20 failures 0
+  hotwire stock vs patched rep1: p95 52.200000000000045 vs 34.700000000000045 (gap 17.500000000000000); slow 781 vs 354 (gap 427); medians 17.199999999999818 vs 17.0; call: patched lower p95
+  hotwire stock vs patched rep2: p95 52.09999999999991 vs 34.80000000000018 (gap 17.29999999999973); slow 780 vs 437 (gap 343); medians 17.100000000000364 vs 17.0; call: patched lower p95
+  hotwire-actions stock vs patched rep1: p95 53.5 vs 34.5 (gap 19.0); slow 780 vs 321 (gap 459); medians 17.100000000000136 vs 17.0; call: patched lower p95
+  hotwire-actions stock vs patched rep2: p95 52.200000000000045 vs 34.90000000000009 (gap 17.299999999999955); slow 781 vs 531 (gap 250); medians 17.09999999999991 vs 17.0; call: patched lower p95
+  react vs hotwire-stock rep1: p95 34.100000000000136 vs 52.200000000000045 (gap 18.099999999999909); slow 163 vs 781 (gap 618); medians 17.09999999999991 vs 17.199999999999818; call: react lower p95
+  react vs hotwire-actions-stock rep1: p95 34.100000000000136 vs 53.5 (gap 19.399999999999864); slow 163 vs 780 (gap 617); medians 17.09999999999991 vs 17.100000000000136; call: react lower p95
+  react vs hotwire-patched rep1: p95 34.600000000000136 vs 34.700000000000045 (gap 0.099999999999909); slow 276 vs 354 (gap 78); medians 17.100000000000023 vs 17.0; call: react lower p95
+  react vs hotwire-actions-patched rep1: p95 34.600000000000136 vs 34.5 (gap 0.100000000000136); slow 276 vs 321 (gap 45); medians 17.100000000000023 vs 17.0; call: hotwire-actions lower p95
+  react vs hotwire-stock rep2: p95 34.19999999999982 vs 52.09999999999991 (gap 17.90000000000009); slow 154 vs 780 (gap 626); medians 17.09999999999991 vs 17.100000000000364; call: react lower p95
+  react vs hotwire-actions-stock rep2: p95 34.19999999999982 vs 52.200000000000045 (gap 18.000000000000225); slow 154 vs 781 (gap 627); medians 17.09999999999991 vs 17.09999999999991; call: react lower p95
+  react vs hotwire-patched rep2: p95 34.5 vs 34.80000000000018 (gap 0.30000000000018); slow 275 vs 437 (gap 162); medians 17.100000000000023 vs 17.0; call: react lower p95
+  react vs hotwire-actions-patched rep2: p95 34.5 vs 34.90000000000009 (gap 0.40000000000009); slow 275 vs 531 (gap 256); medians 17.100000000000023 vs 17.0; call: react lower p95

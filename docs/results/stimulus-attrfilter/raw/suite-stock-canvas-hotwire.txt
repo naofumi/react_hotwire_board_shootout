@@ -1,0 +1,40 @@
+# command: bin/scorecard canvas-suite --app=hotwire
+# condition: stock
+# cwd: /workspace/stimulus-attrfilter/wt
+# commit: 5939974b05f84f8bcf2d21fee9aa4d01f8136152
+# vendor stimulus: absent
+# start: 2027-01-02 18:18:07 JST
+# uptime before:  18:18:07 up 18:02,  0 users,  load average: 1.37, 0.96, 0.69
+# nproc: 8
+# ---- stdout ----
+command: bin/scorecard canvas-suite --app=hotwire
+commit: 5939974b05f84f8bcf2d21fee9aa4d01f8136152
+machine: host=grok-bot-vm-414746930 uname=Linux 6.12.115+ x86_64
+worktree: clean
+scenario 1: pass
+scenario 2: pass
+scenario 3: pass
+scenario 4: pass
+scenario 5: pass
+scenario 6: pass
+scenario 7: pass
+scenario 8: pass
+scenario 9: pass
+scenario 10: pass
+scenario 11: pass
+scenario 12a: pass
+scenario 12b: pass
+scenario 13: pass
+scenario 14: pass
+scenario 15: pass
+scenario 16: pass
+playwright_exit: 0
+pass_rule: pass when every assertion attempt status is passed, otherwise fail
+# ---- stderr ----
+# ---- end ----
+# end: 2027-01-02 18:18:31 JST
+# exit code: 0
+# uptime after:  18:18:31 up 18:03,  0 users,  load average: 1.17, 0.94, 0.69
+# notes: none
+# served stimulus during run: url=/assets/stimulus.min-4b1e420e.js sha256=65673dff8b9041eb1d415c9648f261b64e59031f8dab3fb9ed60b820a10058eb attributeFilter_count=0
+# worktree after: 

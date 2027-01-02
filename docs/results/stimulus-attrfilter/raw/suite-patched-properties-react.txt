@@ -1,0 +1,41 @@
+# command: bin/scorecard properties-suite --app=react
+# condition: patched
+# cwd: /workspace/stimulus-attrfilter/wt
+# commit: 5939974b05f84f8bcf2d21fee9aa4d01f8136152
+# vendor stimulus: c8a6a76b061b394736bb12c927c8c19ec51cde2e568e9705d756df352d339209  vendor/javascript/stimulus.min.js
+# start: 2027-01-02 18:21:39 JST
+# uptime before:  18:21:39 up 18:06,  0 users,  load average: 1.12, 1.00, 0.75
+# nproc: 8
+# ---- stdout ----
+command: bin/scorecard properties-suite --app=react
+commit: 5939974b05f84f8bcf2d21fee9aa4d01f8136152
+machine: host=grok-bot-vm-414746930 uname=Linux 6.12.115+ x86_64
+worktree: clean
+node: v22.24.0
+ruby: ruby 3.3.14 (2026-11-19 revision f4c37f481b) [x86_64-linux]
+playwright: Version 1.65.2
+browser: chromium 159.0.8154.6
+scenario 1: pass
+scenario 2: pass
+scenario 3: pass
+scenario 4: pass
+scenario 5: pass
+scenario 6: pass
+scenario 7: pass
+scenario 8: pass
+scenario 9: pass
+scenario 10: pass
+scenario 11: pass
+scenario 12: pass
+scenario 13: pass
+scenario 14: pass
+playwright_exit: 0
+pass_rule: pass when every assertion attempt status is passed, otherwise fail
+# ---- stderr ----
+# ---- end ----
+# end: 2027-01-02 18:21:50 JST
+# exit code: 0
+# uptime after:  18:21:50 up 18:06,  0 users,  load average: 1.10, 1.00, 0.75
+# notes: none
+# served stimulus during run: url=/assets/stimulus.min-9bc97667.js sha256=c40af13a09dd44b59f60b0c44de755ecf68b92fbad9613dc2c934ed78f9ffdd6 attributeFilter_count=1
+# worktree after: 

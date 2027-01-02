@@ -1,0 +1,9 @@
+# command: bin/scorecard properties-latency --app=hotwire-actions --interval=select-all --cpu=1 --runs=20
+# condition: stock
+# cwd: /workspace/stimulus-attrfilter/wt
+# commit: 5939974b05f84f8bcf2d21fee9aa4d01f8136152
+# vendor stimulus: absent
+# start: 2027-01-02 18:25:01 JST
+# uptime before:  18:25:01 up 18:09,  0 users,  load average: 0.43, 0.91, 0.79
+# nproc: 8
+# ---- stdout ----

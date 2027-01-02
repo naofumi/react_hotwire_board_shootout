@@ -1,0 +1,41 @@
+# command: bin/scorecard properties-suite --app=hotwire-actions
+# condition: patched
+# cwd: /workspace/stimulus-attrfilter/wt
+# commit: 5939974b05f84f8bcf2d21fee9aa4d01f8136152
+# vendor stimulus: c8a6a76b061b394736bb12c927c8c19ec51cde2e568e9705d756df352d339209  vendor/javascript/stimulus.min.js
+# start: 2027-01-02 18:20:12 JST
+# uptime before:  18:20:12 up 18:04,  0 users,  load average: 1.51, 1.00, 0.73
+# nproc: 8
+# ---- stdout ----
+command: bin/scorecard properties-suite --app=hotwire-actions
+commit: 5939974b05f84f8bcf2d21fee9aa4d01f8136152
+machine: host=grok-bot-vm-414746930 uname=Linux 6.12.115+ x86_64
+worktree: dirty
+node: not measured
+ruby: not measured
+playwright: not measured
+browser: not measured
+scenario 1: not measured
+scenario 2: not measured
+scenario 3: not measured
+scenario 4: not measured
+scenario 5: not measured
+scenario 6: not measured
+scenario 7: not measured
+scenario 8: not measured
+scenario 9: not measured
+scenario 10: not measured
+scenario 11: not measured
+scenario 12: not measured
+scenario 13: not measured
+scenario 14: not measured
+playwright_exit: not measured
+pass_rule: pass when every assertion attempt status is passed, otherwise fail
+# ---- stderr ----
+# ---- end ----
+# end: 2027-01-02 18:20:22 JST
+# exit code: 0
+# uptime after:  18:20:22 up 18:04,  0 users,  load average: 1.35, 0.99, 0.72
+# notes: none
+# served stimulus during run: url=/assets/stimulus.min-9bc97667.js sha256=c40af13a09dd44b59f60b0c44de755ecf68b92fbad9613dc2c934ed78f9ffdd6 attributeFilter_count=1
+# worktree after: ?? vendor/javascript/stimulus.min.js 

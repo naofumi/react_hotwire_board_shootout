@@ -1,0 +1,111 @@
+# served Stimulus proof per scorecard run (fetched from the scorecard server on 127.0.0.1:3971 during each run)
+# stock:  /assets/stimulus.min-4b1e420e.js sha256 65673dff8b9041eb1d415c9648f261b64e59031f8dab3fb9ed60b820a10058eb, attributeFilter count 0
+# patched: /assets/stimulus.min-9bc97667.js sha256 c40af13a09dd44b59f60b0c44de755ecf68b92fbad9613dc2c934ed78f9ffdd6, attributeFilter count 1
+# gem stimulus.min.js sha256 0acd633353c5a12959e474aad56300cab93554eed5d8033d02de800701ca7d59; patched copy sha256 c8a6a76b061b394736bb12c927c8c19ec51cde2e568e9705d756df352d339209; served copies differ from disk only in the sourceMappingURL line rewritten by Propshaft
+
+start_jst	condition	exit_code	end_jst	served_stimulus_proof
+2027-01-02 18:16:54 JST	stock	0	2027-01-02 18:17:05 JST	url=/assets/stimulus.min-4b1e420e.js sha256=65673dff8b9041eb1d415c9648f261b64e59031f8dab3fb9ed60b820a10058eb attributeFilter_count=0
+2027-01-02 18:17:05 JST	stock	0	2027-01-02 18:17:15 JST	url=/assets/stimulus.min-4b1e420e.js sha256=65673dff8b9041eb1d415c9648f261b64e59031f8dab3fb9ed60b820a10058eb attributeFilter_count=0
+2027-01-02 18:17:15 JST	stock	0	2027-01-02 18:17:26 JST	url=/assets/stimulus.min-4b1e420e.js sha256=65673dff8b9041eb1d415c9648f261b64e59031f8dab3fb9ed60b820a10058eb attributeFilter_count=0
+2027-01-02 18:17:26 JST	stock	0	2027-01-02 18:17:35 JST	url=/assets/stimulus.min-4b1e420e.js sha256=65673dff8b9041eb1d415c9648f261b64e59031f8dab3fb9ed60b820a10058eb attributeFilter_count=0
+2027-01-02 18:17:35 JST	stock	0	2027-01-02 18:17:56 JST	url=/assets/stimulus.min-4b1e420e.js sha256=65673dff8b9041eb1d415c9648f261b64e59031f8dab3fb9ed60b820a10058eb attributeFilter_count=0
+2027-01-02 18:17:56 JST	stock	0	2027-01-02 18:18:07 JST	url=/assets/stimulus.min-4b1e420e.js sha256=65673dff8b9041eb1d415c9648f261b64e59031f8dab3fb9ed60b820a10058eb attributeFilter_count=0
+2027-01-02 18:18:07 JST	stock	0	2027-01-02 18:18:31 JST	url=/assets/stimulus.min-4b1e420e.js sha256=65673dff8b9041eb1d415c9648f261b64e59031f8dab3fb9ed60b820a10058eb attributeFilter_count=0
+2027-01-02 18:19:49 JST	patched	0	2027-01-02 18:20:00 JST	url=/assets/stimulus.min-9bc97667.js sha256=c40af13a09dd44b59f60b0c44de755ecf68b92fbad9613dc2c934ed78f9ffdd6 attributeFilter_count=1
+2027-01-02 18:20:00 JST	patched	0	2027-01-02 18:20:12 JST	url=/assets/stimulus.min-9bc97667.js sha256=c40af13a09dd44b59f60b0c44de755ecf68b92fbad9613dc2c934ed78f9ffdd6 attributeFilter_count=1
+2027-01-02 18:20:12 JST	patched	0	2027-01-02 18:20:22 JST	url=/assets/stimulus.min-9bc97667.js sha256=c40af13a09dd44b59f60b0c44de755ecf68b92fbad9613dc2c934ed78f9ffdd6 attributeFilter_count=1
+2027-01-02 18:20:22 JST	patched	0	2027-01-02 18:20:32 JST	url=/assets/stimulus.min-9bc97667.js sha256=c40af13a09dd44b59f60b0c44de755ecf68b92fbad9613dc2c934ed78f9ffdd6 attributeFilter_count=1
+2027-01-02 18:20:32 JST	patched	0	2027-01-02 18:20:53 JST	url=/assets/stimulus.min-9bc97667.js sha256=c40af13a09dd44b59f60b0c44de755ecf68b92fbad9613dc2c934ed78f9ffdd6 attributeFilter_count=1
+2027-01-02 18:20:53 JST	patched	0	2027-01-02 18:21:03 JST	url=/assets/stimulus.min-9bc97667.js sha256=c40af13a09dd44b59f60b0c44de755ecf68b92fbad9613dc2c934ed78f9ffdd6 attributeFilter_count=1
+2027-01-02 18:21:03 JST	patched	0	2027-01-02 18:21:27 JST	url=/assets/stimulus.min-9bc97667.js sha256=c40af13a09dd44b59f60b0c44de755ecf68b92fbad9613dc2c934ed78f9ffdd6 attributeFilter_count=1
+2027-01-02 18:21:39 JST	patched	0	2027-01-02 18:21:50 JST	url=/assets/stimulus.min-9bc97667.js sha256=c40af13a09dd44b59f60b0c44de755ecf68b92fbad9613dc2c934ed78f9ffdd6 attributeFilter_count=1
+2027-01-02 18:21:50 JST	patched	0	2027-01-02 18:22:02 JST	url=/assets/stimulus.min-9bc97667.js sha256=c40af13a09dd44b59f60b0c44de755ecf68b92fbad9613dc2c934ed78f9ffdd6 attributeFilter_count=1
+2027-01-02 18:22:02 JST	patched	0	2027-01-02 18:22:13 JST	url=/assets/stimulus.min-9bc97667.js sha256=c40af13a09dd44b59f60b0c44de755ecf68b92fbad9613dc2c934ed78f9ffdd6 attributeFilter_count=1
+2027-01-02 18:22:13 JST	patched	0	2027-01-02 18:22:22 JST	url=/assets/stimulus.min-9bc97667.js sha256=c40af13a09dd44b59f60b0c44de755ecf68b92fbad9613dc2c934ed78f9ffdd6 attributeFilter_count=1
+2027-01-02 18:22:22 JST	patched	0	2027-01-02 18:22:43 JST	url=/assets/stimulus.min-9bc97667.js sha256=c40af13a09dd44b59f60b0c44de755ecf68b92fbad9613dc2c934ed78f9ffdd6 attributeFilter_count=1
+2027-01-02 18:22:43 JST	patched	0	2027-01-02 18:22:52 JST	url=/assets/stimulus.min-9bc97667.js sha256=c40af13a09dd44b59f60b0c44de755ecf68b92fbad9613dc2c934ed78f9ffdd6 attributeFilter_count=1
+2027-01-02 18:22:52 JST	patched	0	2027-01-02 18:23:15 JST	url=/assets/stimulus.min-9bc97667.js sha256=c40af13a09dd44b59f60b0c44de755ecf68b92fbad9613dc2c934ed78f9ffdd6 attributeFilter_count=1
+2027-01-02 18:25:23 JST	react-control(stimulus-stock)	0	2027-01-02 18:25:40 JST	url=/assets/stimulus.min-4b1e420e.js sha256=65673dff8b9041eb1d415c9648f261b64e59031f8dab3fb9ed60b820a10058eb attributeFilter_count=0
+2027-01-02 18:25:40 JST	stock	0	2027-01-02 18:25:57 JST	url=/assets/stimulus.min-4b1e420e.js sha256=65673dff8b9041eb1d415c9648f261b64e59031f8dab3fb9ed60b820a10058eb attributeFilter_count=0
+2027-01-02 18:25:57 JST	stock	0	2027-01-02 18:26:15 JST	url=/assets/stimulus.min-4b1e420e.js sha256=65673dff8b9041eb1d415c9648f261b64e59031f8dab3fb9ed60b820a10058eb attributeFilter_count=0
+2027-01-02 18:26:15 JST	react-control(stimulus-patched)	0	2027-01-02 18:26:33 JST	url=/assets/stimulus.min-9bc97667.js sha256=c40af13a09dd44b59f60b0c44de755ecf68b92fbad9613dc2c934ed78f9ffdd6 attributeFilter_count=1
+2027-01-02 18:26:33 JST	patched	0	2027-01-02 18:26:51 JST	url=/assets/stimulus.min-9bc97667.js sha256=c40af13a09dd44b59f60b0c44de755ecf68b92fbad9613dc2c934ed78f9ffdd6 attributeFilter_count=1
+2027-01-02 18:26:51 JST	patched	0	2027-01-02 18:27:08 JST	url=/assets/stimulus.min-9bc97667.js sha256=c40af13a09dd44b59f60b0c44de755ecf68b92fbad9613dc2c934ed78f9ffdd6 attributeFilter_count=1
+2027-01-02 18:27:08 JST	react-control(stimulus-stock)	0	2027-01-02 18:27:25 JST	url=/assets/stimulus.min-4b1e420e.js sha256=65673dff8b9041eb1d415c9648f261b64e59031f8dab3fb9ed60b820a10058eb attributeFilter_count=0
+2027-01-02 18:27:25 JST	stock	0	2027-01-02 18:27:43 JST	url=/assets/stimulus.min-4b1e420e.js sha256=65673dff8b9041eb1d415c9648f261b64e59031f8dab3fb9ed60b820a10058eb attributeFilter_count=0
+2027-01-02 18:27:43 JST	stock	0	2027-01-02 18:28:00 JST	url=/assets/stimulus.min-4b1e420e.js sha256=65673dff8b9041eb1d415c9648f261b64e59031f8dab3fb9ed60b820a10058eb attributeFilter_count=0
+2027-01-02 18:28:00 JST	react-control(stimulus-patched)	0	2027-01-02 18:28:18 JST	url=/assets/stimulus.min-9bc97667.js sha256=c40af13a09dd44b59f60b0c44de755ecf68b92fbad9613dc2c934ed78f9ffdd6 attributeFilter_count=1
+2027-01-02 18:28:18 JST	patched	0	2027-01-02 18:28:35 JST	url=/assets/stimulus.min-9bc97667.js sha256=c40af13a09dd44b59f60b0c44de755ecf68b92fbad9613dc2c934ed78f9ffdd6 attributeFilter_count=1
+2027-01-02 18:28:35 JST	patched	0	2027-01-02 18:28:53 JST	url=/assets/stimulus.min-9bc97667.js sha256=c40af13a09dd44b59f60b0c44de755ecf68b92fbad9613dc2c934ed78f9ffdd6 attributeFilter_count=1
+2027-01-02 18:28:53 JST	react-control(stimulus-stock)	0	2027-01-02 18:29:14 JST	url=/assets/stimulus.min-4b1e420e.js sha256=65673dff8b9041eb1d415c9648f261b64e59031f8dab3fb9ed60b820a10058eb attributeFilter_count=0
+2027-01-02 18:29:14 JST	stock	0	2027-01-02 18:29:36 JST	url=/assets/stimulus.min-4b1e420e.js sha256=65673dff8b9041eb1d415c9648f261b64e59031f8dab3fb9ed60b820a10058eb attributeFilter_count=0
+2027-01-02 18:29:36 JST	stock	0	2027-01-02 18:29:58 JST	url=/assets/stimulus.min-4b1e420e.js sha256=65673dff8b9041eb1d415c9648f261b64e59031f8dab3fb9ed60b820a10058eb attributeFilter_count=0
+2027-01-02 18:29:58 JST	react-control(stimulus-patched)	0	2027-01-02 18:30:19 JST	url=/assets/stimulus.min-9bc97667.js sha256=c40af13a09dd44b59f60b0c44de755ecf68b92fbad9613dc2c934ed78f9ffdd6 attributeFilter_count=1
+2027-01-02 18:30:19 JST	patched	0	2027-01-02 18:30:40 JST	url=/assets/stimulus.min-9bc97667.js sha256=c40af13a09dd44b59f60b0c44de755ecf68b92fbad9613dc2c934ed78f9ffdd6 attributeFilter_count=1
+2027-01-02 18:30:55 JST	patched	0	2027-01-02 18:31:16 JST	url=/assets/stimulus.min-9bc97667.js sha256=c40af13a09dd44b59f60b0c44de755ecf68b92fbad9613dc2c934ed78f9ffdd6 attributeFilter_count=1
+2027-01-02 18:31:16 JST	react-control(stimulus-stock)	0	2027-01-02 18:31:37 JST	url=/assets/stimulus.min-4b1e420e.js sha256=65673dff8b9041eb1d415c9648f261b64e59031f8dab3fb9ed60b820a10058eb attributeFilter_count=0
+2027-01-02 18:31:37 JST	stock	0	2027-01-02 18:32:00 JST	url=/assets/stimulus.min-4b1e420e.js sha256=65673dff8b9041eb1d415c9648f261b64e59031f8dab3fb9ed60b820a10058eb attributeFilter_count=0
+2027-01-02 18:32:15 JST	stock	0	2027-01-02 18:32:37 JST	url=/assets/stimulus.min-4b1e420e.js sha256=65673dff8b9041eb1d415c9648f261b64e59031f8dab3fb9ed60b820a10058eb attributeFilter_count=0
+2027-01-02 18:32:52 JST	react-control(stimulus-patched)	0	2027-01-02 18:33:14 JST	url=/assets/stimulus.min-9bc97667.js sha256=c40af13a09dd44b59f60b0c44de755ecf68b92fbad9613dc2c934ed78f9ffdd6 attributeFilter_count=1
+2027-01-02 18:33:14 JST	patched	0	2027-01-02 18:33:36 JST	url=/assets/stimulus.min-9bc97667.js sha256=c40af13a09dd44b59f60b0c44de755ecf68b92fbad9613dc2c934ed78f9ffdd6 attributeFilter_count=1
+2027-01-02 18:33:36 JST	patched	0	2027-01-02 18:33:57 JST	url=/assets/stimulus.min-9bc97667.js sha256=c40af13a09dd44b59f60b0c44de755ecf68b92fbad9613dc2c934ed78f9ffdd6 attributeFilter_count=1
+2027-01-02 18:33:57 JST	react-control(stimulus-stock)	0	2027-01-02 18:34:16 JST	url=/assets/stimulus.min-4b1e420e.js sha256=65673dff8b9041eb1d415c9648f261b64e59031f8dab3fb9ed60b820a10058eb attributeFilter_count=0
+2027-01-02 18:34:16 JST	stock	0	2027-01-02 18:34:35 JST	url=/assets/stimulus.min-4b1e420e.js sha256=65673dff8b9041eb1d415c9648f261b64e59031f8dab3fb9ed60b820a10058eb attributeFilter_count=0
+2027-01-02 18:34:35 JST	stock	0	2027-01-02 18:34:54 JST	url=/assets/stimulus.min-4b1e420e.js sha256=65673dff8b9041eb1d415c9648f261b64e59031f8dab3fb9ed60b820a10058eb attributeFilter_count=0
+2027-01-02 18:34:54 JST	react-control(stimulus-patched)	0	2027-01-02 18:35:13 JST	url=/assets/stimulus.min-9bc97667.js sha256=c40af13a09dd44b59f60b0c44de755ecf68b92fbad9613dc2c934ed78f9ffdd6 attributeFilter_count=1
+2027-01-02 18:35:13 JST	patched	0	2027-01-02 18:35:32 JST	url=/assets/stimulus.min-9bc97667.js sha256=c40af13a09dd44b59f60b0c44de755ecf68b92fbad9613dc2c934ed78f9ffdd6 attributeFilter_count=1
+2027-01-02 18:35:32 JST	patched	0	2027-01-02 18:35:50 JST	url=/assets/stimulus.min-9bc97667.js sha256=c40af13a09dd44b59f60b0c44de755ecf68b92fbad9613dc2c934ed78f9ffdd6 attributeFilter_count=1
+2027-01-02 18:35:50 JST	react-control(stimulus-stock)	0	2027-01-02 18:36:09 JST	url=/assets/stimulus.min-4b1e420e.js sha256=65673dff8b9041eb1d415c9648f261b64e59031f8dab3fb9ed60b820a10058eb attributeFilter_count=0
+2027-01-02 18:36:09 JST	stock	0	2027-01-02 18:36:28 JST	url=/assets/stimulus.min-4b1e420e.js sha256=65673dff8b9041eb1d415c9648f261b64e59031f8dab3fb9ed60b820a10058eb attributeFilter_count=0
+2027-01-02 18:36:28 JST	stock	0	2027-01-02 18:36:48 JST	url=/assets/stimulus.min-4b1e420e.js sha256=65673dff8b9041eb1d415c9648f261b64e59031f8dab3fb9ed60b820a10058eb attributeFilter_count=0
+2027-01-02 18:36:48 JST	react-control(stimulus-patched)	0	2027-01-02 18:37:07 JST	url=/assets/stimulus.min-9bc97667.js sha256=c40af13a09dd44b59f60b0c44de755ecf68b92fbad9613dc2c934ed78f9ffdd6 attributeFilter_count=1
+2027-01-02 18:37:07 JST	patched	0	2027-01-02 18:37:26 JST	url=/assets/stimulus.min-9bc97667.js sha256=c40af13a09dd44b59f60b0c44de755ecf68b92fbad9613dc2c934ed78f9ffdd6 attributeFilter_count=1
+2027-01-02 18:37:26 JST	patched	0	2027-01-02 18:37:45 JST	url=/assets/stimulus.min-9bc97667.js sha256=c40af13a09dd44b59f60b0c44de755ecf68b92fbad9613dc2c934ed78f9ffdd6 attributeFilter_count=1
+2027-01-02 18:37:45 JST	react-control(stimulus-stock)	0	2027-01-02 18:38:37 JST	url=/assets/stimulus.min-4b1e420e.js sha256=65673dff8b9041eb1d415c9648f261b64e59031f8dab3fb9ed60b820a10058eb attributeFilter_count=0
+2027-01-02 18:38:37 JST	stock	0	2027-01-02 18:39:40 JST	url=/assets/stimulus.min-4b1e420e.js sha256=65673dff8b9041eb1d415c9648f261b64e59031f8dab3fb9ed60b820a10058eb attributeFilter_count=0
+2027-01-02 18:39:40 JST	stock	0	2027-01-02 18:40:43 JST	url=/assets/stimulus.min-4b1e420e.js sha256=65673dff8b9041eb1d415c9648f261b64e59031f8dab3fb9ed60b820a10058eb attributeFilter_count=0
+2027-01-02 18:40:43 JST	react-control(stimulus-patched)	0	2027-01-02 18:41:37 JST	url=/assets/stimulus.min-9bc97667.js sha256=c40af13a09dd44b59f60b0c44de755ecf68b92fbad9613dc2c934ed78f9ffdd6 attributeFilter_count=1
+2027-01-02 18:41:52 JST	patched	0	2027-01-02 18:42:44 JST	url=/assets/stimulus.min-9bc97667.js sha256=c40af13a09dd44b59f60b0c44de755ecf68b92fbad9613dc2c934ed78f9ffdd6 attributeFilter_count=1
+2027-01-02 18:42:59 JST	patched	0	2027-01-02 18:43:51 JST	url=/assets/stimulus.min-9bc97667.js sha256=c40af13a09dd44b59f60b0c44de755ecf68b92fbad9613dc2c934ed78f9ffdd6 attributeFilter_count=1
+2027-01-02 18:43:51 JST	react-control(stimulus-stock)	0	2027-01-02 18:44:45 JST	url=/assets/stimulus.min-4b1e420e.js sha256=65673dff8b9041eb1d415c9648f261b64e59031f8dab3fb9ed60b820a10058eb attributeFilter_count=0
+2027-01-02 18:44:45 JST	stock	0	2027-01-02 18:45:48 JST	url=/assets/stimulus.min-4b1e420e.js sha256=65673dff8b9041eb1d415c9648f261b64e59031f8dab3fb9ed60b820a10058eb attributeFilter_count=0
+2027-01-02 18:46:03 JST	stock	0	2027-01-02 18:47:05 JST	url=/assets/stimulus.min-4b1e420e.js sha256=65673dff8b9041eb1d415c9648f261b64e59031f8dab3fb9ed60b820a10058eb attributeFilter_count=0
+2027-01-02 18:47:20 JST	react-control(stimulus-patched)	0	2027-01-02 18:48:10 JST	url=/assets/stimulus.min-9bc97667.js sha256=c40af13a09dd44b59f60b0c44de755ecf68b92fbad9613dc2c934ed78f9ffdd6 attributeFilter_count=1
+2027-01-02 18:48:25 JST	patched	0	2027-01-02 18:49:19 JST	url=/assets/stimulus.min-9bc97667.js sha256=c40af13a09dd44b59f60b0c44de755ecf68b92fbad9613dc2c934ed78f9ffdd6 attributeFilter_count=1
+2027-01-02 18:49:49 JST	patched	0	2027-01-02 18:50:42 JST	url=/assets/stimulus.min-9bc97667.js sha256=c40af13a09dd44b59f60b0c44de755ecf68b92fbad9613dc2c934ed78f9ffdd6 attributeFilter_count=1
+2027-01-02 18:50:42 JST	react-control(stimulus-stock)	0	2027-01-02 18:51:49 JST	url=/assets/stimulus.min-4b1e420e.js sha256=65673dff8b9041eb1d415c9648f261b64e59031f8dab3fb9ed60b820a10058eb attributeFilter_count=0
+2027-01-02 18:52:04 JST	stock	0	2027-01-02 18:53:27 JST	url=/assets/stimulus.min-4b1e420e.js sha256=65673dff8b9041eb1d415c9648f261b64e59031f8dab3fb9ed60b820a10058eb attributeFilter_count=0
+2027-01-02 18:53:27 JST	stock	0	2027-01-02 18:54:50 JST	url=/assets/stimulus.min-4b1e420e.js sha256=65673dff8b9041eb1d415c9648f261b64e59031f8dab3fb9ed60b820a10058eb attributeFilter_count=0
+2027-01-02 18:56:35 JST	react-control(stimulus-patched)	0	2027-01-02 18:57:41 JST	url=/assets/stimulus.min-9bc97667.js sha256=c40af13a09dd44b59f60b0c44de755ecf68b92fbad9613dc2c934ed78f9ffdd6 attributeFilter_count=1
+2027-01-02 18:57:41 JST	patched	0	2027-01-02 18:58:46 JST	url=/assets/stimulus.min-9bc97667.js sha256=c40af13a09dd44b59f60b0c44de755ecf68b92fbad9613dc2c934ed78f9ffdd6 attributeFilter_count=1
+2027-01-02 18:58:46 JST	patched	0	2027-01-02 18:59:51 JST	url=/assets/stimulus.min-9bc97667.js sha256=c40af13a09dd44b59f60b0c44de755ecf68b92fbad9613dc2c934ed78f9ffdd6 attributeFilter_count=1
+2027-01-02 18:59:51 JST	react-control(stimulus-stock)	0	2027-01-02 19:00:55 JST	url=/assets/stimulus.min-4b1e420e.js sha256=65673dff8b9041eb1d415c9648f261b64e59031f8dab3fb9ed60b820a10058eb attributeFilter_count=0
+2027-01-02 19:00:55 JST	stock	0	2027-01-02 19:02:17 JST	url=/assets/stimulus.min-4b1e420e.js sha256=65673dff8b9041eb1d415c9648f261b64e59031f8dab3fb9ed60b820a10058eb attributeFilter_count=0
+2027-01-02 19:02:17 JST	stock	0	2027-01-02 19:03:41 JST	url=/assets/stimulus.min-4b1e420e.js sha256=65673dff8b9041eb1d415c9648f261b64e59031f8dab3fb9ed60b820a10058eb attributeFilter_count=0
+2027-01-02 19:03:41 JST	react-control(stimulus-patched)	0	2027-01-02 19:04:49 JST	url=/assets/stimulus.min-9bc97667.js sha256=c40af13a09dd44b59f60b0c44de755ecf68b92fbad9613dc2c934ed78f9ffdd6 attributeFilter_count=1
+2027-01-02 19:05:04 JST	patched	0	2027-01-02 19:06:12 JST	url=/assets/stimulus.min-9bc97667.js sha256=c40af13a09dd44b59f60b0c44de755ecf68b92fbad9613dc2c934ed78f9ffdd6 attributeFilter_count=1
+2027-01-02 19:06:42 JST	patched	0	2027-01-02 19:07:48 JST	url=/assets/stimulus.min-9bc97667.js sha256=c40af13a09dd44b59f60b0c44de755ecf68b92fbad9613dc2c934ed78f9ffdd6 attributeFilter_count=1
+2027-01-02 19:07:48 JST	react-control(stimulus-stock)	0	2027-01-02 19:08:48 JST	url=/assets/stimulus.min-4b1e420e.js sha256=65673dff8b9041eb1d415c9648f261b64e59031f8dab3fb9ed60b820a10058eb attributeFilter_count=0
+2027-01-02 19:09:03 JST	stock	0	2027-01-02 19:10:23 JST	url=/assets/stimulus.min-4b1e420e.js sha256=65673dff8b9041eb1d415c9648f261b64e59031f8dab3fb9ed60b820a10058eb attributeFilter_count=0
+2027-01-02 19:10:23 JST	stock	0	2027-01-02 19:11:46 JST	url=/assets/stimulus.min-4b1e420e.js sha256=65673dff8b9041eb1d415c9648f261b64e59031f8dab3fb9ed60b820a10058eb attributeFilter_count=0
+2027-01-02 19:12:01 JST	react-control(stimulus-patched)	0	2027-01-02 19:13:04 JST	url=/assets/stimulus.min-9bc97667.js sha256=c40af13a09dd44b59f60b0c44de755ecf68b92fbad9613dc2c934ed78f9ffdd6 attributeFilter_count=1
+2027-01-02 19:13:04 JST	patched	0	2027-01-02 19:14:08 JST	url=/assets/stimulus.min-9bc97667.js sha256=c40af13a09dd44b59f60b0c44de755ecf68b92fbad9613dc2c934ed78f9ffdd6 attributeFilter_count=1
+2027-01-02 19:14:08 JST	patched	0	2027-01-02 19:15:10 JST	url=/assets/stimulus.min-9bc97667.js sha256=c40af13a09dd44b59f60b0c44de755ecf68b92fbad9613dc2c934ed78f9ffdd6 attributeFilter_count=1
+2027-01-02 19:15:10 JST	react-control(stimulus-stock)	0	2027-01-02 19:16:10 JST	url=/assets/stimulus.min-4b1e420e.js sha256=65673dff8b9041eb1d415c9648f261b64e59031f8dab3fb9ed60b820a10058eb attributeFilter_count=0
+2027-01-02 19:16:10 JST	stock	0	2027-01-02 19:17:30 JST	url=/assets/stimulus.min-4b1e420e.js sha256=65673dff8b9041eb1d415c9648f261b64e59031f8dab3fb9ed60b820a10058eb attributeFilter_count=0
+2027-01-02 19:17:30 JST	stock	0	2027-01-02 19:18:51 JST	url=/assets/stimulus.min-4b1e420e.js sha256=65673dff8b9041eb1d415c9648f261b64e59031f8dab3fb9ed60b820a10058eb attributeFilter_count=0
+2027-01-02 19:19:06 JST	react-control(stimulus-patched)	0	2027-01-02 19:20:08 JST	url=/assets/stimulus.min-9bc97667.js sha256=c40af13a09dd44b59f60b0c44de755ecf68b92fbad9613dc2c934ed78f9ffdd6 attributeFilter_count=1
+2027-01-02 19:20:08 JST	patched	0	2027-01-02 19:21:13 JST	url=/assets/stimulus.min-9bc97667.js sha256=c40af13a09dd44b59f60b0c44de755ecf68b92fbad9613dc2c934ed78f9ffdd6 attributeFilter_count=1
+2027-01-02 19:21:28 JST	patched	0	2027-01-02 19:22:36 JST	url=/assets/stimulus.min-9bc97667.js sha256=c40af13a09dd44b59f60b0c44de755ecf68b92fbad9613dc2c934ed78f9ffdd6 attributeFilter_count=1
+2027-01-02 19:23:50 JST	stock	1	2027-01-02 19:23:50 JST	see diagnostics/served-stock.txt
+2027-01-02 19:23:53 JST	patched	1	2027-01-02 19:23:53 JST	see diagnostics/served-patched.txt
+2027-01-02 19:23:55 JST	stock	1	2027-01-02 19:23:55 JST	see diagnostics/served-stock.txt
+2027-01-02 19:23:56 JST	patched	1	2027-01-02 19:23:56 JST	see diagnostics/served-patched.txt
+2027-01-02 19:23:59 JST	stock	0	2027-01-02 19:25:11 JST	see diagnostics/served-stock.txt
+2027-01-02 19:25:12 JST	patched	0	2027-01-02 19:26:07 JST	see diagnostics/served-patched.txt
+
+# diagnostic server proofs
+stock hotwire/properties/2 url=/assets/stimulus.min-4b1e420e.js sha256=65673dff8b9041eb1d415c9648f261b64e59031f8dab3fb9ed60b820a10058eb attributeFilter_count=0
+stock hotwire_actions/properties/2 url=/assets/stimulus.min-4b1e420e.js sha256=65673dff8b9041eb1d415c9648f261b64e59031f8dab3fb9ed60b820a10058eb attributeFilter_count=0
+patched hotwire/properties/2 url=/assets/stimulus.min-9bc97667.js sha256=c40af13a09dd44b59f60b0c44de755ecf68b92fbad9613dc2c934ed78f9ffdd6 attributeFilter_count=1
+patched hotwire_actions/properties/2 url=/assets/stimulus.min-9bc97667.js sha256=c40af13a09dd44b59f60b0c44de755ecf68b92fbad9613dc2c934ed78f9ffdd6 attributeFilter_count=1

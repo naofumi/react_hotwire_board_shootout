@@ -1,0 +1,15 @@
+host: grok-bot-vm-414746930
+PRETTY_NAME="Debian GNU/Linux 13 (trixie)"
+Linux 6.12.115+ x86_64
+CPU(s):                                  8
+Model name:                              Intel(R) Xeon(R) Processor
+Mem:            15Gi       2.8Gi       8.6Gi        29Mi       4.6Gi        12Gi
+container-other
+v22.24.0
+rbenv: ruby: command not found
+
+The `ruby' command exists in these Ruby versions:
+  3.3.14
+
+Version 1.65.2
+Version 1.65.2

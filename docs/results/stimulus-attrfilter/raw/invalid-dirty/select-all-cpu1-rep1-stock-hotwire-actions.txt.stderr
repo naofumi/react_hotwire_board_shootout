@@ -1,0 +1,6 @@
+#<Thread:0x00007fe1c778f158 /home/box/.rbenv/versions/3.3.14/lib/ruby/3.3.0/open3.rb:664 run> terminated with exception (report_on_exception is true):
+/home/box/.rbenv/versions/3.3.14/lib/ruby/3.3.0/open3.rb:664:in `read': stream closed in another thread (IOError)
+	from /home/box/.rbenv/versions/3.3.14/lib/ruby/3.3.0/open3.rb:664:in `block (2 levels) in capture3'
+#<Thread:0x00007fe1c778d9c0 /home/box/.rbenv/versions/3.3.14/lib/ruby/3.3.0/open3.rb:665 run> terminated with exception (report_on_exception is true):
+/home/box/.rbenv/versions/3.3.14/lib/ruby/3.3.0/open3.rb:665:in `read': stream closed in another thread (IOError)
+	from /home/box/.rbenv/versions/3.3.14/lib/ruby/3.3.0/open3.rb:665:in `block (2 levels) in capture3'

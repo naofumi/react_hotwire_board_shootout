@@ -1,0 +1,1958 @@
+[
+  {
+    "condition": "stock",
+    "rep": 1,
+    "app": "react",
+    "mode": "mounted",
+    "panelPresent": true,
+    "stimUrl": [],
+    "stimulusObservers": 0,
+    "stimulusRecords": 0,
+    "stimulusCallbacks": 0,
+    "observers": [
+      {
+        "creator": "playwright",
+        "target": "#document",
+        "opts": {
+          "childList": true
+        },
+        "records": 0,
+        "callbacks": 0,
+        "attrs": {},
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at InjectedScript._setupGlobalListenersRemovalDetection (<anonymous>:8222:5) |     at new InjectedScript (<anonymous>:7143:10)"
+      }
+    ]
+  },
+  {
+    "condition": "stock",
+    "rep": 1,
+    "app": "react",
+    "mode": "unmounted",
+    "panelPresent": false,
+    "stimUrl": [],
+    "stimulusObservers": 0,
+    "stimulusRecords": 0,
+    "stimulusCallbacks": 0,
+    "observers": [
+      {
+        "creator": "playwright",
+        "target": "#document",
+        "opts": {
+          "childList": true
+        },
+        "records": 0,
+        "callbacks": 0,
+        "attrs": {},
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at InjectedScript._setupGlobalListenersRemovalDetection (<anonymous>:8222:5) |     at new InjectedScript (<anonymous>:7143:10)"
+      }
+    ]
+  },
+  {
+    "condition": "stock",
+    "rep": 1,
+    "app": "hotwire",
+    "mode": "mounted",
+    "panelPresent": true,
+    "stimUrl": [
+      "http://127.0.0.1:3971/assets/stimulus.min-4b1e420e.js"
+    ],
+    "stimulusObservers": 7,
+    "stimulusRecords": 561015,
+    "stimulusCallbacks": 195,
+    "observers": [
+      {
+        "creator": "stimulus",
+        "target": "HTML",
+        "opts": {
+          "attributes": true,
+          "childList": true,
+          "subtree": true
+        },
+        "records": 186459,
+        "callbacks": 39,
+        "attrs": {
+          "data-testid": 19500,
+          "data-shape-id": 19500,
+          "data-shape-type": 19500,
+          "opacity": 19500,
+          "data-selected": 19500,
+          "x": 12987,
+          "y": 12987,
+          "width": 6513,
+          "height": 6513,
+          "rx": 13026,
+          "ry": 13026,
+          "transform": 9750,
+          "cx": 6513,
+          "cy": 6513,
+          "hidden": 429,
+          "disabled": 585,
+          "aria-pressed": 117
+        },
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at new f (http://127.0.0.1:3971/assets/stimulus.min-4b1e420e.js:4:5595) |     at new b (http://127.0.0.1:3971/assets/stimulus.min-4b1e420e.js:4:7744)"
+      },
+      {
+        "creator": "stimulus",
+        "target": "DIV[properties-root]",
+        "opts": {
+          "attributes": true,
+          "attributeOldValue": true
+        },
+        "records": 0,
+        "callbacks": 0,
+        "attrs": {},
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at new k (http://127.0.0.1:3971/assets/stimulus.min-4b1e420e.js:4:11427) |     at new C (http://127.0.0.1:3971/assets/stimulus.min-4b1e420e.js:4:18821)"
+      },
+      {
+        "creator": "stimulus",
+        "target": "DIV[properties-root]",
+        "opts": {
+          "attributes": true,
+          "childList": true,
+          "subtree": true
+        },
+        "records": 186459,
+        "callbacks": 39,
+        "attrs": {
+          "data-testid": 19500,
+          "data-shape-id": 19500,
+          "data-shape-type": 19500,
+          "opacity": 19500,
+          "data-selected": 19500,
+          "x": 12987,
+          "y": 12987,
+          "width": 6513,
+          "height": 6513,
+          "rx": 13026,
+          "ry": 13026,
+          "transform": 9750,
+          "cx": 6513,
+          "cy": 6513,
+          "hidden": 429,
+          "disabled": 585,
+          "aria-pressed": 117
+        },
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at new f (http://127.0.0.1:3971/assets/stimulus.min-4b1e420e.js:4:5595) |     at new b (http://127.0.0.1:3971/assets/stimulus.min-4b1e420e.js:4:7744)"
+      },
+      {
+        "creator": "stimulus",
+        "target": "DIV[properties-root]",
+        "opts": {
+          "attributes": true,
+          "childList": true,
+          "subtree": true
+        },
+        "records": 186459,
+        "callbacks": 39,
+        "attrs": {
+          "data-testid": 19500,
+          "data-shape-id": 19500,
+          "data-shape-type": 19500,
+          "opacity": 19500,
+          "data-selected": 19500,
+          "x": 12987,
+          "y": 12987,
+          "width": 6513,
+          "height": 6513,
+          "rx": 13026,
+          "ry": 13026,
+          "transform": 9750,
+          "cx": 6513,
+          "cy": 6513,
+          "hidden": 429,
+          "disabled": 585,
+          "aria-pressed": 117
+        },
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at new f (http://127.0.0.1:3971/assets/stimulus.min-4b1e420e.js:4:5595) |     at new b (http://127.0.0.1:3971/assets/stimulus.min-4b1e420e.js:4:7744)"
+      },
+      {
+        "creator": "stimulus",
+        "target": "ASIDE[properties-panel]",
+        "opts": {
+          "attributes": true,
+          "attributeOldValue": true
+        },
+        "records": 0,
+        "callbacks": 0,
+        "attrs": {},
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at new k (http://127.0.0.1:3971/assets/stimulus.min-4b1e420e.js:4:11427) |     at new C (http://127.0.0.1:3971/assets/stimulus.min-4b1e420e.js:4:18821)"
+      },
+      {
+        "creator": "stimulus",
+        "target": "ASIDE[properties-panel]",
+        "opts": {
+          "attributes": true,
+          "childList": true,
+          "subtree": true
+        },
+        "records": 819,
+        "callbacks": 39,
+        "attrs": {
+          "disabled": 585,
+          "hidden": 117,
+          "aria-pressed": 117
+        },
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at new f (http://127.0.0.1:3971/assets/stimulus.min-4b1e420e.js:4:5595) |     at new b (http://127.0.0.1:3971/assets/stimulus.min-4b1e420e.js:4:7744)"
+      },
+      {
+        "creator": "stimulus",
+        "target": "ASIDE[properties-panel]",
+        "opts": {
+          "attributes": true,
+          "childList": true,
+          "subtree": true
+        },
+        "records": 819,
+        "callbacks": 39,
+        "attrs": {
+          "disabled": 585,
+          "hidden": 117,
+          "aria-pressed": 117
+        },
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at new f (http://127.0.0.1:3971/assets/stimulus.min-4b1e420e.js:4:5595) |     at new b (http://127.0.0.1:3971/assets/stimulus.min-4b1e420e.js:4:7744)"
+      },
+      {
+        "creator": "playwright",
+        "target": "#document",
+        "opts": {
+          "childList": true
+        },
+        "records": 0,
+        "callbacks": 0,
+        "attrs": {},
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at InjectedScript._setupGlobalListenersRemovalDetection (<anonymous>:8222:5) |     at new InjectedScript (<anonymous>:7143:10)"
+      }
+    ]
+  },
+  {
+    "condition": "stock",
+    "rep": 1,
+    "app": "hotwire",
+    "mode": "unmounted",
+    "panelPresent": false,
+    "stimUrl": [
+      "http://127.0.0.1:3971/assets/stimulus.min-4b1e420e.js"
+    ],
+    "stimulusObservers": 4,
+    "stimulusRecords": 556920,
+    "stimulusCallbacks": 117,
+    "observers": [
+      {
+        "creator": "stimulus",
+        "target": "HTML",
+        "opts": {
+          "attributes": true,
+          "childList": true,
+          "subtree": true
+        },
+        "records": 185640,
+        "callbacks": 39,
+        "attrs": {
+          "data-testid": 19500,
+          "data-shape-id": 19500,
+          "data-shape-type": 19500,
+          "opacity": 19500,
+          "data-selected": 19500,
+          "x": 12987,
+          "y": 12987,
+          "width": 6513,
+          "height": 6513,
+          "rx": 13026,
+          "ry": 13026,
+          "transform": 9750,
+          "cx": 6513,
+          "cy": 6513,
+          "hidden": 312
+        },
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at new f (http://127.0.0.1:3971/assets/stimulus.min-4b1e420e.js:4:5595) |     at new b (http://127.0.0.1:3971/assets/stimulus.min-4b1e420e.js:4:7744)"
+      },
+      {
+        "creator": "stimulus",
+        "target": "DIV[properties-root]",
+        "opts": {
+          "attributes": true,
+          "attributeOldValue": true
+        },
+        "records": 0,
+        "callbacks": 0,
+        "attrs": {},
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at new k (http://127.0.0.1:3971/assets/stimulus.min-4b1e420e.js:4:11427) |     at new C (http://127.0.0.1:3971/assets/stimulus.min-4b1e420e.js:4:18821)"
+      },
+      {
+        "creator": "stimulus",
+        "target": "DIV[properties-root]",
+        "opts": {
+          "attributes": true,
+          "childList": true,
+          "subtree": true
+        },
+        "records": 185640,
+        "callbacks": 39,
+        "attrs": {
+          "data-testid": 19500,
+          "data-shape-id": 19500,
+          "data-shape-type": 19500,
+          "opacity": 19500,
+          "data-selected": 19500,
+          "x": 12987,
+          "y": 12987,
+          "width": 6513,
+          "height": 6513,
+          "rx": 13026,
+          "ry": 13026,
+          "transform": 9750,
+          "cx": 6513,
+          "cy": 6513,
+          "hidden": 312
+        },
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at new f (http://127.0.0.1:3971/assets/stimulus.min-4b1e420e.js:4:5595) |     at new b (http://127.0.0.1:3971/assets/stimulus.min-4b1e420e.js:4:7744)"
+      },
+      {
+        "creator": "stimulus",
+        "target": "DIV[properties-root]",
+        "opts": {
+          "attributes": true,
+          "childList": true,
+          "subtree": true
+        },
+        "records": 185640,
+        "callbacks": 39,
+        "attrs": {
+          "data-testid": 19500,
+          "data-shape-id": 19500,
+          "data-shape-type": 19500,
+          "opacity": 19500,
+          "data-selected": 19500,
+          "x": 12987,
+          "y": 12987,
+          "width": 6513,
+          "height": 6513,
+          "rx": 13026,
+          "ry": 13026,
+          "transform": 9750,
+          "cx": 6513,
+          "cy": 6513,
+          "hidden": 312
+        },
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at new f (http://127.0.0.1:3971/assets/stimulus.min-4b1e420e.js:4:5595) |     at new b (http://127.0.0.1:3971/assets/stimulus.min-4b1e420e.js:4:7744)"
+      },
+      {
+        "creator": "playwright",
+        "target": "#document",
+        "opts": {
+          "childList": true
+        },
+        "records": 0,
+        "callbacks": 0,
+        "attrs": {},
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at InjectedScript._setupGlobalListenersRemovalDetection (<anonymous>:8222:5) |     at new InjectedScript (<anonymous>:7143:10)"
+      }
+    ]
+  },
+  {
+    "condition": "stock",
+    "rep": 1,
+    "app": "hotwire_actions",
+    "mode": "mounted",
+    "panelPresent": true,
+    "stimUrl": [
+      "http://127.0.0.1:3971/assets/stimulus.min-4b1e420e.js"
+    ],
+    "stimulusObservers": 7,
+    "stimulusRecords": 561015,
+    "stimulusCallbacks": 195,
+    "observers": [
+      {
+        "creator": "stimulus",
+        "target": "HTML",
+        "opts": {
+          "attributes": true,
+          "childList": true,
+          "subtree": true
+        },
+        "records": 186459,
+        "callbacks": 39,
+        "attrs": {
+          "data-testid": 19500,
+          "data-shape-id": 19500,
+          "data-shape-type": 19500,
+          "opacity": 19500,
+          "data-selected": 19500,
+          "x": 12987,
+          "y": 12987,
+          "width": 6513,
+          "height": 6513,
+          "rx": 13026,
+          "ry": 13026,
+          "transform": 9750,
+          "cx": 6513,
+          "cy": 6513,
+          "hidden": 429,
+          "disabled": 585,
+          "aria-pressed": 117
+        },
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at new f (http://127.0.0.1:3971/assets/stimulus.min-4b1e420e.js:4:5595) |     at new b (http://127.0.0.1:3971/assets/stimulus.min-4b1e420e.js:4:7744)"
+      },
+      {
+        "creator": "stimulus",
+        "target": "DIV[properties-root]",
+        "opts": {
+          "attributes": true,
+          "attributeOldValue": true
+        },
+        "records": 0,
+        "callbacks": 0,
+        "attrs": {},
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at new k (http://127.0.0.1:3971/assets/stimulus.min-4b1e420e.js:4:11427) |     at new C (http://127.0.0.1:3971/assets/stimulus.min-4b1e420e.js:4:18821)"
+      },
+      {
+        "creator": "stimulus",
+        "target": "DIV[properties-root]",
+        "opts": {
+          "attributes": true,
+          "childList": true,
+          "subtree": true
+        },
+        "records": 186459,
+        "callbacks": 39,
+        "attrs": {
+          "data-testid": 19500,
+          "data-shape-id": 19500,
+          "data-shape-type": 19500,
+          "opacity": 19500,
+          "data-selected": 19500,
+          "x": 12987,
+          "y": 12987,
+          "width": 6513,
+          "height": 6513,
+          "rx": 13026,
+          "ry": 13026,
+          "transform": 9750,
+          "cx": 6513,
+          "cy": 6513,
+          "hidden": 429,
+          "disabled": 585,
+          "aria-pressed": 117
+        },
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at new f (http://127.0.0.1:3971/assets/stimulus.min-4b1e420e.js:4:5595) |     at new b (http://127.0.0.1:3971/assets/stimulus.min-4b1e420e.js:4:7744)"
+      },
+      {
+        "creator": "stimulus",
+        "target": "DIV[properties-root]",
+        "opts": {
+          "attributes": true,
+          "childList": true,
+          "subtree": true
+        },
+        "records": 186459,
+        "callbacks": 39,
+        "attrs": {
+          "data-testid": 19500,
+          "data-shape-id": 19500,
+          "data-shape-type": 19500,
+          "opacity": 19500,
+          "data-selected": 19500,
+          "x": 12987,
+          "y": 12987,
+          "width": 6513,
+          "height": 6513,
+          "rx": 13026,
+          "ry": 13026,
+          "transform": 9750,
+          "cx": 6513,
+          "cy": 6513,
+          "hidden": 429,
+          "disabled": 585,
+          "aria-pressed": 117
+        },
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at new f (http://127.0.0.1:3971/assets/stimulus.min-4b1e420e.js:4:5595) |     at new b (http://127.0.0.1:3971/assets/stimulus.min-4b1e420e.js:4:7744)"
+      },
+      {
+        "creator": "stimulus",
+        "target": "ASIDE[properties-panel]",
+        "opts": {
+          "attributes": true,
+          "attributeOldValue": true
+        },
+        "records": 0,
+        "callbacks": 0,
+        "attrs": {},
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at new k (http://127.0.0.1:3971/assets/stimulus.min-4b1e420e.js:4:11427) |     at new C (http://127.0.0.1:3971/assets/stimulus.min-4b1e420e.js:4:18821)"
+      },
+      {
+        "creator": "stimulus",
+        "target": "ASIDE[properties-panel]",
+        "opts": {
+          "attributes": true,
+          "childList": true,
+          "subtree": true
+        },
+        "records": 819,
+        "callbacks": 39,
+        "attrs": {
+          "disabled": 585,
+          "hidden": 117,
+          "aria-pressed": 117
+        },
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at new f (http://127.0.0.1:3971/assets/stimulus.min-4b1e420e.js:4:5595) |     at new b (http://127.0.0.1:3971/assets/stimulus.min-4b1e420e.js:4:7744)"
+      },
+      {
+        "creator": "stimulus",
+        "target": "ASIDE[properties-panel]",
+        "opts": {
+          "attributes": true,
+          "childList": true,
+          "subtree": true
+        },
+        "records": 819,
+        "callbacks": 39,
+        "attrs": {
+          "disabled": 585,
+          "hidden": 117,
+          "aria-pressed": 117
+        },
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at new f (http://127.0.0.1:3971/assets/stimulus.min-4b1e420e.js:4:5595) |     at new b (http://127.0.0.1:3971/assets/stimulus.min-4b1e420e.js:4:7744)"
+      },
+      {
+        "creator": "playwright",
+        "target": "#document",
+        "opts": {
+          "childList": true
+        },
+        "records": 0,
+        "callbacks": 0,
+        "attrs": {},
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at InjectedScript._setupGlobalListenersRemovalDetection (<anonymous>:8222:5) |     at new InjectedScript (<anonymous>:7143:10)"
+      }
+    ]
+  },
+  {
+    "condition": "stock",
+    "rep": 1,
+    "app": "hotwire_actions",
+    "mode": "unmounted",
+    "panelPresent": false,
+    "stimUrl": [
+      "http://127.0.0.1:3971/assets/stimulus.min-4b1e420e.js"
+    ],
+    "stimulusObservers": 4,
+    "stimulusRecords": 556920,
+    "stimulusCallbacks": 117,
+    "observers": [
+      {
+        "creator": "stimulus",
+        "target": "HTML",
+        "opts": {
+          "attributes": true,
+          "childList": true,
+          "subtree": true
+        },
+        "records": 185640,
+        "callbacks": 39,
+        "attrs": {
+          "data-testid": 19500,
+          "data-shape-id": 19500,
+          "data-shape-type": 19500,
+          "opacity": 19500,
+          "data-selected": 19500,
+          "x": 12987,
+          "y": 12987,
+          "width": 6513,
+          "height": 6513,
+          "rx": 13026,
+          "ry": 13026,
+          "transform": 9750,
+          "cx": 6513,
+          "cy": 6513,
+          "hidden": 312
+        },
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at new f (http://127.0.0.1:3971/assets/stimulus.min-4b1e420e.js:4:5595) |     at new b (http://127.0.0.1:3971/assets/stimulus.min-4b1e420e.js:4:7744)"
+      },
+      {
+        "creator": "stimulus",
+        "target": "DIV[properties-root]",
+        "opts": {
+          "attributes": true,
+          "attributeOldValue": true
+        },
+        "records": 0,
+        "callbacks": 0,
+        "attrs": {},
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at new k (http://127.0.0.1:3971/assets/stimulus.min-4b1e420e.js:4:11427) |     at new C (http://127.0.0.1:3971/assets/stimulus.min-4b1e420e.js:4:18821)"
+      },
+      {
+        "creator": "stimulus",
+        "target": "DIV[properties-root]",
+        "opts": {
+          "attributes": true,
+          "childList": true,
+          "subtree": true
+        },
+        "records": 185640,
+        "callbacks": 39,
+        "attrs": {
+          "data-testid": 19500,
+          "data-shape-id": 19500,
+          "data-shape-type": 19500,
+          "opacity": 19500,
+          "data-selected": 19500,
+          "x": 12987,
+          "y": 12987,
+          "width": 6513,
+          "height": 6513,
+          "rx": 13026,
+          "ry": 13026,
+          "transform": 9750,
+          "cx": 6513,
+          "cy": 6513,
+          "hidden": 312
+        },
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at new f (http://127.0.0.1:3971/assets/stimulus.min-4b1e420e.js:4:5595) |     at new b (http://127.0.0.1:3971/assets/stimulus.min-4b1e420e.js:4:7744)"
+      },
+      {
+        "creator": "stimulus",
+        "target": "DIV[properties-root]",
+        "opts": {
+          "attributes": true,
+          "childList": true,
+          "subtree": true
+        },
+        "records": 185640,
+        "callbacks": 39,
+        "attrs": {
+          "data-testid": 19500,
+          "data-shape-id": 19500,
+          "data-shape-type": 19500,
+          "opacity": 19500,
+          "data-selected": 19500,
+          "x": 12987,
+          "y": 12987,
+          "width": 6513,
+          "height": 6513,
+          "rx": 13026,
+          "ry": 13026,
+          "transform": 9750,
+          "cx": 6513,
+          "cy": 6513,
+          "hidden": 312
+        },
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at new f (http://127.0.0.1:3971/assets/stimulus.min-4b1e420e.js:4:5595) |     at new b (http://127.0.0.1:3971/assets/stimulus.min-4b1e420e.js:4:7744)"
+      },
+      {
+        "creator": "playwright",
+        "target": "#document",
+        "opts": {
+          "childList": true
+        },
+        "records": 0,
+        "callbacks": 0,
+        "attrs": {},
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at InjectedScript._setupGlobalListenersRemovalDetection (<anonymous>:8222:5) |     at new InjectedScript (<anonymous>:7143:10)"
+      }
+    ]
+  },
+  {
+    "condition": "stock",
+    "rep": 2,
+    "app": "react",
+    "mode": "mounted",
+    "panelPresent": true,
+    "stimUrl": [],
+    "stimulusObservers": 0,
+    "stimulusRecords": 0,
+    "stimulusCallbacks": 0,
+    "observers": [
+      {
+        "creator": "playwright",
+        "target": "#document",
+        "opts": {
+          "childList": true
+        },
+        "records": 0,
+        "callbacks": 0,
+        "attrs": {},
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at InjectedScript._setupGlobalListenersRemovalDetection (<anonymous>:8222:5) |     at new InjectedScript (<anonymous>:7143:10)"
+      }
+    ]
+  },
+  {
+    "condition": "stock",
+    "rep": 2,
+    "app": "react",
+    "mode": "unmounted",
+    "panelPresent": false,
+    "stimUrl": [],
+    "stimulusObservers": 0,
+    "stimulusRecords": 0,
+    "stimulusCallbacks": 0,
+    "observers": [
+      {
+        "creator": "playwright",
+        "target": "#document",
+        "opts": {
+          "childList": true
+        },
+        "records": 0,
+        "callbacks": 0,
+        "attrs": {},
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at InjectedScript._setupGlobalListenersRemovalDetection (<anonymous>:8222:5) |     at new InjectedScript (<anonymous>:7143:10)"
+      }
+    ]
+  },
+  {
+    "condition": "stock",
+    "rep": 2,
+    "app": "hotwire",
+    "mode": "mounted",
+    "panelPresent": true,
+    "stimUrl": [
+      "http://127.0.0.1:3971/assets/stimulus.min-4b1e420e.js"
+    ],
+    "stimulusObservers": 7,
+    "stimulusRecords": 561015,
+    "stimulusCallbacks": 195,
+    "observers": [
+      {
+        "creator": "stimulus",
+        "target": "HTML",
+        "opts": {
+          "attributes": true,
+          "childList": true,
+          "subtree": true
+        },
+        "records": 186459,
+        "callbacks": 39,
+        "attrs": {
+          "data-testid": 19500,
+          "data-shape-id": 19500,
+          "data-shape-type": 19500,
+          "opacity": 19500,
+          "data-selected": 19500,
+          "x": 12987,
+          "y": 12987,
+          "width": 6513,
+          "height": 6513,
+          "rx": 13026,
+          "ry": 13026,
+          "transform": 9750,
+          "cx": 6513,
+          "cy": 6513,
+          "hidden": 429,
+          "disabled": 585,
+          "aria-pressed": 117
+        },
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at new f (http://127.0.0.1:3971/assets/stimulus.min-4b1e420e.js:4:5595) |     at new b (http://127.0.0.1:3971/assets/stimulus.min-4b1e420e.js:4:7744)"
+      },
+      {
+        "creator": "stimulus",
+        "target": "DIV[properties-root]",
+        "opts": {
+          "attributes": true,
+          "attributeOldValue": true
+        },
+        "records": 0,
+        "callbacks": 0,
+        "attrs": {},
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at new k (http://127.0.0.1:3971/assets/stimulus.min-4b1e420e.js:4:11427) |     at new C (http://127.0.0.1:3971/assets/stimulus.min-4b1e420e.js:4:18821)"
+      },
+      {
+        "creator": "stimulus",
+        "target": "DIV[properties-root]",
+        "opts": {
+          "attributes": true,
+          "childList": true,
+          "subtree": true
+        },
+        "records": 186459,
+        "callbacks": 39,
+        "attrs": {
+          "data-testid": 19500,
+          "data-shape-id": 19500,
+          "data-shape-type": 19500,
+          "opacity": 19500,
+          "data-selected": 19500,
+          "x": 12987,
+          "y": 12987,
+          "width": 6513,
+          "height": 6513,
+          "rx": 13026,
+          "ry": 13026,
+          "transform": 9750,
+          "cx": 6513,
+          "cy": 6513,
+          "hidden": 429,
+          "disabled": 585,
+          "aria-pressed": 117
+        },
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at new f (http://127.0.0.1:3971/assets/stimulus.min-4b1e420e.js:4:5595) |     at new b (http://127.0.0.1:3971/assets/stimulus.min-4b1e420e.js:4:7744)"
+      },
+      {
+        "creator": "stimulus",
+        "target": "DIV[properties-root]",
+        "opts": {
+          "attributes": true,
+          "childList": true,
+          "subtree": true
+        },
+        "records": 186459,
+        "callbacks": 39,
+        "attrs": {
+          "data-testid": 19500,
+          "data-shape-id": 19500,
+          "data-shape-type": 19500,
+          "opacity": 19500,
+          "data-selected": 19500,
+          "x": 12987,
+          "y": 12987,
+          "width": 6513,
+          "height": 6513,
+          "rx": 13026,
+          "ry": 13026,
+          "transform": 9750,
+          "cx": 6513,
+          "cy": 6513,
+          "hidden": 429,
+          "disabled": 585,
+          "aria-pressed": 117
+        },
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at new f (http://127.0.0.1:3971/assets/stimulus.min-4b1e420e.js:4:5595) |     at new b (http://127.0.0.1:3971/assets/stimulus.min-4b1e420e.js:4:7744)"
+      },
+      {
+        "creator": "stimulus",
+        "target": "ASIDE[properties-panel]",
+        "opts": {
+          "attributes": true,
+          "attributeOldValue": true
+        },
+        "records": 0,
+        "callbacks": 0,
+        "attrs": {},
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at new k (http://127.0.0.1:3971/assets/stimulus.min-4b1e420e.js:4:11427) |     at new C (http://127.0.0.1:3971/assets/stimulus.min-4b1e420e.js:4:18821)"
+      },
+      {
+        "creator": "stimulus",
+        "target": "ASIDE[properties-panel]",
+        "opts": {
+          "attributes": true,
+          "childList": true,
+          "subtree": true
+        },
+        "records": 819,
+        "callbacks": 39,
+        "attrs": {
+          "disabled": 585,
+          "hidden": 117,
+          "aria-pressed": 117
+        },
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at new f (http://127.0.0.1:3971/assets/stimulus.min-4b1e420e.js:4:5595) |     at new b (http://127.0.0.1:3971/assets/stimulus.min-4b1e420e.js:4:7744)"
+      },
+      {
+        "creator": "stimulus",
+        "target": "ASIDE[properties-panel]",
+        "opts": {
+          "attributes": true,
+          "childList": true,
+          "subtree": true
+        },
+        "records": 819,
+        "callbacks": 39,
+        "attrs": {
+          "disabled": 585,
+          "hidden": 117,
+          "aria-pressed": 117
+        },
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at new f (http://127.0.0.1:3971/assets/stimulus.min-4b1e420e.js:4:5595) |     at new b (http://127.0.0.1:3971/assets/stimulus.min-4b1e420e.js:4:7744)"
+      },
+      {
+        "creator": "playwright",
+        "target": "#document",
+        "opts": {
+          "childList": true
+        },
+        "records": 0,
+        "callbacks": 0,
+        "attrs": {},
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at InjectedScript._setupGlobalListenersRemovalDetection (<anonymous>:8222:5) |     at new InjectedScript (<anonymous>:7143:10)"
+      }
+    ]
+  },
+  {
+    "condition": "stock",
+    "rep": 2,
+    "app": "hotwire",
+    "mode": "unmounted",
+    "panelPresent": false,
+    "stimUrl": [
+      "http://127.0.0.1:3971/assets/stimulus.min-4b1e420e.js"
+    ],
+    "stimulusObservers": 4,
+    "stimulusRecords": 556920,
+    "stimulusCallbacks": 117,
+    "observers": [
+      {
+        "creator": "stimulus",
+        "target": "HTML",
+        "opts": {
+          "attributes": true,
+          "childList": true,
+          "subtree": true
+        },
+        "records": 185640,
+        "callbacks": 39,
+        "attrs": {
+          "data-testid": 19500,
+          "data-shape-id": 19500,
+          "data-shape-type": 19500,
+          "opacity": 19500,
+          "data-selected": 19500,
+          "x": 12987,
+          "y": 12987,
+          "width": 6513,
+          "height": 6513,
+          "rx": 13026,
+          "ry": 13026,
+          "transform": 9750,
+          "cx": 6513,
+          "cy": 6513,
+          "hidden": 312
+        },
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at new f (http://127.0.0.1:3971/assets/stimulus.min-4b1e420e.js:4:5595) |     at new b (http://127.0.0.1:3971/assets/stimulus.min-4b1e420e.js:4:7744)"
+      },
+      {
+        "creator": "stimulus",
+        "target": "DIV[properties-root]",
+        "opts": {
+          "attributes": true,
+          "attributeOldValue": true
+        },
+        "records": 0,
+        "callbacks": 0,
+        "attrs": {},
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at new k (http://127.0.0.1:3971/assets/stimulus.min-4b1e420e.js:4:11427) |     at new C (http://127.0.0.1:3971/assets/stimulus.min-4b1e420e.js:4:18821)"
+      },
+      {
+        "creator": "stimulus",
+        "target": "DIV[properties-root]",
+        "opts": {
+          "attributes": true,
+          "childList": true,
+          "subtree": true
+        },
+        "records": 185640,
+        "callbacks": 39,
+        "attrs": {
+          "data-testid": 19500,
+          "data-shape-id": 19500,
+          "data-shape-type": 19500,
+          "opacity": 19500,
+          "data-selected": 19500,
+          "x": 12987,
+          "y": 12987,
+          "width": 6513,
+          "height": 6513,
+          "rx": 13026,
+          "ry": 13026,
+          "transform": 9750,
+          "cx": 6513,
+          "cy": 6513,
+          "hidden": 312
+        },
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at new f (http://127.0.0.1:3971/assets/stimulus.min-4b1e420e.js:4:5595) |     at new b (http://127.0.0.1:3971/assets/stimulus.min-4b1e420e.js:4:7744)"
+      },
+      {
+        "creator": "stimulus",
+        "target": "DIV[properties-root]",
+        "opts": {
+          "attributes": true,
+          "childList": true,
+          "subtree": true
+        },
+        "records": 185640,
+        "callbacks": 39,
+        "attrs": {
+          "data-testid": 19500,
+          "data-shape-id": 19500,
+          "data-shape-type": 19500,
+          "opacity": 19500,
+          "data-selected": 19500,
+          "x": 12987,
+          "y": 12987,
+          "width": 6513,
+          "height": 6513,
+          "rx": 13026,
+          "ry": 13026,
+          "transform": 9750,
+          "cx": 6513,
+          "cy": 6513,
+          "hidden": 312
+        },
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at new f (http://127.0.0.1:3971/assets/stimulus.min-4b1e420e.js:4:5595) |     at new b (http://127.0.0.1:3971/assets/stimulus.min-4b1e420e.js:4:7744)"
+      },
+      {
+        "creator": "playwright",
+        "target": "#document",
+        "opts": {
+          "childList": true
+        },
+        "records": 0,
+        "callbacks": 0,
+        "attrs": {},
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at InjectedScript._setupGlobalListenersRemovalDetection (<anonymous>:8222:5) |     at new InjectedScript (<anonymous>:7143:10)"
+      }
+    ]
+  },
+  {
+    "condition": "stock",
+    "rep": 2,
+    "app": "hotwire_actions",
+    "mode": "mounted",
+    "panelPresent": true,
+    "stimUrl": [
+      "http://127.0.0.1:3971/assets/stimulus.min-4b1e420e.js"
+    ],
+    "stimulusObservers": 7,
+    "stimulusRecords": 561015,
+    "stimulusCallbacks": 195,
+    "observers": [
+      {
+        "creator": "stimulus",
+        "target": "HTML",
+        "opts": {
+          "attributes": true,
+          "childList": true,
+          "subtree": true
+        },
+        "records": 186459,
+        "callbacks": 39,
+        "attrs": {
+          "data-testid": 19500,
+          "data-shape-id": 19500,
+          "data-shape-type": 19500,
+          "opacity": 19500,
+          "data-selected": 19500,
+          "x": 12987,
+          "y": 12987,
+          "width": 6513,
+          "height": 6513,
+          "rx": 13026,
+          "ry": 13026,
+          "transform": 9750,
+          "cx": 6513,
+          "cy": 6513,
+          "hidden": 429,
+          "disabled": 585,
+          "aria-pressed": 117
+        },
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at new f (http://127.0.0.1:3971/assets/stimulus.min-4b1e420e.js:4:5595) |     at new b (http://127.0.0.1:3971/assets/stimulus.min-4b1e420e.js:4:7744)"
+      },
+      {
+        "creator": "stimulus",
+        "target": "DIV[properties-root]",
+        "opts": {
+          "attributes": true,
+          "attributeOldValue": true
+        },
+        "records": 0,
+        "callbacks": 0,
+        "attrs": {},
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at new k (http://127.0.0.1:3971/assets/stimulus.min-4b1e420e.js:4:11427) |     at new C (http://127.0.0.1:3971/assets/stimulus.min-4b1e420e.js:4:18821)"
+      },
+      {
+        "creator": "stimulus",
+        "target": "DIV[properties-root]",
+        "opts": {
+          "attributes": true,
+          "childList": true,
+          "subtree": true
+        },
+        "records": 186459,
+        "callbacks": 39,
+        "attrs": {
+          "data-testid": 19500,
+          "data-shape-id": 19500,
+          "data-shape-type": 19500,
+          "opacity": 19500,
+          "data-selected": 19500,
+          "x": 12987,
+          "y": 12987,
+          "width": 6513,
+          "height": 6513,
+          "rx": 13026,
+          "ry": 13026,
+          "transform": 9750,
+          "cx": 6513,
+          "cy": 6513,
+          "hidden": 429,
+          "disabled": 585,
+          "aria-pressed": 117
+        },
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at new f (http://127.0.0.1:3971/assets/stimulus.min-4b1e420e.js:4:5595) |     at new b (http://127.0.0.1:3971/assets/stimulus.min-4b1e420e.js:4:7744)"
+      },
+      {
+        "creator": "stimulus",
+        "target": "DIV[properties-root]",
+        "opts": {
+          "attributes": true,
+          "childList": true,
+          "subtree": true
+        },
+        "records": 186459,
+        "callbacks": 39,
+        "attrs": {
+          "data-testid": 19500,
+          "data-shape-id": 19500,
+          "data-shape-type": 19500,
+          "opacity": 19500,
+          "data-selected": 19500,
+          "x": 12987,
+          "y": 12987,
+          "width": 6513,
+          "height": 6513,
+          "rx": 13026,
+          "ry": 13026,
+          "transform": 9750,
+          "cx": 6513,
+          "cy": 6513,
+          "hidden": 429,
+          "disabled": 585,
+          "aria-pressed": 117
+        },
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at new f (http://127.0.0.1:3971/assets/stimulus.min-4b1e420e.js:4:5595) |     at new b (http://127.0.0.1:3971/assets/stimulus.min-4b1e420e.js:4:7744)"
+      },
+      {
+        "creator": "stimulus",
+        "target": "ASIDE[properties-panel]",
+        "opts": {
+          "attributes": true,
+          "attributeOldValue": true
+        },
+        "records": 0,
+        "callbacks": 0,
+        "attrs": {},
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at new k (http://127.0.0.1:3971/assets/stimulus.min-4b1e420e.js:4:11427) |     at new C (http://127.0.0.1:3971/assets/stimulus.min-4b1e420e.js:4:18821)"
+      },
+      {
+        "creator": "stimulus",
+        "target": "ASIDE[properties-panel]",
+        "opts": {
+          "attributes": true,
+          "childList": true,
+          "subtree": true
+        },
+        "records": 819,
+        "callbacks": 39,
+        "attrs": {
+          "disabled": 585,
+          "hidden": 117,
+          "aria-pressed": 117
+        },
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at new f (http://127.0.0.1:3971/assets/stimulus.min-4b1e420e.js:4:5595) |     at new b (http://127.0.0.1:3971/assets/stimulus.min-4b1e420e.js:4:7744)"
+      },
+      {
+        "creator": "stimulus",
+        "target": "ASIDE[properties-panel]",
+        "opts": {
+          "attributes": true,
+          "childList": true,
+          "subtree": true
+        },
+        "records": 819,
+        "callbacks": 39,
+        "attrs": {
+          "disabled": 585,
+          "hidden": 117,
+          "aria-pressed": 117
+        },
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at new f (http://127.0.0.1:3971/assets/stimulus.min-4b1e420e.js:4:5595) |     at new b (http://127.0.0.1:3971/assets/stimulus.min-4b1e420e.js:4:7744)"
+      },
+      {
+        "creator": "playwright",
+        "target": "#document",
+        "opts": {
+          "childList": true
+        },
+        "records": 0,
+        "callbacks": 0,
+        "attrs": {},
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at InjectedScript._setupGlobalListenersRemovalDetection (<anonymous>:8222:5) |     at new InjectedScript (<anonymous>:7143:10)"
+      }
+    ]
+  },
+  {
+    "condition": "stock",
+    "rep": 2,
+    "app": "hotwire_actions",
+    "mode": "unmounted",
+    "panelPresent": false,
+    "stimUrl": [
+      "http://127.0.0.1:3971/assets/stimulus.min-4b1e420e.js"
+    ],
+    "stimulusObservers": 4,
+    "stimulusRecords": 556920,
+    "stimulusCallbacks": 117,
+    "observers": [
+      {
+        "creator": "stimulus",
+        "target": "HTML",
+        "opts": {
+          "attributes": true,
+          "childList": true,
+          "subtree": true
+        },
+        "records": 185640,
+        "callbacks": 39,
+        "attrs": {
+          "data-testid": 19500,
+          "data-shape-id": 19500,
+          "data-shape-type": 19500,
+          "opacity": 19500,
+          "data-selected": 19500,
+          "x": 12987,
+          "y": 12987,
+          "width": 6513,
+          "height": 6513,
+          "rx": 13026,
+          "ry": 13026,
+          "transform": 9750,
+          "cx": 6513,
+          "cy": 6513,
+          "hidden": 312
+        },
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at new f (http://127.0.0.1:3971/assets/stimulus.min-4b1e420e.js:4:5595) |     at new b (http://127.0.0.1:3971/assets/stimulus.min-4b1e420e.js:4:7744)"
+      },
+      {
+        "creator": "stimulus",
+        "target": "DIV[properties-root]",
+        "opts": {
+          "attributes": true,
+          "attributeOldValue": true
+        },
+        "records": 0,
+        "callbacks": 0,
+        "attrs": {},
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at new k (http://127.0.0.1:3971/assets/stimulus.min-4b1e420e.js:4:11427) |     at new C (http://127.0.0.1:3971/assets/stimulus.min-4b1e420e.js:4:18821)"
+      },
+      {
+        "creator": "stimulus",
+        "target": "DIV[properties-root]",
+        "opts": {
+          "attributes": true,
+          "childList": true,
+          "subtree": true
+        },
+        "records": 185640,
+        "callbacks": 39,
+        "attrs": {
+          "data-testid": 19500,
+          "data-shape-id": 19500,
+          "data-shape-type": 19500,
+          "opacity": 19500,
+          "data-selected": 19500,
+          "x": 12987,
+          "y": 12987,
+          "width": 6513,
+          "height": 6513,
+          "rx": 13026,
+          "ry": 13026,
+          "transform": 9750,
+          "cx": 6513,
+          "cy": 6513,
+          "hidden": 312
+        },
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at new f (http://127.0.0.1:3971/assets/stimulus.min-4b1e420e.js:4:5595) |     at new b (http://127.0.0.1:3971/assets/stimulus.min-4b1e420e.js:4:7744)"
+      },
+      {
+        "creator": "stimulus",
+        "target": "DIV[properties-root]",
+        "opts": {
+          "attributes": true,
+          "childList": true,
+          "subtree": true
+        },
+        "records": 185640,
+        "callbacks": 39,
+        "attrs": {
+          "data-testid": 19500,
+          "data-shape-id": 19500,
+          "data-shape-type": 19500,
+          "opacity": 19500,
+          "data-selected": 19500,
+          "x": 12987,
+          "y": 12987,
+          "width": 6513,
+          "height": 6513,
+          "rx": 13026,
+          "ry": 13026,
+          "transform": 9750,
+          "cx": 6513,
+          "cy": 6513,
+          "hidden": 312
+        },
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at new f (http://127.0.0.1:3971/assets/stimulus.min-4b1e420e.js:4:5595) |     at new b (http://127.0.0.1:3971/assets/stimulus.min-4b1e420e.js:4:7744)"
+      },
+      {
+        "creator": "playwright",
+        "target": "#document",
+        "opts": {
+          "childList": true
+        },
+        "records": 0,
+        "callbacks": 0,
+        "attrs": {},
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at InjectedScript._setupGlobalListenersRemovalDetection (<anonymous>:8222:5) |     at new InjectedScript (<anonymous>:7143:10)"
+      }
+    ]
+  },
+  {
+    "condition": "stock",
+    "rep": 3,
+    "app": "react",
+    "mode": "mounted",
+    "panelPresent": true,
+    "stimUrl": [],
+    "stimulusObservers": 0,
+    "stimulusRecords": 0,
+    "stimulusCallbacks": 0,
+    "observers": [
+      {
+        "creator": "playwright",
+        "target": "#document",
+        "opts": {
+          "childList": true
+        },
+        "records": 0,
+        "callbacks": 0,
+        "attrs": {},
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at InjectedScript._setupGlobalListenersRemovalDetection (<anonymous>:8222:5) |     at new InjectedScript (<anonymous>:7143:10)"
+      }
+    ]
+  },
+  {
+    "condition": "stock",
+    "rep": 3,
+    "app": "react",
+    "mode": "unmounted",
+    "panelPresent": false,
+    "stimUrl": [],
+    "stimulusObservers": 0,
+    "stimulusRecords": 0,
+    "stimulusCallbacks": 0,
+    "observers": [
+      {
+        "creator": "playwright",
+        "target": "#document",
+        "opts": {
+          "childList": true
+        },
+        "records": 0,
+        "callbacks": 0,
+        "attrs": {},
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at InjectedScript._setupGlobalListenersRemovalDetection (<anonymous>:8222:5) |     at new InjectedScript (<anonymous>:7143:10)"
+      }
+    ]
+  },
+  {
+    "condition": "stock",
+    "rep": 3,
+    "app": "hotwire",
+    "mode": "mounted",
+    "panelPresent": true,
+    "stimUrl": [
+      "http://127.0.0.1:3971/assets/stimulus.min-4b1e420e.js"
+    ],
+    "stimulusObservers": 7,
+    "stimulusRecords": 561015,
+    "stimulusCallbacks": 195,
+    "observers": [
+      {
+        "creator": "stimulus",
+        "target": "HTML",
+        "opts": {
+          "attributes": true,
+          "childList": true,
+          "subtree": true
+        },
+        "records": 186459,
+        "callbacks": 39,
+        "attrs": {
+          "data-testid": 19500,
+          "data-shape-id": 19500,
+          "data-shape-type": 19500,
+          "opacity": 19500,
+          "data-selected": 19500,
+          "x": 12987,
+          "y": 12987,
+          "width": 6513,
+          "height": 6513,
+          "rx": 13026,
+          "ry": 13026,
+          "transform": 9750,
+          "cx": 6513,
+          "cy": 6513,
+          "hidden": 429,
+          "disabled": 585,
+          "aria-pressed": 117
+        },
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at new f (http://127.0.0.1:3971/assets/stimulus.min-4b1e420e.js:4:5595) |     at new b (http://127.0.0.1:3971/assets/stimulus.min-4b1e420e.js:4:7744)"
+      },
+      {
+        "creator": "stimulus",
+        "target": "DIV[properties-root]",
+        "opts": {
+          "attributes": true,
+          "attributeOldValue": true
+        },
+        "records": 0,
+        "callbacks": 0,
+        "attrs": {},
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at new k (http://127.0.0.1:3971/assets/stimulus.min-4b1e420e.js:4:11427) |     at new C (http://127.0.0.1:3971/assets/stimulus.min-4b1e420e.js:4:18821)"
+      },
+      {
+        "creator": "stimulus",
+        "target": "DIV[properties-root]",
+        "opts": {
+          "attributes": true,
+          "childList": true,
+          "subtree": true
+        },
+        "records": 186459,
+        "callbacks": 39,
+        "attrs": {
+          "data-testid": 19500,
+          "data-shape-id": 19500,
+          "data-shape-type": 19500,
+          "opacity": 19500,
+          "data-selected": 19500,
+          "x": 12987,
+          "y": 12987,
+          "width": 6513,
+          "height": 6513,
+          "rx": 13026,
+          "ry": 13026,
+          "transform": 9750,
+          "cx": 6513,
+          "cy": 6513,
+          "hidden": 429,
+          "disabled": 585,
+          "aria-pressed": 117
+        },
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at new f (http://127.0.0.1:3971/assets/stimulus.min-4b1e420e.js:4:5595) |     at new b (http://127.0.0.1:3971/assets/stimulus.min-4b1e420e.js:4:7744)"
+      },
+      {
+        "creator": "stimulus",
+        "target": "DIV[properties-root]",
+        "opts": {
+          "attributes": true,
+          "childList": true,
+          "subtree": true
+        },
+        "records": 186459,
+        "callbacks": 39,
+        "attrs": {
+          "data-testid": 19500,
+          "data-shape-id": 19500,
+          "data-shape-type": 19500,
+          "opacity": 19500,
+          "data-selected": 19500,
+          "x": 12987,
+          "y": 12987,
+          "width": 6513,
+          "height": 6513,
+          "rx": 13026,
+          "ry": 13026,
+          "transform": 9750,
+          "cx": 6513,
+          "cy": 6513,
+          "hidden": 429,
+          "disabled": 585,
+          "aria-pressed": 117
+        },
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at new f (http://127.0.0.1:3971/assets/stimulus.min-4b1e420e.js:4:5595) |     at new b (http://127.0.0.1:3971/assets/stimulus.min-4b1e420e.js:4:7744)"
+      },
+      {
+        "creator": "stimulus",
+        "target": "ASIDE[properties-panel]",
+        "opts": {
+          "attributes": true,
+          "attributeOldValue": true
+        },
+        "records": 0,
+        "callbacks": 0,
+        "attrs": {},
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at new k (http://127.0.0.1:3971/assets/stimulus.min-4b1e420e.js:4:11427) |     at new C (http://127.0.0.1:3971/assets/stimulus.min-4b1e420e.js:4:18821)"
+      },
+      {
+        "creator": "stimulus",
+        "target": "ASIDE[properties-panel]",
+        "opts": {
+          "attributes": true,
+          "childList": true,
+          "subtree": true
+        },
+        "records": 819,
+        "callbacks": 39,
+        "attrs": {
+          "disabled": 585,
+          "hidden": 117,
+          "aria-pressed": 117
+        },
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at new f (http://127.0.0.1:3971/assets/stimulus.min-4b1e420e.js:4:5595) |     at new b (http://127.0.0.1:3971/assets/stimulus.min-4b1e420e.js:4:7744)"
+      },
+      {
+        "creator": "stimulus",
+        "target": "ASIDE[properties-panel]",
+        "opts": {
+          "attributes": true,
+          "childList": true,
+          "subtree": true
+        },
+        "records": 819,
+        "callbacks": 39,
+        "attrs": {
+          "disabled": 585,
+          "hidden": 117,
+          "aria-pressed": 117
+        },
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at new f (http://127.0.0.1:3971/assets/stimulus.min-4b1e420e.js:4:5595) |     at new b (http://127.0.0.1:3971/assets/stimulus.min-4b1e420e.js:4:7744)"
+      },
+      {
+        "creator": "playwright",
+        "target": "#document",
+        "opts": {
+          "childList": true
+        },
+        "records": 0,
+        "callbacks": 0,
+        "attrs": {},
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at InjectedScript._setupGlobalListenersRemovalDetection (<anonymous>:8222:5) |     at new InjectedScript (<anonymous>:7143:10)"
+      }
+    ]
+  },
+  {
+    "condition": "stock",
+    "rep": 3,
+    "app": "hotwire",
+    "mode": "unmounted",
+    "panelPresent": false,
+    "stimUrl": [
+      "http://127.0.0.1:3971/assets/stimulus.min-4b1e420e.js"
+    ],
+    "stimulusObservers": 4,
+    "stimulusRecords": 556920,
+    "stimulusCallbacks": 117,
+    "observers": [
+      {
+        "creator": "stimulus",
+        "target": "HTML",
+        "opts": {
+          "attributes": true,
+          "childList": true,
+          "subtree": true
+        },
+        "records": 185640,
+        "callbacks": 39,
+        "attrs": {
+          "data-testid": 19500,
+          "data-shape-id": 19500,
+          "data-shape-type": 19500,
+          "opacity": 19500,
+          "data-selected": 19500,
+          "x": 12987,
+          "y": 12987,
+          "width": 6513,
+          "height": 6513,
+          "rx": 13026,
+          "ry": 13026,
+          "transform": 9750,
+          "cx": 6513,
+          "cy": 6513,
+          "hidden": 312
+        },
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at new f (http://127.0.0.1:3971/assets/stimulus.min-4b1e420e.js:4:5595) |     at new b (http://127.0.0.1:3971/assets/stimulus.min-4b1e420e.js:4:7744)"
+      },
+      {
+        "creator": "stimulus",
+        "target": "DIV[properties-root]",
+        "opts": {
+          "attributes": true,
+          "attributeOldValue": true
+        },
+        "records": 0,
+        "callbacks": 0,
+        "attrs": {},
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at new k (http://127.0.0.1:3971/assets/stimulus.min-4b1e420e.js:4:11427) |     at new C (http://127.0.0.1:3971/assets/stimulus.min-4b1e420e.js:4:18821)"
+      },
+      {
+        "creator": "stimulus",
+        "target": "DIV[properties-root]",
+        "opts": {
+          "attributes": true,
+          "childList": true,
+          "subtree": true
+        },
+        "records": 185640,
+        "callbacks": 39,
+        "attrs": {
+          "data-testid": 19500,
+          "data-shape-id": 19500,
+          "data-shape-type": 19500,
+          "opacity": 19500,
+          "data-selected": 19500,
+          "x": 12987,
+          "y": 12987,
+          "width": 6513,
+          "height": 6513,
+          "rx": 13026,
+          "ry": 13026,
+          "transform": 9750,
+          "cx": 6513,
+          "cy": 6513,
+          "hidden": 312
+        },
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at new f (http://127.0.0.1:3971/assets/stimulus.min-4b1e420e.js:4:5595) |     at new b (http://127.0.0.1:3971/assets/stimulus.min-4b1e420e.js:4:7744)"
+      },
+      {
+        "creator": "stimulus",
+        "target": "DIV[properties-root]",
+        "opts": {
+          "attributes": true,
+          "childList": true,
+          "subtree": true
+        },
+        "records": 185640,
+        "callbacks": 39,
+        "attrs": {
+          "data-testid": 19500,
+          "data-shape-id": 19500,
+          "data-shape-type": 19500,
+          "opacity": 19500,
+          "data-selected": 19500,
+          "x": 12987,
+          "y": 12987,
+          "width": 6513,
+          "height": 6513,
+          "rx": 13026,
+          "ry": 13026,
+          "transform": 9750,
+          "cx": 6513,
+          "cy": 6513,
+          "hidden": 312
+        },
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at new f (http://127.0.0.1:3971/assets/stimulus.min-4b1e420e.js:4:5595) |     at new b (http://127.0.0.1:3971/assets/stimulus.min-4b1e420e.js:4:7744)"
+      },
+      {
+        "creator": "playwright",
+        "target": "#document",
+        "opts": {
+          "childList": true
+        },
+        "records": 0,
+        "callbacks": 0,
+        "attrs": {},
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at InjectedScript._setupGlobalListenersRemovalDetection (<anonymous>:8222:5) |     at new InjectedScript (<anonymous>:7143:10)"
+      }
+    ]
+  },
+  {
+    "condition": "stock",
+    "rep": 3,
+    "app": "hotwire_actions",
+    "mode": "mounted",
+    "panelPresent": true,
+    "stimUrl": [
+      "http://127.0.0.1:3971/assets/stimulus.min-4b1e420e.js"
+    ],
+    "stimulusObservers": 7,
+    "stimulusRecords": 561015,
+    "stimulusCallbacks": 195,
+    "observers": [
+      {
+        "creator": "stimulus",
+        "target": "HTML",
+        "opts": {
+          "attributes": true,
+          "childList": true,
+          "subtree": true
+        },
+        "records": 186459,
+        "callbacks": 39,
+        "attrs": {
+          "data-testid": 19500,
+          "data-shape-id": 19500,
+          "data-shape-type": 19500,
+          "opacity": 19500,
+          "data-selected": 19500,
+          "x": 12987,
+          "y": 12987,
+          "width": 6513,
+          "height": 6513,
+          "rx": 13026,
+          "ry": 13026,
+          "transform": 9750,
+          "cx": 6513,
+          "cy": 6513,
+          "hidden": 429,
+          "disabled": 585,
+          "aria-pressed": 117
+        },
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at new f (http://127.0.0.1:3971/assets/stimulus.min-4b1e420e.js:4:5595) |     at new b (http://127.0.0.1:3971/assets/stimulus.min-4b1e420e.js:4:7744)"
+      },
+      {
+        "creator": "stimulus",
+        "target": "DIV[properties-root]",
+        "opts": {
+          "attributes": true,
+          "attributeOldValue": true
+        },
+        "records": 0,
+        "callbacks": 0,
+        "attrs": {},
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at new k (http://127.0.0.1:3971/assets/stimulus.min-4b1e420e.js:4:11427) |     at new C (http://127.0.0.1:3971/assets/stimulus.min-4b1e420e.js:4:18821)"
+      },
+      {
+        "creator": "stimulus",
+        "target": "DIV[properties-root]",
+        "opts": {
+          "attributes": true,
+          "childList": true,
+          "subtree": true
+        },
+        "records": 186459,
+        "callbacks": 39,
+        "attrs": {
+          "data-testid": 19500,
+          "data-shape-id": 19500,
+          "data-shape-type": 19500,
+          "opacity": 19500,
+          "data-selected": 19500,
+          "x": 12987,
+          "y": 12987,
+          "width": 6513,
+          "height": 6513,
+          "rx": 13026,
+          "ry": 13026,
+          "transform": 9750,
+          "cx": 6513,
+          "cy": 6513,
+          "hidden": 429,
+          "disabled": 585,
+          "aria-pressed": 117
+        },
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at new f (http://127.0.0.1:3971/assets/stimulus.min-4b1e420e.js:4:5595) |     at new b (http://127.0.0.1:3971/assets/stimulus.min-4b1e420e.js:4:7744)"
+      },
+      {
+        "creator": "stimulus",
+        "target": "DIV[properties-root]",
+        "opts": {
+          "attributes": true,
+          "childList": true,
+          "subtree": true
+        },
+        "records": 186459,
+        "callbacks": 39,
+        "attrs": {
+          "data-testid": 19500,
+          "data-shape-id": 19500,
+          "data-shape-type": 19500,
+          "opacity": 19500,
+          "data-selected": 19500,
+          "x": 12987,
+          "y": 12987,
+          "width": 6513,
+          "height": 6513,
+          "rx": 13026,
+          "ry": 13026,
+          "transform": 9750,
+          "cx": 6513,
+          "cy": 6513,
+          "hidden": 429,
+          "disabled": 585,
+          "aria-pressed": 117
+        },
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at new f (http://127.0.0.1:3971/assets/stimulus.min-4b1e420e.js:4:5595) |     at new b (http://127.0.0.1:3971/assets/stimulus.min-4b1e420e.js:4:7744)"
+      },
+      {
+        "creator": "stimulus",
+        "target": "ASIDE[properties-panel]",
+        "opts": {
+          "attributes": true,
+          "attributeOldValue": true
+        },
+        "records": 0,
+        "callbacks": 0,
+        "attrs": {},
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at new k (http://127.0.0.1:3971/assets/stimulus.min-4b1e420e.js:4:11427) |     at new C (http://127.0.0.1:3971/assets/stimulus.min-4b1e420e.js:4:18821)"
+      },
+      {
+        "creator": "stimulus",
+        "target": "ASIDE[properties-panel]",
+        "opts": {
+          "attributes": true,
+          "childList": true,
+          "subtree": true
+        },
+        "records": 819,
+        "callbacks": 39,
+        "attrs": {
+          "disabled": 585,
+          "hidden": 117,
+          "aria-pressed": 117
+        },
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at new f (http://127.0.0.1:3971/assets/stimulus.min-4b1e420e.js:4:5595) |     at new b (http://127.0.0.1:3971/assets/stimulus.min-4b1e420e.js:4:7744)"
+      },
+      {
+        "creator": "stimulus",
+        "target": "ASIDE[properties-panel]",
+        "opts": {
+          "attributes": true,
+          "childList": true,
+          "subtree": true
+        },
+        "records": 819,
+        "callbacks": 39,
+        "attrs": {
+          "disabled": 585,
+          "hidden": 117,
+          "aria-pressed": 117
+        },
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at new f (http://127.0.0.1:3971/assets/stimulus.min-4b1e420e.js:4:5595) |     at new b (http://127.0.0.1:3971/assets/stimulus.min-4b1e420e.js:4:7744)"
+      },
+      {
+        "creator": "playwright",
+        "target": "#document",
+        "opts": {
+          "childList": true
+        },
+        "records": 0,
+        "callbacks": 0,
+        "attrs": {},
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at InjectedScript._setupGlobalListenersRemovalDetection (<anonymous>:8222:5) |     at new InjectedScript (<anonymous>:7143:10)"
+      }
+    ]
+  },
+  {
+    "condition": "stock",
+    "rep": 3,
+    "app": "hotwire_actions",
+    "mode": "unmounted",
+    "panelPresent": false,
+    "stimUrl": [
+      "http://127.0.0.1:3971/assets/stimulus.min-4b1e420e.js"
+    ],
+    "stimulusObservers": 4,
+    "stimulusRecords": 556920,
+    "stimulusCallbacks": 117,
+    "observers": [
+      {
+        "creator": "stimulus",
+        "target": "HTML",
+        "opts": {
+          "attributes": true,
+          "childList": true,
+          "subtree": true
+        },
+        "records": 185640,
+        "callbacks": 39,
+        "attrs": {
+          "data-testid": 19500,
+          "data-shape-id": 19500,
+          "data-shape-type": 19500,
+          "opacity": 19500,
+          "data-selected": 19500,
+          "x": 12987,
+          "y": 12987,
+          "width": 6513,
+          "height": 6513,
+          "rx": 13026,
+          "ry": 13026,
+          "transform": 9750,
+          "cx": 6513,
+          "cy": 6513,
+          "hidden": 312
+        },
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at new f (http://127.0.0.1:3971/assets/stimulus.min-4b1e420e.js:4:5595) |     at new b (http://127.0.0.1:3971/assets/stimulus.min-4b1e420e.js:4:7744)"
+      },
+      {
+        "creator": "stimulus",
+        "target": "DIV[properties-root]",
+        "opts": {
+          "attributes": true,
+          "attributeOldValue": true
+        },
+        "records": 0,
+        "callbacks": 0,
+        "attrs": {},
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at new k (http://127.0.0.1:3971/assets/stimulus.min-4b1e420e.js:4:11427) |     at new C (http://127.0.0.1:3971/assets/stimulus.min-4b1e420e.js:4:18821)"
+      },
+      {
+        "creator": "stimulus",
+        "target": "DIV[properties-root]",
+        "opts": {
+          "attributes": true,
+          "childList": true,
+          "subtree": true
+        },
+        "records": 185640,
+        "callbacks": 39,
+        "attrs": {
+          "data-testid": 19500,
+          "data-shape-id": 19500,
+          "data-shape-type": 19500,
+          "opacity": 19500,
+          "data-selected": 19500,
+          "x": 12987,
+          "y": 12987,
+          "width": 6513,
+          "height": 6513,
+          "rx": 13026,
+          "ry": 13026,
+          "transform": 9750,
+          "cx": 6513,
+          "cy": 6513,
+          "hidden": 312
+        },
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at new f (http://127.0.0.1:3971/assets/stimulus.min-4b1e420e.js:4:5595) |     at new b (http://127.0.0.1:3971/assets/stimulus.min-4b1e420e.js:4:7744)"
+      },
+      {
+        "creator": "stimulus",
+        "target": "DIV[properties-root]",
+        "opts": {
+          "attributes": true,
+          "childList": true,
+          "subtree": true
+        },
+        "records": 185640,
+        "callbacks": 39,
+        "attrs": {
+          "data-testid": 19500,
+          "data-shape-id": 19500,
+          "data-shape-type": 19500,
+          "opacity": 19500,
+          "data-selected": 19500,
+          "x": 12987,
+          "y": 12987,
+          "width": 6513,
+          "height": 6513,
+          "rx": 13026,
+          "ry": 13026,
+          "transform": 9750,
+          "cx": 6513,
+          "cy": 6513,
+          "hidden": 312
+        },
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at new f (http://127.0.0.1:3971/assets/stimulus.min-4b1e420e.js:4:5595) |     at new b (http://127.0.0.1:3971/assets/stimulus.min-4b1e420e.js:4:7744)"
+      },
+      {
+        "creator": "playwright",
+        "target": "#document",
+        "opts": {
+          "childList": true
+        },
+        "records": 0,
+        "callbacks": 0,
+        "attrs": {},
+        "stackHead": "    at new Wrapped (<anonymous>:6:21) |     at InjectedScript._setupGlobalListenersRemovalDetection (<anonymous>:8222:5) |     at new InjectedScript (<anonymous>:7143:10)"
+      }
+    ]
+  }
+]

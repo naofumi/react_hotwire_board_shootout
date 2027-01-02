@@ -1,0 +1,10 @@
+--- orig/stimulus.js	2027-01-02 18:14:29.183079776 +0900
++++ patched/stimulus.js	2027-01-02 18:14:29.199078976 +0900
+@@ -568,6 +568,7 @@
+         this.attributeName = attributeName;
+         this.delegate = delegate;
+         this.elementObserver = new ElementObserver(element, this);
++        this.elementObserver.mutationObserverInit.attributeFilter = [attributeName];
+     }
+     get element() {
+         return this.elementObserver.element;
